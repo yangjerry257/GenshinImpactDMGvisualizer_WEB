@@ -286,6 +286,12 @@ const GIUpdate = (() => {
     }
   }
   const ignoreDef=()=>active.ignoreDef||0;
+  function nascentBloom(){
+    const s=active.state;
+    return s?.bloomCrit||(s?.code===119&&s.moon===1);
+  }
+  // Ordinary Bloom, Hyperbloom and Burgeon share 100% CRIT DMG.
+  const bloomCrit=$=>($.fU ? .20 : 0)+(nascentBloom() ? .15 : 0);
   function crit(el,type,stat){return (active[el+stat]||0)+(active[type+stat]||0)}
   function flat(el,type,$){
     const elFlat=active[el+'Flat']||0;
@@ -1689,12 +1695,13 @@ const GIUpdate = (() => {
       }
       out.push(A.e(null,10,null));
     }
-    if(index===2&&(v.state.code===119&&v.state.moon===1||v.state.bloomCrit)){
+    if(index===2&&nascentBloom()){
+      const rate=bloomCrit($);
       const colors=B.cb.h(0,'dendro');
       for(const [name,value] of [['绽放',$.b2Y],['超绽放',$.b3F],['烈绽放',$.b30]])
         out.push(view.hk(B.c,GICombat.translate(name,lang),...[500,700,900].map(i=>colors.b.h(0,i)),
-          value,value*1.15,value*2));
+          value,value*(1+rate),value*2));
     }
   }
-  return {levels,levelIndex,reactionBase,defaultWeapon,hideNA:GICombat.hideNA,character,weapon,sets,weaponMenu,prepare,bonuses,breakdown,ignoreDef,crit,flat,options,rows,reactions,serialize,restore,importTalents,label};
+  return {levels,levelIndex,reactionBase,defaultWeapon,hideNA:GICombat.hideNA,character,weapon,sets,weaponMenu,prepare,bonuses,breakdown,ignoreDef,bloomCrit,crit,flat,options,rows,reactions,serialize,restore,importTalents,label};
 })();

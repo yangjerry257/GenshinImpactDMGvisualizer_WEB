@@ -439,3 +439,58 @@ const swirlLight={'触发辉映·星扩散':1};
   assert.ok(!build(119,{'苍色祷歌':1}).hits(0).some(r=>r.reaction));
   console.log('10 C6 tick 14327.32 before/during/after Hymn, multiple targets, exclusive NA totals OK');
 }
+
+// Run the actual native reaction-panel branch, intercepting the three values
+// sent to hk before Flutter formatting. Non-CRIT rows are plain text widgets.
+const mainSource=fs.readFileSync('main.dart.js','utf8');
+function nativeReactions($){
+  const start='r=A.a([A.a2(A.b("Elemental Reactions Panel")',end='GIUpdate.reactions(';
+  assert.equal(mainSource.split(start).length,2);
+  assert.equal(mainSource.split(end).length,2);
+  const code=mainSource.slice(mainSource.indexOf(start),mainSource.indexOf(end));
+  const entries=[],texts=[];
+  const pass=x=>x, blank=()=>null;
+  const A={a:pass,b:pass,a2:v=>texts.push(v),j:blank,e:blank,r:blank,R:pass,c4:blank,cL:blank,be:blank};
+  const B={j:{Y:blank},b:{i:pass,l:pass}};
+  const s={hk:(_,title,a,b,c,...values)=>entries.push({title,values})};
+  vm.runInNewContext(code,{GIUpdate:U,A,B,s,$,b3:null,h4:null,g9:'Bountiful Cores Bloom',h0:'Hyperbloom',f8:'DMG'});
+  return name=>{
+    const rows=entries.filter(r=>r.title.startsWith(name+':'));
+    const index=texts.findIndex(t=>typeof t==='string'&&t.startsWith(name+':'));
+    assert.equal(rows.length+Number(index!==-1),1,name);
+    return rows[0]?.values||[texts[index+2]];
+  };
+}
+{
+  const targets=[['Bloom','绽放',100],['Hyperbloom','超绽放',200],['Burgeon','烈绽放',300]];
+  for(const self of [true,false])for(const moon of [1,0,2,1])for(const fU of [true,false,true]){
+    const panel={b2Y:100,b3F:200,b30:300,b31:400,fU};
+    const x=self?build(119,{'月兆·初辉 / 满辉':moon},{},panel):build(150,{},ally(119,{'月兆':moon}),panel);
+    const native=nativeReactions(x.$);
+    const bridge=display(x,2).totals;
+    const factor=moon===1?(fU?1.35:1.15):(fU?1.2:1);
+    for(const [en,cn,base] of targets){
+      const row=native(en);
+      near(row[0],base);
+      near(row[1]??row[0],base*factor,en+' avg');
+      assert.equal(row.length,factor===1?1:3);
+      if(factor>1)near(row[2],base*2);
+      if(moon===1){
+        const other=bridge.find(r=>r.title===cn);
+        assert.ok(other,cn);
+        other.values.forEach((v,i)=>near(v,row[i]));
+      }
+    }
+    const burn=native('Burning');
+    assert.equal(burn.length,fU?3:1);
+    near(burn[1]??burn[0],fU?480:400);
+    if(fU)near(burn[2],800);
+    near(x.v.lunarBloomCR||0,moon===2?10:0);
+    near(x.v.lunarBloomCD||0,moon===2?20:0);
+    const lunar=x.damage(direct('lunarBloom','dendro'));
+    near(lunar[1]/lunar[0],moon===2?1.02:1);
+  }
+  assert.equal(mainSource.split('const extra=GIUpdate.prepare(h2,B)').length,2);
+  assert.equal(fs.readFileSync('update/bridge.js','utf8').split('active=stats;').length,2);
+  console.log('11 native and bridge Bloom 1/1.15/1.20/1.35, Burning 1/1.20, Lunar isolation OK');
+}
