@@ -125,6 +125,20 @@
             "base_attack": 225.14102152,
             "base_defense": 668.8710945,
             "element_mastery": 96
+        },
+        {
+            "level": "95",
+            "base_hp": 11250.572751,
+            "base_attack": 253.8521476,
+            "base_defense": 691.9762605,
+            "element_mastery": 96
+        },
+        {
+            "level": "100",
+            "base_hp": 11627.142434,
+            "base_attack": 282.58215016,
+            "base_defense": 715.137507,
+            "element_mastery": 96
         }
     ],
     "talentdata": [

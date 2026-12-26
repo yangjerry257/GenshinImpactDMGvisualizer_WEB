@@ -125,6 +125,20 @@
             "base_attack": 267.8797916,
             "base_defense": 630.2145834,
             "grass_add_hurt": 0.288
+        },
+        {
+            "level": "95",
+            "base_hp": 11235.0336603,
+            "base_attack": 298.0143996,
+            "base_defense": 652.586217,
+            "grass_add_hurt": 0.288
+        },
+        {
+            "level": "100",
+            "base_hp": 11621.03484408,
+            "base_attack": 328.1490076,
+            "base_defense": 675.0069112,
+            "grass_add_hurt": 0.288
         }
     ],
     "talentdata": [

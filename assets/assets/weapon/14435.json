@@ -1,0 +1,141 @@
+{
+    "id": "14435",
+    "ENname": "Clash of Kings",
+    "CNname": "群王局戏",
+    "JAname": "諸王の対局",
+    "imageurl": "images/weapon/14435.webp",
+    "type": "catalyst",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "critical": 0.06
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "critical": 0.06972
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "critical": 0.08178
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "critical": 0.0939
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "critical": 0.10602
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "critical": 0.11814
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "critical": 0.13026
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "critical": 0.14238
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "critical": 0.1545
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "critical": 0.16662
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "critical": 0.17874
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "critical": 0.19086
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "critical": 0.20298
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "critical": 0.2151
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "critical": 0.22716
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "critical": 0.23928
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "critical": 0.2514
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "critical": 0.26352
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "critical": 0.27564
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Without Heed for Day nor Night",
+            "upgrade": {
+                "0": "Using an Elemental Skill grants the equipping character \"Laws of the Board,\" which increases their ATK by 20% and their Elemental Mastery by 100. This effect lasts 6s and can trigger once every 12s. Does not stack. The duration of this effect will also be extended by 6s if the equipping character hits an opponent with a Charged Attack while it is active. The effect can be extended for max 6s in this way.",
+                "1": "Using an Elemental Skill grants the equipping character \"Laws of the Board,\" which increases their ATK by 25% and their Elemental Mastery by 125. This effect lasts 6s and can trigger once every 12s. Does not stack. The duration of this effect will also be extended by 6s if the equipping character hits an opponent with a Charged Attack while it is active. The effect can be extended for max 6s in this way.",
+                "2": "Using an Elemental Skill grants the equipping character \"Laws of the Board,\" which increases their ATK by 30% and their Elemental Mastery by 150. This effect lasts 6s and can trigger once every 12s. Does not stack. The duration of this effect will also be extended by 6s if the equipping character hits an opponent with a Charged Attack while it is active. The effect can be extended for max 6s in this way.",
+                "3": "Using an Elemental Skill grants the equipping character \"Laws of the Board,\" which increases their ATK by 35% and their Elemental Mastery by 175. This effect lasts 6s and can trigger once every 12s. Does not stack. The duration of this effect will also be extended by 6s if the equipping character hits an opponent with a Charged Attack while it is active. The effect can be extended for max 6s in this way.",
+                "4": "Using an Elemental Skill grants the equipping character \"Laws of the Board,\" which increases their ATK by 40% and their Elemental Mastery by 200. This effect lasts 6s and can trigger once every 12s. Does not stack. The duration of this effect will also be extended by 6s if the equipping character hits an opponent with a Charged Attack while it is active. The effect can be extended for max 6s in this way."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "被遗忘的昼夜",
+            "upgrade": {
+                "0": "装备者施放元素战技后，获得持续6秒的「棋中法度」：攻击力提升20%，元素精通提升100点，该效果每12秒至多触发一次，无法叠加。持续期间，装备者的重击命中敌人时，还会使上述效果的持续时间延长6秒，至多通过这种方式使持续时间延长6秒。",
+                "1": "装备者施放元素战技后，获得持续6秒的「棋中法度」：攻击力提升25%，元素精通提升125点，该效果每12秒至多触发一次，无法叠加。持续期间，装备者的重击命中敌人时，还会使上述效果的持续时间延长6秒，至多通过这种方式使持续时间延长6秒。",
+                "2": "装备者施放元素战技后，获得持续6秒的「棋中法度」：攻击力提升30%，元素精通提升150点，该效果每12秒至多触发一次，无法叠加。持续期间，装备者的重击命中敌人时，还会使上述效果的持续时间延长6秒，至多通过这种方式使持续时间延长6秒。",
+                "3": "装备者施放元素战技后，获得持续6秒的「棋中法度」：攻击力提升35%，元素精通提升175点，该效果每12秒至多触发一次，无法叠加。持续期间，装备者的重击命中敌人时，还会使上述效果的持续时间延长6秒，至多通过这种方式使持续时间延长6秒。",
+                "4": "装备者施放元素战技后，获得持续6秒的「棋中法度」：攻击力提升40%，元素精通提升200点，该效果每12秒至多触发一次，无法叠加。持续期间，装备者的重击命中敌人时，还会使上述效果的持续时间延长6秒，至多通过这种方式使持续时间延长6秒。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "忘れ去られた昼夜",
+            "upgrade": {
+                "0": "装備者が元素スキルを発動した後、6秒間継続する「盤上の規則」を獲得する。これにより攻撃力+20%、元素熟知+100。この効果は12秒ごとに1回のみ発動可能で、重ね掛けはできない。継続期間中、装備者の重撃が敵に命中すると、上記効果の継続時間がさらに6秒延長される。この方法による継続時間の延長は最大6秒まで。",
+                "1": "装備者が元素スキルを発動した後、6秒間継続する「盤上の規則」を獲得する。これにより攻撃力+25%、元素熟知+125。この効果は12秒ごとに1回のみ発動可能で、重ね掛けはできない。継続期間中、装備者の重撃が敵に命中すると、上記効果の継続時間がさらに6秒延長される。この方法による継続時間の延長は最大6秒まで。",
+                "2": "装備者が元素スキルを発動した後、6秒間継続する「盤上の規則」を獲得する。これにより攻撃力+30%、元素熟知+150。この効果は12秒ごとに1回のみ発動可能で、重ね掛けはできない。継続期間中、装備者の重撃が敵に命中すると、上記効果の継続時間がさらに6秒延長される。この方法による継続時間の延長は最大6秒まで。",
+                "3": "装備者が元素スキルを発動した後、6秒間継続する「盤上の規則」を獲得する。これにより攻撃力+35%、元素熟知+175。この効果は12秒ごとに1回のみ発動可能で、重ね掛けはできない。継続期間中、装備者の重撃が敵に命中すると、上記効果の継続時間がさらに6秒延長される。この方法による継続時間の延長は最大6秒まで。",
+                "4": "装備者が元素スキルを発動した後、6秒間継続する「盤上の規則」を獲得する。これにより攻撃力+40%、元素熟知+200。この効果は12秒ごとに1回のみ発動可能で、重ね掛けはできない。継続期間中、装備者の重撃が敵に命中すると、上記効果の継続時間がさらに6秒延長される。この方法による継続時間の延長は最大6秒まで。"
+            }
+        }
+    }
+}

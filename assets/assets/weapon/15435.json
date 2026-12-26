@@ -1,0 +1,141 @@
+{
+    "id": "15435",
+    "ENname": "Jade Vista",
+    "CNname": "悬黎千钧",
+    "JAname": "千鈞懸黎",
+    "imageurl": "images/weapon/15435.webp",
+    "type": "bow",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "critical": 0.06
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "critical": 0.06972
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "critical": 0.08178
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "critical": 0.0939
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "critical": 0.10602
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "critical": 0.11814
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "critical": 0.13026
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "critical": 0.14238
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "critical": 0.1545
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "critical": 0.16662
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "critical": 0.17874
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "critical": 0.19086
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "critical": 0.20298
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "critical": 0.2151
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "critical": 0.22716
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "critical": 0.23928
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "critical": 0.2514
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "critical": 0.26352
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "critical": 0.27564
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "A Candle Woven From the Night",
+            "upgrade": {
+                "0": "For every party member other than the equipping character: · Who is of the same Elemental Type as the equipper: The equipping character's Elemental Mastery is increased by 64; · Who is not of the same Elemental Type as the equipper: The equipping character's ATK increases by 12%. The two effects described above can stack up to 3 times in total, with Elemental Mastery buffs applied first.",
+                "1": "For every party member other than the equipping character: · Who is of the same Elemental Type as the equipper: The equipping character's Elemental Mastery is increased by 80; · Who is not of the same Elemental Type as the equipper: The equipping character's ATK increases by 15%. The two effects described above can stack up to 3 times in total, with Elemental Mastery buffs applied first.",
+                "2": "For every party member other than the equipping character: · Who is of the same Elemental Type as the equipper: The equipping character's Elemental Mastery is increased by 96; · Who is not of the same Elemental Type as the equipper: The equipping character's ATK increases by 18%. The two effects described above can stack up to 3 times in total, with Elemental Mastery buffs applied first.",
+                "3": "For every party member other than the equipping character: · Who is of the same Elemental Type as the equipper: The equipping character's Elemental Mastery is increased by 112; · Who is not of the same Elemental Type as the equipper: The equipping character's ATK increases by 21%. The two effects described above can stack up to 3 times in total, with Elemental Mastery buffs applied first.",
+                "4": "For every party member other than the equipping character: · Who is of the same Elemental Type as the equipper: The equipping character's Elemental Mastery is increased by 128; · Who is not of the same Elemental Type as the equipper: The equipping character's ATK increases by 24%. The two effects described above can stack up to 3 times in total, with Elemental Mastery buffs applied first."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "缀夜为烛",
+            "upgrade": {
+                "0": "除装备者外，队伍中每有一名角色：元素类型与装备者相同：装备者的元素精通提升64点；元素类型与装备者不同：装备者的攻击力提升12%。上述两种效果总共至多叠加3层，元素类型相同的效果优先生效。",
+                "1": "除装备者外，队伍中每有一名角色：元素类型与装备者相同：装备者的元素精通提升80点；元素类型与装备者不同：装备者的攻击力提升15%。上述两种效果总共至多叠加3层，元素类型相同的效果优先生效。",
+                "2": "除装备者外，队伍中每有一名角色：元素类型与装备者相同：装备者的元素精通提升96点；元素类型与装备者不同：装备者的攻击力提升18%。上述两种效果总共至多叠加3层，元素类型相同的效果优先生效。",
+                "3": "除装备者外，队伍中每有一名角色：元素类型与装备者相同：装备者的元素精通提升112点；元素类型与装备者不同：装备者的攻击力提升21%。上述两种效果总共至多叠加3层，元素类型相同的效果优先生效。",
+                "4": "除装备者外，队伍中每有一名角色：元素类型与装备者相同：装备者的元素精通提升128点；元素类型与装备者不同：装备者的攻击力提升24%。上述两种效果总共至多叠加3层，元素类型相同的效果优先生效。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "夜を飾る灯火",
+            "upgrade": {
+                "0": "装備者を除き、以下の条件に合うチーム内キャラクターが1名いるごとに、以下の効果を獲得する。・元素タイプが装備者と同じ場合、装備者の元素熟知+64。・元素タイプが装備者と異なる場合、装備者の攻撃力+12%。上記2種類の効果は合計で最大3層まで重ね掛けでき、元素タイプが同じだった場合の効果が優先して発動する。",
+                "1": "装備者を除き、以下の条件に合うチーム内キャラクターが1名いるごとに、以下の効果を獲得する。・元素タイプが装備者と同じ場合、装備者の元素熟知+80。・元素タイプが装備者と異なる場合、装備者の攻撃力+15%。上記2種類の効果は合計で最大3層まで重ね掛けでき、元素タイプが同じだった場合の効果が優先して発動する。",
+                "2": "装備者を除き、以下の条件に合うチーム内キャラクターが1名いるごとに、以下の効果を獲得する。・元素タイプが装備者と同じ場合、装備者の元素熟知+96。・元素タイプが装備者と異なる場合、装備者の攻撃力+18%。上記2種類の効果は合計で最大3層まで重ね掛けでき、元素タイプが同じだった場合の効果が優先して発動する。",
+                "3": "装備者を除き、以下の条件に合うチーム内キャラクターが1名いるごとに、以下の効果を獲得する。・元素タイプが装備者と同じ場合、装備者の元素熟知+112。・元素タイプが装備者と異なる場合、装備者の攻撃力+21%。上記2種類の効果は合計で最大3層まで重ね掛けでき、元素タイプが同じだった場合の効果が優先して発動する。",
+                "4": "装備者を除き、以下の条件に合うチーム内キャラクターが1名いるごとに、以下の効果を獲得する。・元素タイプが装備者と同じ場合、装備者の元素熟知+128。・元素タイプが装備者と異なる場合、装備者の攻撃力+24%。上記2種類の効果は合計で最大3層まで重ね掛けでき、元素タイプが同じだった場合の効果が優先して発動する。"
+            }
+        }
+    }
+}

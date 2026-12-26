@@ -125,6 +125,20 @@
             "base_attack": 337.2415138,
             "base_defense": 789.30532799,
             "charge_efficiency": 1.32
+        },
+        {
+            "level": "95",
+            "base_hp": 13365.3781957,
+            "base_attack": 375.1788328,
+            "base_defense": 817.32444495,
+            "charge_efficiency": 1.32
+        },
+        {
+            "level": "100",
+            "base_hp": 13824.57145752,
+            "base_attack": 413.1161518,
+            "base_defense": 845.40499732,
+            "charge_efficiency": 1.32
         }
     ],
     "talentdata": [

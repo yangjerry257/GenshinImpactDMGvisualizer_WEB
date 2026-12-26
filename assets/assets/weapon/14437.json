@@ -1,0 +1,141 @@
+{
+    "id": "14437",
+    "ENname": "Winter's Heavy Heart",
+    "CNname": "凝雪沉心",
+    "JAname": "雪に沈む心",
+    "imageurl": "images/weapon/14437.webp",
+    "type": "catalyst",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "critical_hurt": 0.12
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "critical_hurt": 0.13944
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "critical_hurt": 0.16356
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "critical_hurt": 0.1878
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "critical_hurt": 0.21204
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "critical_hurt": 0.23628
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "critical_hurt": 0.26052
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "critical_hurt": 0.28476
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "critical_hurt": 0.309
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "critical_hurt": 0.33324
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "critical_hurt": 0.35748
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "critical_hurt": 0.38172
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "critical_hurt": 0.40596
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "critical_hurt": 0.4302
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "critical_hurt": 0.45432
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "critical_hurt": 0.47856
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "critical_hurt": 0.5028
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "critical_hurt": 0.52704
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "critical_hurt": 0.55128
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Secrets of Frost",
+            "upgrade": {
+                "0": "The equipping character gains \"Silver-Tinged Blood Pact\": The equipping character's Elemental Mastery is increased by 24 for every Cryo character present in the party. For every Electro character present in the party, the equipping character's ATK is increased by 4.8%. Up to 4 Cryo or Electro characters can provide the above buffs. Radiance: Stellar Glimmer: The effect of Silver-Tinged Blood Pact is changed to: For every Cryo or Electro character present in the party, the equipping character gains a 20-point Elemental Mastery boost and deals 6% increased Stellar Glimmer reaction DMG.",
+                "1": "The equipping character gains \"Silver-Tinged Blood Pact\": The equipping character's Elemental Mastery is increased by 30 for every Cryo character present in the party. For every Electro character present in the party, the equipping character's ATK is increased by 6%. Up to 4 Cryo or Electro characters can provide the above buffs. Radiance: Stellar Glimmer: The effect of Silver-Tinged Blood Pact is changed to: For every Cryo or Electro character present in the party, the equipping character gains a 25-point Elemental Mastery boost and deals 7.5% increased Stellar Glimmer reaction DMG.",
+                "2": "The equipping character gains \"Silver-Tinged Blood Pact\": The equipping character's Elemental Mastery is increased by 36 for every Cryo character present in the party. For every Electro character present in the party, the equipping character's ATK is increased by 7.2%. Up to 4 Cryo or Electro characters can provide the above buffs. Radiance: Stellar Glimmer: The effect of Silver-Tinged Blood Pact is changed to: For every Cryo or Electro character present in the party, the equipping character gains a 30-point Elemental Mastery boost and deals 9% increased Stellar Glimmer reaction DMG.",
+                "3": "The equipping character gains \"Silver-Tinged Blood Pact\": The equipping character's Elemental Mastery is increased by 42 for every Cryo character present in the party. For every Electro character present in the party, the equipping character's ATK is increased by 8.4%. Up to 4 Cryo or Electro characters can provide the above buffs. Radiance: Stellar Glimmer: The effect of Silver-Tinged Blood Pact is changed to: For every Cryo or Electro character present in the party, the equipping character gains a 35-point Elemental Mastery boost and deals 10.5% increased Stellar Glimmer reaction DMG.",
+                "4": "The equipping character gains \"Silver-Tinged Blood Pact\": The equipping character's Elemental Mastery is increased by 48 for every Cryo character present in the party. For every Electro character present in the party, the equipping character's ATK is increased by 9.6%. Up to 4 Cryo or Electro characters can provide the above buffs. Radiance: Stellar Glimmer: The effect of Silver-Tinged Blood Pact is changed to: For every Cryo or Electro character present in the party, the equipping character gains a 40-point Elemental Mastery boost and deals 12% increased Stellar Glimmer reaction DMG."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "寒霜的遗秘",
+            "upgrade": {
+                "0": "装备者获得「银染的血契」：队伍中每存在一位冰元素类型的角色，装备者的元素精通提升24点；队伍中每存在一位雷元素类型的角色，装备者的攻击力提升4.8%。至多4位冰元素类型或雷元素类型的角色可以提供上述效果。 辉映·星烁：「银染的血契」效果改为：队伍中每存在一位冰元素类型或雷元素类型的角色，装备者的元素精通提升20点，造成的星烁反应伤害提升6%。",
+                "1": "装备者获得「银染的血契」：队伍中每存在一位冰元素类型的角色，装备者的元素精通提升30点；队伍中每存在一位雷元素类型的角色，装备者的攻击力提升6%。至多4位冰元素类型或雷元素类型的角色可以提供上述效果。 辉映·星烁：「银染的血契」效果改为：队伍中每存在一位冰元素类型或雷元素类型的角色，装备者的元素精通提升25点，造成的星烁反应伤害提升7.5%。",
+                "2": "装备者获得「银染的血契」：队伍中每存在一位冰元素类型的角色，装备者的元素精通提升36点；队伍中每存在一位雷元素类型的角色，装备者的攻击力提升7.2%。至多4位冰元素类型或雷元素类型的角色可以提供上述效果。 辉映·星烁：「银染的血契」效果改为：队伍中每存在一位冰元素类型或雷元素类型的角色，装备者的元素精通提升30点，造成的星烁反应伤害提升9%。",
+                "3": "装备者获得「银染的血契」：队伍中每存在一位冰元素类型的角色，装备者的元素精通提升42点；队伍中每存在一位雷元素类型的角色，装备者的攻击力提升8.4%。至多4位冰元素类型或雷元素类型的角色可以提供上述效果。 辉映·星烁：「银染的血契」效果改为：队伍中每存在一位冰元素类型或雷元素类型的角色，装备者的元素精通提升35点，造成的星烁反应伤害提升10.5%。",
+                "4": "装备者获得「银染的血契」：队伍中每存在一位冰元素类型的角色，装备者的元素精通提升48点；队伍中每存在一位雷元素类型的角色，装备者的攻击力提升9.6%。至多4位冰元素类型或雷元素类型的角色可以提供上述效果。 辉映·星烁：「银染的血契」效果改为：队伍中每存在一位冰元素类型或雷元素类型的角色，装备者的元素精通提升40点，造成的星烁反应伤害提升12%。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "氷霜に遺された秘密",
+            "upgrade": {
+                "0": "装備者が「銀の血盟」を獲得し、チーム内に氷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+24。チーム内に雷元素タイプのキャラクターが1名いる毎に、装備者の攻撃力+4.8%。上記の効果を提供できるのは、氷元素または雷元素タイプのキャラクター最大4人まで。 輝映・星閃：「銀の血盟」の効果が次のようになる。チーム内に氷元素または雷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+20、与える星反応ダメージ+6%。",
+                "1": "装備者が「銀の血盟」を獲得し、チーム内に氷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+30。チーム内に雷元素タイプのキャラクターが1名いる毎に、装備者の攻撃力+6%。上記の効果を提供できるのは、氷元素または雷元素タイプのキャラクター最大4人まで。 輝映・星閃：「銀の血盟」の効果が次のようになる。チーム内に氷元素または雷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+25、与える星反応ダメージ+7.5%。",
+                "2": "装備者が「銀の血盟」を獲得し、チーム内に氷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+36。チーム内に雷元素タイプのキャラクターが1名いる毎に、装備者の攻撃力+7.2%。上記の効果を提供できるのは、氷元素または雷元素タイプのキャラクター最大4人まで。 輝映・星閃：「銀の血盟」の効果が次のようになる。チーム内に氷元素または雷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+30、与える星反応ダメージ+9%。",
+                "3": "装備者が「銀の血盟」を獲得し、チーム内に氷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+42。チーム内に雷元素タイプのキャラクターが1名いる毎に、装備者の攻撃力+8.4%。上記の効果を提供できるのは、氷元素または雷元素タイプのキャラクター最大4人まで。 輝映・星閃：「銀の血盟」の効果が次のようになる。チーム内に氷元素または雷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+35、与える星反応ダメージ+10.5%。",
+                "4": "装備者が「銀の血盟」を獲得し、チーム内に氷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+48。チーム内に雷元素タイプのキャラクターが1名いる毎に、装備者の攻撃力+9.6%。上記の効果を提供できるのは、氷元素または雷元素タイプのキャラクター最大4人まで。 輝映・星閃：「銀の血盟」の効果が次のようになる。チーム内に氷元素または雷元素タイプのキャラクターが1名いる毎に、装備者の元素熟知+40、与える星反応ダメージ+12%。"
+            }
+        }
+    }
+}

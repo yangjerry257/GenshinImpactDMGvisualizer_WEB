@@ -125,6 +125,20 @@
             "base_attack": 234.39481640000002,
             "base_defense": 657.11398635,
             "water_add_hurt": 0.288
+        },
+        {
+            "level": "95",
+            "base_hp": 13948.68714,
+            "base_attack": 260.7625984,
+            "base_defense": 680.44050675,
+            "water_add_hurt": 0.288
+        },
+        {
+            "level": "100",
+            "base_hp": 14427.921104,
+            "base_attack": 287.1303804,
+            "base_defense": 703.8181818,
+            "water_add_hurt": 0.288
         }
     ],
     "talentdata": [

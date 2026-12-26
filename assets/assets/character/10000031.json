@@ -125,6 +125,20 @@
             "base_attack": 244.25677079999997,
             "base_defense": 593.79373675,
             "attack_percent": 0.24
+        },
+        {
+            "level": "95",
+            "base_hp": 9506.7338474,
+            "base_attack": 275.405634,
+            "base_defense": 614.30545575,
+            "attack_percent": 0.24
+        },
+        {
+            "level": "100",
+            "base_hp": 9824.9352316,
+            "base_attack": 306.5749764,
+            "base_defense": 634.8669705,
+            "attack_percent": 0.24
         }
     ],
     "talentdata": [

@@ -1,0 +1,141 @@
+{
+    "id": "14520",
+    "ENname": "Nightweaver's Looking Glass",
+    "CNname": "纺夜天镜",
+    "JAname": "夜を紡ぐ天鏡",
+    "imageurl": "images/weapon/14520.webp",
+    "type": "catalyst",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 44.3358,
+            "element_mastery": 57.6
+        },
+        {
+            "level": "5",
+            "base_attack": 58.3902486,
+            "element_mastery": 66.9312
+        },
+        {
+            "level": "10",
+            "base_attack": 75.7698822,
+            "element_mastery": 78.5088
+        },
+        {
+            "level": "15",
+            "base_attack": 93.0165084,
+            "element_mastery": 90.144
+        },
+        {
+            "level": "20",
+            "base_attack": 110.174463,
+            "element_mastery": 101.7792
+        },
+        {
+            "level": "25",
+            "base_attack": 158.3880818,
+            "element_mastery": 113.4144
+        },
+        {
+            "level": "30",
+            "base_attack": 175.5017006,
+            "element_mastery": 125.0496
+        },
+        {
+            "level": "35",
+            "base_attack": 192.6596552,
+            "element_mastery": 136.6848
+        },
+        {
+            "level": "40",
+            "base_attack": 209.8176098,
+            "element_mastery": 148.32
+        },
+        {
+            "level": "45",
+            "base_attack": 258.1199002,
+            "element_mastery": 159.9552
+        },
+        {
+            "level": "50",
+            "base_attack": 275.455198,
+            "element_mastery": 171.5904
+        },
+        {
+            "level": "55",
+            "base_attack": 323.9904958,
+            "element_mastery": 183.2256
+        },
+        {
+            "level": "60",
+            "base_attack": 341.458801,
+            "element_mastery": 194.8608
+        },
+        {
+            "level": "65",
+            "base_attack": 390.1157778,
+            "element_mastery": 206.496
+        },
+        {
+            "level": "70",
+            "base_attack": 407.805762,
+            "element_mastery": 218.0736
+        },
+        {
+            "level": "75",
+            "base_attack": 456.6844178,
+            "element_mastery": 229.7088
+        },
+        {
+            "level": "80",
+            "base_attack": 474.5517452,
+            "element_mastery": 241.344
+        },
+        {
+            "level": "85",
+            "base_attack": 523.6964158,
+            "element_mastery": 252.9792
+        },
+        {
+            "level": "90",
+            "base_attack": 541.829758,
+            "element_mastery": 264.6144
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Millennial Hymn",
+            "upgrade": {
+                "0": "When the equipping character's Elemental Skill deals Hydro or Dendro DMG, they will gain Prayer of the Far North: Elemental Mastery is increased by 60 for 4.5s. When nearby party members trigger Lunar-Bloom reactions, the equipping character gains New Moon Verse: Elemental Mastery is increased by 60 for 10s. When both Prayer of the Far North and New Moon Verse are in effect, all nearby party members' Bloom DMG is increased by 120%, their Hyperbloom and Burgeon DMG is increased by 80%, and their Lunar-Bloom DMG is increased by 40%. This effect cannot stack. The aforementioned effects can be triggered even if the equipping character is off-field.",
+                "1": "When the equipping character's Elemental Skill deals Hydro or Dendro DMG, they will gain Prayer of the Far North: Elemental Mastery is increased by 75 for 4.5s. When nearby party members trigger Lunar-Bloom reactions, the equipping character gains New Moon Verse: Elemental Mastery is increased by 75 for 10s. When both Prayer of the Far North and New Moon Verse are in effect, all nearby party members' Bloom DMG is increased by 150%, their Hyperbloom and Burgeon DMG is increased by 100%, and their Lunar-Bloom DMG is increased by 50%. This effect cannot stack. The aforementioned effects can be triggered even if the equipping character is off-field.",
+                "2": "When the equipping character's Elemental Skill deals Hydro or Dendro DMG, they will gain Prayer of the Far North: Elemental Mastery is increased by 90 for 4.5s. When nearby party members trigger Lunar-Bloom reactions, the equipping character gains New Moon Verse: Elemental Mastery is increased by 90 for 10s. When both Prayer of the Far North and New Moon Verse are in effect, all nearby party members' Bloom DMG is increased by 180%, their Hyperbloom and Burgeon DMG is increased by 120%, and their Lunar-Bloom DMG is increased by 60%. This effect cannot stack. The aforementioned effects can be triggered even if the equipping character is off-field.",
+                "3": "When the equipping character's Elemental Skill deals Hydro or Dendro DMG, they will gain Prayer of the Far North: Elemental Mastery is increased by 105 for 4.5s. When nearby party members trigger Lunar-Bloom reactions, the equipping character gains New Moon Verse: Elemental Mastery is increased by 105 for 10s. When both Prayer of the Far North and New Moon Verse are in effect, all nearby party members' Bloom DMG is increased by 210%, their Hyperbloom and Burgeon DMG is increased by 140%, and their Lunar-Bloom DMG is increased by 70%. This effect cannot stack. The aforementioned effects can be triggered even if the equipping character is off-field.",
+                "4": "When the equipping character's Elemental Skill deals Hydro or Dendro DMG, they will gain Prayer of the Far North: Elemental Mastery is increased by 120 for 4.5s. When nearby party members trigger Lunar-Bloom reactions, the equipping character gains New Moon Verse: Elemental Mastery is increased by 120 for 10s. When both Prayer of the Far North and New Moon Verse are in effect, all nearby party members' Bloom DMG is increased by 240%, their Hyperbloom and Burgeon DMG is increased by 160%, and their Lunar-Bloom DMG is increased by 80%. This effect cannot stack. The aforementioned effects can be triggered even if the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "千年的祷咏歌",
+            "upgrade": {
+                "0": "元素战技造成水元素或草元素伤害时，装备者获得「终北圣言」效果：元素精通提升60点，持续4.5秒；队伍中附近的角色触发月绽放反应时，装备者获得「朔月诗篇」效果：元素精通提升60点，持续10秒；「终北圣言」效果与「朔月诗篇」效果同时存在时，队伍中附近的所有角色触发的绽放反应造成的伤害提升120%，超绽放、烈绽放反应造成的伤害提升80%，月绽放反应伤害提升40%，该效果无法叠加。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "元素战技造成水元素或草元素伤害时，装备者获得「终北圣言」效果：元素精通提升75点，持续4.5秒；队伍中附近的角色触发月绽放反应时，装备者获得「朔月诗篇」效果：元素精通提升75点，持续10秒；「终北圣言」效果与「朔月诗篇」效果同时存在时，队伍中附近的所有角色触发的绽放反应造成的伤害提升150%，超绽放、烈绽放反应造成的伤害提升100%，月绽放反应伤害提升50%，该效果无法叠加。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "元素战技造成水元素或草元素伤害时，装备者获得「终北圣言」效果：元素精通提升90点，持续4.5秒；队伍中附近的角色触发月绽放反应时，装备者获得「朔月诗篇」效果：元素精通提升90点，持续10秒；「终北圣言」效果与「朔月诗篇」效果同时存在时，队伍中附近的所有角色触发的绽放反应造成的伤害提升180%，超绽放、烈绽放反应造成的伤害提升120%，月绽放反应伤害提升60%，该效果无法叠加。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "元素战技造成水元素或草元素伤害时，装备者获得「终北圣言」效果：元素精通提升105点，持续4.5秒；队伍中附近的角色触发月绽放反应时，装备者获得「朔月诗篇」效果：元素精通提升105点，持续10秒；「终北圣言」效果与「朔月诗篇」效果同时存在时，队伍中附近的所有角色触发的绽放反应造成的伤害提升210%，超绽放、烈绽放反应造成的伤害提升140%，月绽放反应伤害提升70%，该效果无法叠加。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "元素战技造成水元素或草元素伤害时，装备者获得「终北圣言」效果：元素精通提升120点，持续4.5秒；队伍中附近的角色触发月绽放反应时，装备者获得「朔月诗篇」效果：元素精通提升120点，持续10秒；「终北圣言」效果与「朔月诗篇」效果同时存在时，队伍中附近的所有角色触发的绽放反应造成的伤害提升240%，超绽放、烈绽放反应造成的伤害提升160%，月绽放反应伤害提升80%，该效果无法叠加。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "千年の祈り歌",
+            "upgrade": {
+                "0": "元素スキルで水元素または草元素ダメージを与えると、装備者は「北の果ての聖言」効果を獲得し、元素熟知+60、継続時間4.5秒。付近にいるチーム内キャラクターが月開花反応を起こすと、装備者は「朔月の詩」効果を獲得し、元素熟知+60、継続時間10秒。「北の果ての聖言」効果と「朔月の詩」効果が同時に存在する時、周囲のチーム内キャラクターが起こした開花反応によるダメージ+120%、超開花と烈開花反応によるダメージ+80%、月開花反応によるダメージ+40%。この効果は重ね掛け不可。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "1": "元素スキルで水元素または草元素ダメージを与えると、装備者は「北の果ての聖言」効果を獲得し、元素熟知+75、継続時間4.5秒。付近にいるチーム内キャラクターが月開花反応を起こすと、装備者は「朔月の詩」効果を獲得し、元素熟知+75、継続時間10秒。「北の果ての聖言」効果と「朔月の詩」効果が同時に存在する時、周囲のチーム内キャラクターが起こした開花反応によるダメージ+150%、超開花と烈開花反応によるダメージ+100%、月開花反応によるダメージ+50%。この効果は重ね掛け不可。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "2": "元素スキルで水元素または草元素ダメージを与えると、装備者は「北の果ての聖言」効果を獲得し、元素熟知+90、継続時間4.5秒。付近にいるチーム内キャラクターが月開花反応を起こすと、装備者は「朔月の詩」効果を獲得し、元素熟知+90、継続時間10秒。「北の果ての聖言」効果と「朔月の詩」効果が同時に存在する時、周囲のチーム内キャラクターが起こした開花反応によるダメージ+180%、超開花と烈開花反応によるダメージ+120%、月開花反応によるダメージ+60%。この効果は重ね掛け不可。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "3": "元素スキルで水元素または草元素ダメージを与えると、装備者は「北の果ての聖言」効果を獲得し、元素熟知+105、継続時間4.5秒。付近にいるチーム内キャラクターが月開花反応を起こすと、装備者は「朔月の詩」効果を獲得し、元素熟知+105、継続時間10秒。「北の果ての聖言」効果と「朔月の詩」効果が同時に存在する時、周囲のチーム内キャラクターが起こした開花反応によるダメージ+210%、超開花と烈開花反応によるダメージ+140%、月開花反応によるダメージ+70%。この効果は重ね掛け不可。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "4": "元素スキルで水元素または草元素ダメージを与えると、装備者は「北の果ての聖言」効果を獲得し、元素熟知+120、継続時間4.5秒。付近にいるチーム内キャラクターが月開花反応を起こすと、装備者は「朔月の詩」効果を獲得し、元素熟知+120、継続時間10秒。「北の果ての聖言」効果と「朔月の詩」効果が同時に存在する時、周囲のチーム内キャラクターが起こした開花反応によるダメージ+240%、超開花と烈開花反応によるダメージ+160%、月開花反応によるダメージ+80%。この効果は重ね掛け不可。装備したキャラクターが待機している場合にも効果を発動できる。"
+            }
+        }
+    }
+}

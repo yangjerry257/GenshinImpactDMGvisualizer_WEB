@@ -1,0 +1,141 @@
+{
+    "id": "11433",
+    "ENname": "Serenity's Call",
+    "CNname": "谧音吹哨",
+    "JAname": "静謐の笛",
+    "imageurl": "images/weapon/11433.webp",
+    "type": "sword",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 41.0671,
+            "charge_efficiency": 0.133333
+        },
+        {
+            "level": "5",
+            "base_attack": 53.6336326,
+            "charge_efficiency": 0.154932946
+        },
+        {
+            "level": "10",
+            "base_attack": 69.0748622,
+            "charge_efficiency": 0.181732879
+        },
+        {
+            "level": "15",
+            "base_attack": 84.2696892,
+            "charge_efficiency": 0.208666145
+        },
+        {
+            "level": "20",
+            "base_attack": 99.2591807,
+            "charge_efficiency": 0.235599411
+        },
+        {
+            "level": "25",
+            "base_attack": 139.9844038,
+            "charge_efficiency": 0.262532677
+        },
+        {
+            "level": "30",
+            "base_attack": 154.6864256,
+            "charge_efficiency": 0.289465943
+        },
+        {
+            "level": "35",
+            "base_attack": 169.224179,
+            "charge_efficiency": 0.316399209
+        },
+        {
+            "level": "40",
+            "base_attack": 183.6797982,
+            "charge_efficiency": 0.343332475
+        },
+        {
+            "level": "45",
+            "base_attack": 224.0532832,
+            "charge_efficiency": 0.370265741
+        },
+        {
+            "level": "50",
+            "base_attack": 238.344634,
+            "charge_efficiency": 0.397199007
+        },
+        {
+            "level": "55",
+            "base_attack": 278.4538506,
+            "charge_efficiency": 0.424132273
+        },
+        {
+            "level": "60",
+            "base_attack": 292.6220001,
+            "charge_efficiency": 0.451065539
+        },
+        {
+            "level": "65",
+            "base_attack": 332.6080154,
+            "charge_efficiency": 0.477998805
+        },
+        {
+            "level": "70",
+            "base_attack": 346.6529636,
+            "charge_efficiency": 0.504798738
+        },
+        {
+            "level": "75",
+            "base_attack": 386.6568447,
+            "charge_efficiency": 0.531732004
+        },
+        {
+            "level": "80",
+            "base_attack": 400.6607258,
+            "charge_efficiency": 0.55866527
+        },
+        {
+            "level": "85",
+            "base_attack": 440.4824727,
+            "charge_efficiency": 0.585598536
+        },
+        {
+            "level": "90",
+            "base_attack": 454.3631525,
+            "charge_efficiency": 0.612531802
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Solemn Silence",
+            "upgrade": {
+                "0": "Upon causing an Elemental Reaction, increases Max HP by 16% for 12s. Moonsign: Ascendant Gleam: Max HP from this effect is further increased by 16%. This effect can be triggered even if the equipping character is off-field.",
+                "1": "Upon causing an Elemental Reaction, increases Max HP by 20% for 12s. Moonsign: Ascendant Gleam: Max HP from this effect is further increased by 20%. This effect can be triggered even if the equipping character is off-field.",
+                "2": "Upon causing an Elemental Reaction, increases Max HP by 24% for 12s. Moonsign: Ascendant Gleam: Max HP from this effect is further increased by 24%. This effect can be triggered even if the equipping character is off-field.",
+                "3": "Upon causing an Elemental Reaction, increases Max HP by 28% for 12s. Moonsign: Ascendant Gleam: Max HP from this effect is further increased by 28%. This effect can be triggered even if the equipping character is off-field.",
+                "4": "Upon causing an Elemental Reaction, increases Max HP by 32% for 12s. Moonsign: Ascendant Gleam: Max HP from this effect is further increased by 32%. This effect can be triggered even if the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "沉声止语",
+            "upgrade": {
+                "0": "触发元素反应后的12秒内，生命值上限提高16%。月兆·满辉：该效果中的生命值上限额外提高16%。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "触发元素反应后的12秒内，生命值上限提高20%。月兆·满辉：该效果中的生命值上限额外提高20%。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "触发元素反应后的12秒内，生命值上限提高24%。月兆·满辉：该效果中的生命值上限额外提高24%。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "触发元素反应后的12秒内，生命值上限提高28%。月兆·满辉：该效果中的生命值上限额外提高28%。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "触发元素反应后的12秒内，生命值上限提高32%。月兆·满辉：该效果中的生命值上限额外提高32%。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "沈黙の声",
+            "upgrade": {
+                "0": "元素反応を起こした後の12秒間、HP上限+16%。月兆・満照：上記のHP上限アップ効果がさらに+16%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "1": "元素反応を起こした後の12秒間、HP上限+20%。月兆・満照：上記のHP上限アップ効果がさらに+20%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "2": "元素反応を起こした後の12秒間、HP上限+24%。月兆・満照：上記のHP上限アップ効果がさらに+24%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "3": "元素反応を起こした後の12秒間、HP上限+28%。月兆・満照：上記のHP上限アップ効果がさらに+28%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "4": "元素反応を起こした後の12秒間、HP上限+32%。月兆・満照：上記のHP上限アップ効果がさらに+32%。装備したキャラクターが待機している場合にも効果を発動できる。"
+            }
+        }
+    }
+}

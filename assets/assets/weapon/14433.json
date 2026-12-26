@@ -1,0 +1,141 @@
+{
+    "id": "14433",
+    "ENname": "Blackmarrow Lantern",
+    "CNname": "乌髓孑灯",
+    "JAname": "烏髄の孤灯",
+    "imageurl": "images/weapon/14433.webp",
+    "type": "catalyst",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 41.0671,
+            "element_mastery": 48
+        },
+        {
+            "level": "5",
+            "base_attack": 53.6336326,
+            "element_mastery": 55.776
+        },
+        {
+            "level": "10",
+            "base_attack": 69.0748622,
+            "element_mastery": 65.424
+        },
+        {
+            "level": "15",
+            "base_attack": 84.2696892,
+            "element_mastery": 75.12
+        },
+        {
+            "level": "20",
+            "base_attack": 99.2591807,
+            "element_mastery": 84.816
+        },
+        {
+            "level": "25",
+            "base_attack": 139.9844038,
+            "element_mastery": 94.512
+        },
+        {
+            "level": "30",
+            "base_attack": 154.6864256,
+            "element_mastery": 104.208
+        },
+        {
+            "level": "35",
+            "base_attack": 169.224179,
+            "element_mastery": 113.904
+        },
+        {
+            "level": "40",
+            "base_attack": 183.6797982,
+            "element_mastery": 123.6
+        },
+        {
+            "level": "45",
+            "base_attack": 224.0532832,
+            "element_mastery": 133.296
+        },
+        {
+            "level": "50",
+            "base_attack": 238.344634,
+            "element_mastery": 142.992
+        },
+        {
+            "level": "55",
+            "base_attack": 278.4538506,
+            "element_mastery": 152.688
+        },
+        {
+            "level": "60",
+            "base_attack": 292.6220001,
+            "element_mastery": 162.384
+        },
+        {
+            "level": "65",
+            "base_attack": 332.6080154,
+            "element_mastery": 172.08
+        },
+        {
+            "level": "70",
+            "base_attack": 346.6529636,
+            "element_mastery": 181.728
+        },
+        {
+            "level": "75",
+            "base_attack": 386.6568447,
+            "element_mastery": 191.424
+        },
+        {
+            "level": "80",
+            "base_attack": 400.6607258,
+            "element_mastery": 201.12
+        },
+        {
+            "level": "85",
+            "base_attack": 440.4824727,
+            "element_mastery": 210.816
+        },
+        {
+            "level": "90",
+            "base_attack": 454.3631525,
+            "element_mastery": 220.512
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Token of Covenant",
+            "upgrade": {
+                "0": "Bloom DMG is increased by 48%, and Lunar-Bloom DMG is increased by 12%. Moonsign: Ascendant Gleam: Lunar-Bloom DMG is increased by an additional 12%.",
+                "1": "Bloom DMG is increased by 60%, and Lunar-Bloom DMG is increased by 15%. Moonsign: Ascendant Gleam: Lunar-Bloom DMG is increased by an additional 15%.",
+                "2": "Bloom DMG is increased by 72%, and Lunar-Bloom DMG is increased by 18%. Moonsign: Ascendant Gleam: Lunar-Bloom DMG is increased by an additional 18%.",
+                "3": "Bloom DMG is increased by 84%, and Lunar-Bloom DMG is increased by 21%. Moonsign: Ascendant Gleam: Lunar-Bloom DMG is increased by an additional 21%.",
+                "4": "Bloom DMG is increased by 96%, and Lunar-Bloom DMG is increased by 24%. Moonsign: Ascendant Gleam: Lunar-Bloom DMG is increased by an additional 24%."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "结契的凭证",
+            "upgrade": {
+                "0": "绽放反应造成的伤害提升48%，月绽放反应伤害提升12%。月兆·满辉：月绽放反应伤害额外提升12%。",
+                "1": "绽放反应造成的伤害提升60%，月绽放反应伤害提升15%。月兆·满辉：月绽放反应伤害额外提升15%。",
+                "2": "绽放反应造成的伤害提升72%，月绽放反应伤害提升18%。月兆·满辉：月绽放反应伤害额外提升18%。",
+                "3": "绽放反应造成的伤害提升84%，月绽放反应伤害提升21%。月兆·满辉：月绽放反应伤害额外提升21%。",
+                "4": "绽放反应造成的伤害提升96%，月绽放反应伤害提升24%。月兆·满辉：月绽放反应伤害额外提升24%。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "契約の証",
+            "upgrade": {
+                "0": "開花反応ダメージ+48%、月開花反応ダメージ+12%。月兆・満照：上記の月開花反応ダメージアップ効果がさらに+12%。",
+                "1": "開花反応ダメージ+60%、月開花反応ダメージ+15%。月兆・満照：上記の月開花反応ダメージアップ効果がさらに+15%。",
+                "2": "開花反応ダメージ+72%、月開花反応ダメージ+18%。月兆・満照：上記の月開花反応ダメージアップ効果がさらに+18%。",
+                "3": "開花反応ダメージ+84%、月開花反応ダメージ+21%。月兆・満照：上記の月開花反応ダメージアップ効果がさらに+21%。",
+                "4": "開花反応ダメージ+96%、月開花反応ダメージ+24%。月兆・満照：上記の月開花反応ダメージアップ効果がさらに+24%。"
+            }
+        }
+    }
+}

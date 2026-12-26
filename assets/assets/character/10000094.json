@@ -125,6 +125,20 @@
             "base_attack": 322.89081300000004,
             "base_defense": 953.0074188000001,
             "critical": 0.242
+        },
+        {
+            "level": "95",
+            "base_hp": 11843.7035755,
+            "base_attack": 359.213778,
+            "base_defense": 986.837694,
+            "critical": 0.242
+        },
+        {
+            "level": "100",
+            "base_hp": 12250.6167868,
+            "base_attack": 395.536743,
+            "base_defense": 1020.7421584,
+            "critical": 0.242
         }
     ],
     "talentdata": [

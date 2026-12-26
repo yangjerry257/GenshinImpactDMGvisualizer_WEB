@@ -1,0 +1,141 @@
+{
+    "id": "13513",
+    "ENname": "Lumidouce Elegy",
+    "CNname": "柔灯挽歌",
+    "JAname": "ルミドゥースの挽歌",
+    "imageurl": "images/weapon/13513.webp",
+    "type": "pole",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 45.9364,
+            "critical": 0.072
+        },
+        {
+            "level": "5",
+            "base_attack": 61.6925852,
+            "critical": 0.083664
+        },
+        {
+            "level": "10",
+            "base_attack": 81.53711,
+            "critical": 0.098136
+        },
+        {
+            "level": "15",
+            "base_attack": 101.5653804,
+            "critical": 0.11268
+        },
+        {
+            "level": "20",
+            "base_attack": 121.73146,
+            "critical": 0.127224
+        },
+        {
+            "level": "25",
+            "base_attack": 173.1812852,
+            "critical": 0.141768
+        },
+        {
+            "level": "30",
+            "base_attack": 193.6689196,
+            "critical": 0.156312
+        },
+        {
+            "level": "35",
+            "base_attack": 214.3402996,
+            "critical": 0.170856
+        },
+        {
+            "level": "40",
+            "base_attack": 235.1954252,
+            "critical": 0.1854
+        },
+        {
+            "level": "45",
+            "base_attack": 287.28836,
+            "critical": 0.199944
+        },
+        {
+            "level": "50",
+            "base_attack": 308.419104,
+            "critical": 0.214488
+        },
+        {
+            "level": "55",
+            "base_attack": 360.97953,
+            "critical": 0.229032
+        },
+        {
+            "level": "60",
+            "base_attack": 382.4318288,
+            "critical": 0.243576
+        },
+        {
+            "level": "65",
+            "base_attack": 435.1678732,
+            "critical": 0.25812
+        },
+        {
+            "level": "70",
+            "base_attack": 456.9876632,
+            "critical": 0.272592
+        },
+        {
+            "level": "75",
+            "base_attack": 510.0911988,
+            "critical": 0.287136
+        },
+        {
+            "level": "80",
+            "base_attack": 532.2325436,
+            "critical": 0.30168
+        },
+        {
+            "level": "85",
+            "base_attack": 585.6116976,
+            "critical": 0.316224
+        },
+        {
+            "level": "90",
+            "base_attack": 608.0745972,
+            "critical": 0.330768
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Bright Dawn Overture",
+            "upgrade": {
+                "0": "ATK increased by 15%. After the equipping character triggers Burning on an opponent or deals Dendro DMG to Burning opponents, the DMG dealt is increased by 18%. This effect lasts for 8s, max 2 stacks. When 2 stacks are reached or when the duration is refreshed at 2 stacks, restore 12 Energy. Energy can be restored this way once every 12s. The 2 aforementioned effects can be triggered even when the character is off-field.",
+                "1": "ATK increased by 19%. After the equipping character triggers Burning on an opponent or deals Dendro DMG to Burning opponents, the DMG dealt is increased by 23%. This effect lasts for 8s, max 2 stacks. When 2 stacks are reached or when the duration is refreshed at 2 stacks, restore 13 Energy. Energy can be restored this way once every 12s. The 2 aforementioned effects can be triggered even when the character is off-field.",
+                "2": "ATK increased by 23%. After the equipping character triggers Burning on an opponent or deals Dendro DMG to Burning opponents, the DMG dealt is increased by 28%. This effect lasts for 8s, max 2 stacks. When 2 stacks are reached or when the duration is refreshed at 2 stacks, restore 14 Energy. Energy can be restored this way once every 12s. The 2 aforementioned effects can be triggered even when the character is off-field.",
+                "3": "ATK increased by 27%. After the equipping character triggers Burning on an opponent or deals Dendro DMG to Burning opponents, the DMG dealt is increased by 33%. This effect lasts for 8s, max 2 stacks. When 2 stacks are reached or when the duration is refreshed at 2 stacks, restore 15 Energy. Energy can be restored this way once every 12s. The 2 aforementioned effects can be triggered even when the character is off-field.",
+                "4": "ATK increased by 31%. After the equipping character triggers Burning on an opponent or deals Dendro DMG to Burning opponents, the DMG dealt is increased by 38%. This effect lasts for 8s, max 2 stacks. When 2 stacks are reached or when the duration is refreshed at 2 stacks, restore 16 Energy. Energy can be restored this way once every 12s. The 2 aforementioned effects can be triggered even when the character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "白晓的序曲",
+            "upgrade": {
+                "0": "攻击力提升15%；装备者对敌人触发燃烧反应或对处于燃烧状态下的敌人造成草元素伤害后，造成的伤害提高18%。该效果持续8秒，至多叠加2层；叠加至2层或2层的持续时间刷新时，恢复12点元素能量，每12秒至多通过这种方式恢复一次元素能量。上述2种效果角色处于队伍后台时也能触发。",
+                "1": "攻击力提升19%；装备者对敌人触发燃烧反应或对处于燃烧状态下的敌人造成草元素伤害后，造成的伤害提高23%。该效果持续8秒，至多叠加2层；叠加至2层或2层的持续时间刷新时，恢复13点元素能量，每12秒至多通过这种方式恢复一次元素能量。上述2种效果角色处于队伍后台时也能触发。",
+                "2": "攻击力提升23%；装备者对敌人触发燃烧反应或对处于燃烧状态下的敌人造成草元素伤害后，造成的伤害提高28%。该效果持续8秒，至多叠加2层；叠加至2层或2层的持续时间刷新时，恢复14点元素能量，每12秒至多通过这种方式恢复一次元素能量。上述2种效果角色处于队伍后台时也能触发。",
+                "3": "攻击力提升27%；装备者对敌人触发燃烧反应或对处于燃烧状态下的敌人造成草元素伤害后，造成的伤害提高33%。该效果持续8秒，至多叠加2层；叠加至2层或2层的持续时间刷新时，恢复15点元素能量，每12秒至多通过这种方式恢复一次元素能量。上述2种效果角色处于队伍后台时也能触发。",
+                "4": "攻击力提升31%；装备者对敌人触发燃烧反应或对处于燃烧状态下的敌人造成草元素伤害后，造成的伤害提高38%。该效果持续8秒，至多叠加2层；叠加至2层或2层的持续时间刷新时，恢复16点元素能量，每12秒至多通过这种方式恢复一次元素能量。上述2种效果角色处于队伍后台时也能触发。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "払暁の序曲",
+            "upgrade": {
+                "0": "攻撃力+15%。装備者が敵に燃焼反応を起こした後、または燃焼状態の敵に草元素ダメージを与えた後、与えるダメージ+18%。この効果の継続時間は8秒で、最大2層まで重ね掛け可能。2層まで重ねた時、または2層の継続時間がリセットされた時、元素エネルギーを12ポイント回復する。この方法による元素エネルギーの回復は、12秒毎に1回のみ可能。この二つの効果は、キャラクターが待機中でも発動可能。",
+                "1": "攻撃力+19%。装備者が敵に燃焼反応を起こした後、または燃焼状態の敵に草元素ダメージを与えた後、与えるダメージ+23%。この効果の継続時間は8秒で、最大2層まで重ね掛け可能。2層まで重ねた時、または2層の継続時間がリセットされた時、元素エネルギーを13ポイント回復する。この方法による元素エネルギーの回復は、12秒毎に1回のみ可能。この二つの効果は、キャラクターが待機中でも発動可能。",
+                "2": "攻撃力+23%。装備者が敵に燃焼反応を起こした後、または燃焼状態の敵に草元素ダメージを与えた後、与えるダメージ+28%。この効果の継続時間は8秒で、最大2層まで重ね掛け可能。2層まで重ねた時、または2層の継続時間がリセットされた時、元素エネルギーを14ポイント回復する。この方法による元素エネルギーの回復は、12秒毎に1回のみ可能。この二つの効果は、キャラクターが待機中でも発動可能。",
+                "3": "攻撃力+27%。装備者が敵に燃焼反応を起こした後、または燃焼状態の敵に草元素ダメージを与えた後、与えるダメージ+33%。この効果の継続時間は8秒で、最大2層まで重ね掛け可能。2層まで重ねた時、または2層の継続時間がリセットされた時、元素エネルギーを15ポイント回復する。この方法による元素エネルギーの回復は、12秒毎に1回のみ可能。この二つの効果は、キャラクターが待機中でも発動可能。",
+                "4": "攻撃力+31%。装備者が敵に燃焼反応を起こした後、または燃焼状態の敵に草元素ダメージを与えた後、与えるダメージ+38%。この効果の継続時間は8秒で、最大2層まで重ね掛け可能。2層まで重ねた時、または2層の継続時間がリセットされた時、元素エネルギーを16ポイント回復する。この方法による元素エネルギーの回復は、12秒毎に1回のみ可能。この二つの効果は、キャラクターが待機中でも発動可能。"
+            }
+        }
+    }
+}

@@ -1,0 +1,141 @@
+{
+    "id": "12514",
+    "ENname": "A Thousand Blazing Suns",
+    "CNname": "焚曜千阳",
+    "JAname": "千烈の日輪",
+    "imageurl": "images/weapon/12514.webp",
+    "type": "claymore",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 49.1377,
+            "critical": 0.024
+        },
+        {
+            "level": "5",
+            "base_attack": 68.3505407,
+            "critical": 0.027888
+        },
+        {
+            "level": "10",
+            "base_attack": 93.1159415,
+            "critical": 0.032712
+        },
+        {
+            "level": "15",
+            "base_attack": 118.6675455,
+            "critical": 0.03756
+        },
+        {
+            "level": "20",
+            "base_attack": 144.9070773,
+            "critical": 0.042408
+        },
+        {
+            "level": "25",
+            "base_attack": 202.7379861,
+            "critical": 0.047256
+        },
+        {
+            "level": "30",
+            "base_attack": 230.0585473,
+            "critical": 0.052104
+        },
+        {
+            "level": "35",
+            "base_attack": 257.7722101,
+            "critical": 0.056952
+        },
+        {
+            "level": "40",
+            "base_attack": 285.9281122,
+            "critical": 0.0618
+        },
+        {
+            "level": "45",
+            "base_attack": 345.5771159,
+            "critical": 0.066648
+        },
+        {
+            "level": "50",
+            "base_attack": 374.4209458,
+            "critical": 0.071496
+        },
+        {
+            "level": "55",
+            "base_attack": 434.8578773,
+            "critical": 0.076344
+        },
+        {
+            "level": "60",
+            "base_attack": 464.389635,
+            "critical": 0.081192
+        },
+        {
+            "level": "65",
+            "base_attack": 525.3162189,
+            "critical": 0.08604
+        },
+        {
+            "level": "70",
+            "base_attack": 555.3884913,
+            "critical": 0.090864
+        },
+        {
+            "level": "75",
+            "base_attack": 616.8555899,
+            "critical": 0.095712
+        },
+        {
+            "level": "80",
+            "base_attack": 647.5175147,
+            "critical": 0.10056
+        },
+        {
+            "level": "85",
+            "base_attack": 709.4759903,
+            "critical": 0.105408
+        },
+        {
+            "level": "90",
+            "base_attack": 740.5801544,
+            "critical": 0.110256
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Sunset Reignites the Dawn",
+            "upgrade": {
+                "0": "Gain the \"Scorching Brilliance\" effect when using an Elemental Skill or Burst: CRIT DMG increased by 20% and ATK increased by 28% for 6s. This effect can trigger once every 10s. While a \"Scorching Brilliance\" instance is active, its duration is increased by 2s after Normal or Charged attacks deal Elemental DMG. This effect can trigger once every second, and the max duration increase is 6s. Additionally, when the equipping character is in the Nightsoul's Blessing state, \"Scorching Brilliance\" effects are increased by 75%, and its duration will not count down when the equipping character is off-field.",
+                "1": "Gain the \"Scorching Brilliance\" effect when using an Elemental Skill or Burst: CRIT DMG increased by 25% and ATK increased by 35% for 6s. This effect can trigger once every 10s. While a \"Scorching Brilliance\" instance is active, its duration is increased by 2s after Normal or Charged attacks deal Elemental DMG. This effect can trigger once every second, and the max duration increase is 6s. Additionally, when the equipping character is in the Nightsoul's Blessing state, \"Scorching Brilliance\" effects are increased by 75%, and its duration will not count down when the equipping character is off-field.",
+                "2": "Gain the \"Scorching Brilliance\" effect when using an Elemental Skill or Burst: CRIT DMG increased by 30% and ATK increased by 42% for 6s. This effect can trigger once every 10s. While a \"Scorching Brilliance\" instance is active, its duration is increased by 2s after Normal or Charged attacks deal Elemental DMG. This effect can trigger once every second, and the max duration increase is 6s. Additionally, when the equipping character is in the Nightsoul's Blessing state, \"Scorching Brilliance\" effects are increased by 75%, and its duration will not count down when the equipping character is off-field.",
+                "3": "Gain the \"Scorching Brilliance\" effect when using an Elemental Skill or Burst: CRIT DMG increased by 35% and ATK increased by 49% for 6s. This effect can trigger once every 10s. While a \"Scorching Brilliance\" instance is active, its duration is increased by 2s after Normal or Charged attacks deal Elemental DMG. This effect can trigger once every second, and the max duration increase is 6s. Additionally, when the equipping character is in the Nightsoul's Blessing state, \"Scorching Brilliance\" effects are increased by 75%, and its duration will not count down when the equipping character is off-field.",
+                "4": "Gain the \"Scorching Brilliance\" effect when using an Elemental Skill or Burst: CRIT DMG increased by 40% and ATK increased by 56% for 6s. This effect can trigger once every 10s. While a \"Scorching Brilliance\" instance is active, its duration is increased by 2s after Normal or Charged attacks deal Elemental DMG. This effect can trigger once every second, and the max duration increase is 6s. Additionally, when the equipping character is in the Nightsoul's Blessing state, \"Scorching Brilliance\" effects are increased by 75%, and its duration will not count down when the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "落日重燃的黎明",
+            "upgrade": {
+                "0": "施放元素战技或元素爆发时，获得「焚光」效果：暴击伤害提高20%，攻击力提升28%，该效果持续6秒，每10秒至多触发一次。 持续期间内，普通攻击或重击造成元素伤害后，将使此次「焚光」效果的持续时间延长2秒，该效果每1秒至多触发一次，至多通过这种方式使持续时间延长6秒。 此外，处于夜魂加持状态下时，「焚光」效果提高75%，且「焚光」效果在装备者处于后台时不进行计时。",
+                "1": "施放元素战技或元素爆发时，获得「焚光」效果：暴击伤害提高25%，攻击力提升35%，该效果持续6秒，每10秒至多触发一次。 持续期间内，普通攻击或重击造成元素伤害后，将使此次「焚光」效果的持续时间延长2秒，该效果每1秒至多触发一次，至多通过这种方式使持续时间延长6秒。 此外，处于夜魂加持状态下时，「焚光」效果提高75%，且「焚光」效果在装备者处于后台时不进行计时。",
+                "2": "施放元素战技或元素爆发时，获得「焚光」效果：暴击伤害提高30%，攻击力提升42%，该效果持续6秒，每10秒至多触发一次。 持续期间内，普通攻击或重击造成元素伤害后，将使此次「焚光」效果的持续时间延长2秒，该效果每1秒至多触发一次，至多通过这种方式使持续时间延长6秒。 此外，处于夜魂加持状态下时，「焚光」效果提高75%，且「焚光」效果在装备者处于后台时不进行计时。",
+                "3": "施放元素战技或元素爆发时，获得「焚光」效果：暴击伤害提高35%，攻击力提升49%，该效果持续6秒，每10秒至多触发一次。 持续期间内，普通攻击或重击造成元素伤害后，将使此次「焚光」效果的持续时间延长2秒，该效果每1秒至多触发一次，至多通过这种方式使持续时间延长6秒。 此外，处于夜魂加持状态下时，「焚光」效果提高75%，且「焚光」效果在装备者处于后台时不进行计时。",
+                "4": "施放元素战技或元素爆发时，获得「焚光」效果：暴击伤害提高40%，攻击力提升56%，该效果持续6秒，每10秒至多触发一次。 持续期间内，普通攻击或重击造成元素伤害后，将使此次「焚光」效果的持续时间延长2秒，该效果每1秒至多触发一次，至多通过这种方式使持续时间延长6秒。 此外，处于夜魂加持状态下时，「焚光」效果提高75%，且「焚光」效果在装备者处于后台时不进行计时。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "夜明けを照らす暁",
+            "upgrade": {
+                "0": "元素スキルまたは元素爆発を発動時、「焚光」効果を獲得する。会心ダメージ+20%、攻撃力+28%、継続時間6秒、10秒毎に1回のみ発動可能。 継続期間中、通常攻撃または重撃が元素ダメージを与えた後、今回の「焚光」効果の継続時間+2秒。この効果は1秒毎に1回のみ発動可能。この方法で継続時間を最大6秒延長できる。 さらに、夜魂の加護状態のとき、「焚光」効果が75%アップする。この状態のとき、装備者が待機中である間は、「焚光」効果継続時間のカウントが進まない。",
+                "1": "元素スキルまたは元素爆発を発動時、「焚光」効果を獲得する。会心ダメージ+25%、攻撃力+35%、継続時間6秒、10秒毎に1回のみ発動可能。 継続期間中、通常攻撃または重撃が元素ダメージを与えた後、今回の「焚光」効果の継続時間+2秒。この効果は1秒毎に1回のみ発動可能。この方法で継続時間を最大6秒延長できる。 さらに、夜魂の加護状態のとき、「焚光」効果が75%アップする。この状態のとき、装備者が待機中である間は、「焚光」効果継続時間のカウントが進まない。",
+                "2": "元素スキルまたは元素爆発を発動時、「焚光」効果を獲得する。会心ダメージ+30%、攻撃力+42%、継続時間6秒、10秒毎に1回のみ発動可能。 継続期間中、通常攻撃または重撃が元素ダメージを与えた後、今回の「焚光」効果の継続時間+2秒。この効果は1秒毎に1回のみ発動可能。この方法で継続時間を最大6秒延長できる。 さらに、夜魂の加護状態のとき、「焚光」効果が75%アップする。この状態のとき、装備者が待機中である間は、「焚光」効果継続時間のカウントが進まない。",
+                "3": "元素スキルまたは元素爆発を発動時、「焚光」効果を獲得する。会心ダメージ+35%、攻撃力+49%、継続時間6秒、10秒毎に1回のみ発動可能。 継続期間中、通常攻撃または重撃が元素ダメージを与えた後、今回の「焚光」効果の継続時間+2秒。この効果は1秒毎に1回のみ発動可能。この方法で継続時間を最大6秒延長できる。 さらに、夜魂の加護状態のとき、「焚光」効果が75%アップする。この状態のとき、装備者が待機中である間は、「焚光」効果継続時間のカウントが進まない。",
+                "4": "元素スキルまたは元素爆発を発動時、「焚光」効果を獲得する。会心ダメージ+40%、攻撃力+56%、継続時間6秒、10秒毎に1回のみ発動可能。 継続期間中、通常攻撃または重撃が元素ダメージを与えた後、今回の「焚光」効果の継続時間+2秒。この効果は1秒毎に1回のみ発動可能。この方法で継続時間を最大6秒延長できる。 さらに、夜魂の加護状態のとき、「焚光」効果が75%アップする。この状態のとき、装備者が待機中である間は、「焚光」効果継続時間のカウントが進まない。"
+            }
+        }
+    }
+}

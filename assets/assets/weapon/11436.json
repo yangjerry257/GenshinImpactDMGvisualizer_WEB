@@ -1,0 +1,141 @@
+{
+    "id": "11436",
+    "ENname": "Emberwell",
+    "CNname": "引火之源",
+    "JAname": "導炎の源",
+    "imageurl": "images/weapon/11436.webp",
+    "type": "sword",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "element_mastery": 36
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "element_mastery": 41.832
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "element_mastery": 49.068
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "element_mastery": 56.34
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "element_mastery": 63.612
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "element_mastery": 70.884
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "element_mastery": 78.156
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "element_mastery": 85.428
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "element_mastery": 92.7
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "element_mastery": 99.972
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "element_mastery": 107.244
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "element_mastery": 114.516
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "element_mastery": 121.788
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "element_mastery": 129.06
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "element_mastery": 136.296
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "element_mastery": 143.568
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "element_mastery": 150.84
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "element_mastery": 158.112
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "element_mastery": 165.384
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Starfire Upon the Snowplains",
+            "upgrade": {
+                "0": "Triggering an Elemental Reaction increases the equipping character's ATK by 16% for 12s. Triggering a Stellar Glimmer reaction increases their Stellar Glimmer reaction DMG dealt by 16% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "1": "Triggering an Elemental Reaction increases the equipping character's ATK by 20% for 12s. Triggering a Stellar Glimmer reaction increases their Stellar Glimmer reaction DMG dealt by 20% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "2": "Triggering an Elemental Reaction increases the equipping character's ATK by 24% for 12s. Triggering a Stellar Glimmer reaction increases their Stellar Glimmer reaction DMG dealt by 24% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "3": "Triggering an Elemental Reaction increases the equipping character's ATK by 28% for 12s. Triggering a Stellar Glimmer reaction increases their Stellar Glimmer reaction DMG dealt by 28% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "4": "Triggering an Elemental Reaction increases the equipping character's ATK by 32% for 12s. Triggering a Stellar Glimmer reaction increases their Stellar Glimmer reaction DMG dealt by 32% for 12s. The aforementioned effects can trigger even when the character is not on the field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "燃于雪原的星火",
+            "upgrade": {
+                "0": "触发元素反应的12秒内，装备者的攻击力提升16%；触发星烁反应的12秒内，装备者造成的星烁反应伤害提升16%。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "触发元素反应的12秒内，装备者的攻击力提升20%；触发星烁反应的12秒内，装备者造成的星烁反应伤害提升20%。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "触发元素反应的12秒内，装备者的攻击力提升24%；触发星烁反应的12秒内，装备者造成的星烁反应伤害提升24%。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "触发元素反应的12秒内，装备者的攻击力提升28%；触发星烁反应的12秒内，装备者造成的星烁反应伤害提升28%。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "触发元素反应的12秒内，装备者的攻击力提升32%；触发星烁反应的12秒内，装备者造成的星烁反应伤害提升32%。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "雪原に燃ゆる星火",
+            "upgrade": {
+                "0": "元素反応を起こしてからの12秒間、装備者の攻撃力+16%。星反応を起こしてからの12秒間、装備者が与える星反応ダメージ+16%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "1": "元素反応を起こしてからの12秒間、装備者の攻撃力+20%。星反応を起こしてからの12秒間、装備者が与える星反応ダメージ+20%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "2": "元素反応を起こしてからの12秒間、装備者の攻撃力+24%。星反応を起こしてからの12秒間、装備者が与える星反応ダメージ+24%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "3": "元素反応を起こしてからの12秒間、装備者の攻撃力+28%。星反応を起こしてからの12秒間、装備者が与える星反応ダメージ+28%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "4": "元素反応を起こしてからの12秒間、装備者の攻撃力+32%。星反応を起こしてからの12秒間、装備者が与える星反応ダメージ+32%。装備したキャラクターが待機している場合にも効果を発動できる。"
+            }
+        }
+    }
+}

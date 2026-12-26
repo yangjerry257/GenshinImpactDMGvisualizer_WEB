@@ -1,0 +1,141 @@
+{
+    "id": "12438",
+    "ENname": "Blazing Lionfang",
+    "CNname": "炎烈狮牙",
+    "JAname": "炎烈獅牙",
+    "imageurl": "images/weapon/12438.webp",
+    "type": "claymore",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "charge_efficiency": 0.1
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "charge_efficiency": 0.1162
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "charge_efficiency": 0.1363
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "charge_efficiency": 0.1565
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "charge_efficiency": 0.1767
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "charge_efficiency": 0.1969
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "charge_efficiency": 0.2171
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "charge_efficiency": 0.2373
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "charge_efficiency": 0.2575
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "charge_efficiency": 0.2777
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "charge_efficiency": 0.2979
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "charge_efficiency": 0.3181
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "charge_efficiency": 0.3383
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "charge_efficiency": 0.3585
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "charge_efficiency": 0.3786
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "charge_efficiency": 0.3988
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "charge_efficiency": 0.419
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "charge_efficiency": 0.4392
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "charge_efficiency": 0.4594
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Song of Our Covenant",
+            "upgrade": {
+                "0": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 20%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 280% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s.",
+                "1": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 25%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 350% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s.",
+                "2": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 30%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 420% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s.",
+                "3": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 35%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 490% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s.",
+                "4": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 40%. Switching them on-field while in combat will deal AoE DMG to nearby opponents equal to 560% of the equipping character's ATK, and this can be triggered once every 14s. The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "共愿的盟誓之歌",
+            "upgrade": {
+                "0": "装备者处于队伍后台至少5秒后，获得「焕生星火」效果：攻击力提升20%；在战斗状态下，切换上场时会对附近的敌人造成相当于装备者攻击力280%的范围伤害，该效果每14秒至多触发一次。不处于队伍后台超过10秒后，「焕生星火」效果将会移除。",
+                "1": "装备者处于队伍后台至少5秒后，获得「焕生星火」效果：攻击力提升25%；在战斗状态下，切换上场时会对附近的敌人造成相当于装备者攻击力350%的范围伤害，该效果每14秒至多触发一次。不处于队伍后台超过10秒后，「焕生星火」效果将会移除。",
+                "2": "装备者处于队伍后台至少5秒后，获得「焕生星火」效果：攻击力提升30%；在战斗状态下，切换上场时会对附近的敌人造成相当于装备者攻击力420%的范围伤害，该效果每14秒至多触发一次。不处于队伍后台超过10秒后，「焕生星火」效果将会移除。",
+                "3": "装备者处于队伍后台至少5秒后，获得「焕生星火」效果：攻击力提升35%；在战斗状态下，切换上场时会对附近的敌人造成相当于装备者攻击力490%的范围伤害，该效果每14秒至多触发一次。不处于队伍后台超过10秒后，「焕生星火」效果将会移除。",
+                "4": "装备者处于队伍后台至少5秒后，获得「焕生星火」效果：攻击力提升40%；在战斗状态下，切换上场时会对附近的敌人造成相当于装备者攻击力560%的范围伤害，该效果每14秒至多触发一次。不处于队伍后台超过10秒后，「焕生星火」效果将会移除。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "誓いてし歌",
+            "upgrade": {
+                "0": "装備者がチームで待機中の状態が5秒以上続くと、「煌生の火花」効果を獲得し、攻撃力+20%。さらに、チームが戦闘状態にある時、装備者が出撃すると、周囲の敵に装備者の攻撃力の280%分の範囲ダメージを与える。この効果は14秒ごとに1回のみ発動可能。装備者が待機中でない状態が10秒を超えると、「煌生の火花」効果は解除される。",
+                "1": "装備者がチームで待機中の状態が5秒以上続くと、「煌生の火花」効果を獲得し、攻撃力+25%。さらに、チームが戦闘状態にある時、装備者が出撃すると、周囲の敵に装備者の攻撃力の350%分の範囲ダメージを与える。この効果は14秒ごとに1回のみ発動可能。装備者が待機中でない状態が10秒を超えると、「煌生の火花」効果は解除される。",
+                "2": "装備者がチームで待機中の状態が5秒以上続くと、「煌生の火花」効果を獲得し、攻撃力+30%。さらに、チームが戦闘状態にある時、装備者が出撃すると、周囲の敵に装備者の攻撃力の420%分の範囲ダメージを与える。この効果は14秒ごとに1回のみ発動可能。装備者が待機中でない状態が10秒を超えると、「煌生の火花」効果は解除される。",
+                "3": "装備者がチームで待機中の状態が5秒以上続くと、「煌生の火花」効果を獲得し、攻撃力+35%。さらに、チームが戦闘状態にある時、装備者が出撃すると、周囲の敵に装備者の攻撃力の490%分の範囲ダメージを与える。この効果は14秒ごとに1回のみ発動可能。装備者が待機中でない状態が10秒を超えると、「煌生の火花」効果は解除される。",
+                "4": "装備者がチームで待機中の状態が5秒以上続くと、「煌生の火花」効果を獲得し、攻撃力+40%。さらに、チームが戦闘状態にある時、装備者が出撃すると、周囲の敵に装備者の攻撃力の560%分の範囲ダメージを与える。この効果は14秒ごとに1回のみ発動可能。装備者が待機中でない状態が10秒を超えると、「煌生の火花」効果は解除される。"
+            }
+        }
+    }
+}

@@ -1,0 +1,141 @@
+{
+    "id": "13517",
+    "ENname": "Disaster and Remorse",
+    "CNname": "灾悔",
+    "JAname": "災憾",
+    "imageurl": "images/weapon/13517.webp",
+    "type": "pole",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 47.537,
+            "critical": 0.048
+        },
+        {
+            "level": "5",
+            "base_attack": 65.030616,
+            "critical": 0.055776
+        },
+        {
+            "level": "10",
+            "base_attack": 87.325469,
+            "critical": 0.065424
+        },
+        {
+            "level": "15",
+            "base_attack": 110.143229,
+            "critical": 0.07512
+        },
+        {
+            "level": "20",
+            "base_attack": 133.293748,
+            "critical": 0.084816
+        },
+        {
+            "level": "25",
+            "base_attack": 187.9721,
+            "critical": 0.094512
+        },
+        {
+            "level": "30",
+            "base_attack": 211.883211,
+            "critical": 0.104208
+        },
+        {
+            "level": "35",
+            "base_attack": 236.079544,
+            "critical": 0.113904
+        },
+        {
+            "level": "40",
+            "base_attack": 260.561099,
+            "critical": 0.1236
+        },
+        {
+            "level": "45",
+            "base_attack": 316.427876,
+            "critical": 0.133296
+        },
+        {
+            "level": "50",
+            "base_attack": 341.432338,
+            "critical": 0.142992
+        },
+        {
+            "level": "55",
+            "base_attack": 397.922022,
+            "critical": 0.152688
+        },
+        {
+            "level": "60",
+            "base_attack": 423.401854,
+            "critical": 0.162384
+        },
+        {
+            "level": "65",
+            "base_attack": 480.266908,
+            "critical": 0.17208
+        },
+        {
+            "level": "70",
+            "base_attack": 506.22211,
+            "critical": 0.181728
+        },
+        {
+            "level": "75",
+            "base_attack": 563.46746,
+            "critical": 0.191424
+        },
+        {
+            "level": "80",
+            "base_attack": 589.850495,
+            "critical": 0.20112
+        },
+        {
+            "level": "85",
+            "base_attack": 647.523678,
+            "critical": 0.210816
+        },
+        {
+            "level": "90",
+            "base_attack": 674.334546,
+            "critical": 0.220512
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Dolorous Stroke",
+            "upgrade": {
+                "0": "After the equipping character uses an Elemental Skill, they gain \"Path of Conflict\" for 17s, as well as \"Unforgivable\" and \"Irreparable\" for 3s each. This effect can trigger once every 18s. Unforgivable: Increases the equipping character's Normal Attack and Charged Attack DMG by 40%. Irreparable: Increases the equipping character's Elemental Skill and Elemental Burst DMG by 40%. While Path of Conflict is in effect, when the equipping character hits an opponent with a Normal Attack or Charged Attack, Irreparable's duration will be increased by 1s. When the equipping character hits an opponent with their Elemental Skill or Elemental Burst, Unforgivable's duration will be increased by 1s. Each of the above effects can be triggered once every 0.1s. When Path of Conflict ends or the equipping character leaves the field, both Unforgivable and Irreparable will be removed. Hexerei: Secret Rite: The above DMG boosts are increased by 75%.",
+                "1": "After the equipping character uses an Elemental Skill, they gain \"Path of Conflict\" for 17s, as well as \"Unforgivable\" and \"Irreparable\" for 3s each. This effect can trigger once every 18s. Unforgivable: Increases the equipping character's Normal Attack and Charged Attack DMG by 50%. Irreparable: Increases the equipping character's Elemental Skill and Elemental Burst DMG by 50%. While Path of Conflict is in effect, when the equipping character hits an opponent with a Normal Attack or Charged Attack, Irreparable's duration will be increased by 1s. When the equipping character hits an opponent with their Elemental Skill or Elemental Burst, Unforgivable's duration will be increased by 1s. Each of the above effects can be triggered once every 0.1s. When Path of Conflict ends or the equipping character leaves the field, both Unforgivable and Irreparable will be removed. Hexerei: Secret Rite: The above DMG boosts are increased by 75%.",
+                "2": "After the equipping character uses an Elemental Skill, they gain \"Path of Conflict\" for 17s, as well as \"Unforgivable\" and \"Irreparable\" for 3s each. This effect can trigger once every 18s. Unforgivable: Increases the equipping character's Normal Attack and Charged Attack DMG by 60%. Irreparable: Increases the equipping character's Elemental Skill and Elemental Burst DMG by 60%. While Path of Conflict is in effect, when the equipping character hits an opponent with a Normal Attack or Charged Attack, Irreparable's duration will be increased by 1s. When the equipping character hits an opponent with their Elemental Skill or Elemental Burst, Unforgivable's duration will be increased by 1s. Each of the above effects can be triggered once every 0.1s. When Path of Conflict ends or the equipping character leaves the field, both Unforgivable and Irreparable will be removed. Hexerei: Secret Rite: The above DMG boosts are increased by 75%.",
+                "3": "After the equipping character uses an Elemental Skill, they gain \"Path of Conflict\" for 17s, as well as \"Unforgivable\" and \"Irreparable\" for 3s each. This effect can trigger once every 18s. Unforgivable: Increases the equipping character's Normal Attack and Charged Attack DMG by 70%. Irreparable: Increases the equipping character's Elemental Skill and Elemental Burst DMG by 70%. While Path of Conflict is in effect, when the equipping character hits an opponent with a Normal Attack or Charged Attack, Irreparable's duration will be increased by 1s. When the equipping character hits an opponent with their Elemental Skill or Elemental Burst, Unforgivable's duration will be increased by 1s. Each of the above effects can be triggered once every 0.1s. When Path of Conflict ends or the equipping character leaves the field, both Unforgivable and Irreparable will be removed. Hexerei: Secret Rite: The above DMG boosts are increased by 75%.",
+                "4": "After the equipping character uses an Elemental Skill, they gain \"Path of Conflict\" for 17s, as well as \"Unforgivable\" and \"Irreparable\" for 3s each. This effect can trigger once every 18s. Unforgivable: Increases the equipping character's Normal Attack and Charged Attack DMG by 80%. Irreparable: Increases the equipping character's Elemental Skill and Elemental Burst DMG by 80%. While Path of Conflict is in effect, when the equipping character hits an opponent with a Normal Attack or Charged Attack, Irreparable's duration will be increased by 1s. When the equipping character hits an opponent with their Elemental Skill or Elemental Burst, Unforgivable's duration will be increased by 1s. Each of the above effects can be triggered once every 0.1s. When Path of Conflict ends or the equipping character leaves the field, both Unforgivable and Irreparable will be removed. Hexerei: Secret Rite: The above DMG boosts are increased by 75%."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "祸咎一击",
+            "upgrade": {
+                "0": "装备者施放元素战技后，获得持续17秒的「纷争之途」，和分别持续3秒的「无赦」与「无愈」效果，每18秒至多触发一次。 无赦：装备者的普通攻击与重击伤害提升40%。 无愈：装备者的元素战技与元素爆发伤害提升40%。 「纷争之途」期间，装备者的普通攻击与重击命中敌人时，将延长1秒「无愈」；装备者的元素战技与元素爆发命中敌人时，将延长1秒「无赦」。上述效果每0.1秒分别至多触发一次。「纷争之途」结束或装备者退场将解除「无赦」与「无愈」。 魔导·秘仪：上述所有伤害提升效果提升75%。",
+                "1": "装备者施放元素战技后，获得持续17秒的「纷争之途」，和分别持续3秒的「无赦」与「无愈」效果，每18秒至多触发一次。 无赦：装备者的普通攻击与重击伤害提升50%。 无愈：装备者的元素战技与元素爆发伤害提升50%。 「纷争之途」期间，装备者的普通攻击与重击命中敌人时，将延长1秒「无愈」；装备者的元素战技与元素爆发命中敌人时，将延长1秒「无赦」。上述效果每0.1秒分别至多触发一次。「纷争之途」结束或装备者退场将解除「无赦」与「无愈」。 魔导·秘仪：上述所有伤害提升效果提升75%。",
+                "2": "装备者施放元素战技后，获得持续17秒的「纷争之途」，和分别持续3秒的「无赦」与「无愈」效果，每18秒至多触发一次。 无赦：装备者的普通攻击与重击伤害提升60%。 无愈：装备者的元素战技与元素爆发伤害提升60%。 「纷争之途」期间，装备者的普通攻击与重击命中敌人时，将延长1秒「无愈」；装备者的元素战技与元素爆发命中敌人时，将延长1秒「无赦」。上述效果每0.1秒分别至多触发一次。「纷争之途」结束或装备者退场将解除「无赦」与「无愈」。 魔导·秘仪：上述所有伤害提升效果提升75%。",
+                "3": "装备者施放元素战技后，获得持续17秒的「纷争之途」，和分别持续3秒的「无赦」与「无愈」效果，每18秒至多触发一次。 无赦：装备者的普通攻击与重击伤害提升70%。 无愈：装备者的元素战技与元素爆发伤害提升70%。 「纷争之途」期间，装备者的普通攻击与重击命中敌人时，将延长1秒「无愈」；装备者的元素战技与元素爆发命中敌人时，将延长1秒「无赦」。上述效果每0.1秒分别至多触发一次。「纷争之途」结束或装备者退场将解除「无赦」与「无愈」。 魔导·秘仪：上述所有伤害提升效果提升75%。",
+                "4": "装备者施放元素战技后，获得持续17秒的「纷争之途」，和分别持续3秒的「无赦」与「无愈」效果，每18秒至多触发一次。 无赦：装备者的普通攻击与重击伤害提升80%。 无愈：装备者的元素战技与元素爆发伤害提升80%。 「纷争之途」期间，装备者的普通攻击与重击命中敌人时，将延长1秒「无愈」；装备者的元素战技与元素爆发命中敌人时，将延长1秒「无赦」。上述效果每0.1秒分别至多触发一次。「纷争之途」结束或装备者退场将解除「无赦」与「无愈」。 魔导·秘仪：上述所有伤害提升效果提升75%。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "嘆きの一撃",
+            "upgrade": {
+                "0": "装備者が元素スキルを発動した後、継続時間17秒の「紛争の途」、およびそれぞれ継続時間3秒の「無赦」と「無癒」効果を獲得する。18秒毎に最大1回のみ発動可能。 「無赦」：装備者の通常攻撃と重撃のダメージ+40%。 「無癒」：装備者の元素スキルと元素爆発のダメージ+40%。 「紛争の途」の期間中、装備者の通常攻撃または重撃が敵に命中した時、「無癒」を1秒延長する。装備者の元素スキルまたは元素爆発が敵に命中した時、「無赦」を1秒延長する。上記効果はそれぞれ0.1秒毎に最大1回のみ発動可能。「紛争の途」の終了時、または装備者が退場する時、「無赦」と「無癒」は解除される。 魔導秘儀：上記の全てのダメージアップ効果が元の75%分アップする。",
+                "1": "装備者が元素スキルを発動した後、継続時間17秒の「紛争の途」、およびそれぞれ継続時間3秒の「無赦」と「無癒」効果を獲得する。18秒毎に最大1回のみ発動可能。 「無赦」：装備者の通常攻撃と重撃のダメージ+50%。 「無癒」：装備者の元素スキルと元素爆発のダメージ+50%。 「紛争の途」の期間中、装備者の通常攻撃または重撃が敵に命中した時、「無癒」を1秒延長する。装備者の元素スキルまたは元素爆発が敵に命中した時、「無赦」を1秒延長する。上記効果はそれぞれ0.1秒毎に最大1回のみ発動可能。「紛争の途」の終了時、または装備者が退場する時、「無赦」と「無癒」は解除される。 魔導秘儀：上記の全てのダメージアップ効果が元の75%分アップする。",
+                "2": "装備者が元素スキルを発動した後、継続時間17秒の「紛争の途」、およびそれぞれ継続時間3秒の「無赦」と「無癒」効果を獲得する。18秒毎に最大1回のみ発動可能。 「無赦」：装備者の通常攻撃と重撃のダメージ+60%。 「無癒」：装備者の元素スキルと元素爆発のダメージ+60%。 「紛争の途」の期間中、装備者の通常攻撃または重撃が敵に命中した時、「無癒」を1秒延長する。装備者の元素スキルまたは元素爆発が敵に命中した時、「無赦」を1秒延長する。上記効果はそれぞれ0.1秒毎に最大1回のみ発動可能。「紛争の途」の終了時、または装備者が退場する時、「無赦」と「無癒」は解除される。 魔導秘儀：上記の全てのダメージアップ効果が元の75%分アップする。",
+                "3": "装備者が元素スキルを発動した後、継続時間17秒の「紛争の途」、およびそれぞれ継続時間3秒の「無赦」と「無癒」効果を獲得する。18秒毎に最大1回のみ発動可能。 「無赦」：装備者の通常攻撃と重撃のダメージ+70%。 「無癒」：装備者の元素スキルと元素爆発のダメージ+70%。 「紛争の途」の期間中、装備者の通常攻撃または重撃が敵に命中した時、「無癒」を1秒延長する。装備者の元素スキルまたは元素爆発が敵に命中した時、「無赦」を1秒延長する。上記効果はそれぞれ0.1秒毎に最大1回のみ発動可能。「紛争の途」の終了時、または装備者が退場する時、「無赦」と「無癒」は解除される。 魔導秘儀：上記の全てのダメージアップ効果が元の75%分アップする。",
+                "4": "装備者が元素スキルを発動した後、継続時間17秒の「紛争の途」、およびそれぞれ継続時間3秒の「無赦」と「無癒」効果を獲得する。18秒毎に最大1回のみ発動可能。 「無赦」：装備者の通常攻撃と重撃のダメージ+80%。 「無癒」：装備者の元素スキルと元素爆発のダメージ+80%。 「紛争の途」の期間中、装備者の通常攻撃または重撃が敵に命中した時、「無癒」を1秒延長する。装備者の元素スキルまたは元素爆発が敵に命中した時、「無赦」を1秒延長する。上記効果はそれぞれ0.1秒毎に最大1回のみ発動可能。「紛争の途」の終了時、または装備者が退場する時、「無赦」と「無癒」は解除される。 魔導秘儀：上記の全てのダメージアップ効果が元の75%分アップする。"
+            }
+        }
+    }
+}

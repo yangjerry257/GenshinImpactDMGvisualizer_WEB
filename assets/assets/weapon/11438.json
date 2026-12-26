@@ -1,0 +1,141 @@
+{
+    "id": "11438",
+    "ENname": "Silver Light",
+    "CNname": "银釭",
+    "JAname": "銀灯",
+    "imageurl": "images/weapon/11438.webp",
+    "type": "sword",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "attack_percent": 0.09
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "attack_percent": 0.10458
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "attack_percent": 0.12267
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "attack_percent": 0.14085
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "attack_percent": 0.15903
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "attack_percent": 0.17721
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "attack_percent": 0.19539
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "attack_percent": 0.21357
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "attack_percent": 0.23175
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "attack_percent": 0.24993
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "attack_percent": 0.26811
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "attack_percent": 0.28629
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "attack_percent": 0.30447
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "attack_percent": 0.32265
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "attack_percent": 0.34074
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "attack_percent": 0.35892
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "attack_percent": 0.3771
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "attack_percent": 0.39528
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "attack_percent": 0.41346
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Radiance on the Water",
+            "upgrade": {
+                "0": "Increases Elemental Mastery by 52 for 12s after Elemental Skill use. Max 2 stacks, and each stack's duration is independent of the others.",
+                "1": "Increases Elemental Mastery by 65 for 12s after Elemental Skill use. Max 2 stacks, and each stack's duration is independent of the others.",
+                "2": "Increases Elemental Mastery by 78 for 12s after Elemental Skill use. Max 2 stacks, and each stack's duration is independent of the others.",
+                "3": "Increases Elemental Mastery by 91 for 12s after Elemental Skill use. Max 2 stacks, and each stack's duration is independent of the others.",
+                "4": "Increases Elemental Mastery by 104 for 12s after Elemental Skill use. Max 2 stacks, and each stack's duration is independent of the others."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "翦霞照水",
+            "upgrade": {
+                "0": "施放元素战技后的12秒内，元素精通提升52点。该效果至多叠加2层，每层持续时间独立计算。",
+                "1": "施放元素战技后的12秒内，元素精通提升65点。该效果至多叠加2层，每层持续时间独立计算。",
+                "2": "施放元素战技后的12秒内，元素精通提升78点。该效果至多叠加2层，每层持续时间独立计算。",
+                "3": "施放元素战技后的12秒内，元素精通提升91点。该效果至多叠加2层，每层持续时间独立计算。",
+                "4": "施放元素战技后的12秒内，元素精通提升104点。该效果至多叠加2层，每层持续时间独立计算。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "水上にたなびく霞",
+            "upgrade": {
+                "0": "元素スキル発動後の12秒間、元素熟知+52。この効果は最大2層まで重ね掛けでき、継続時間は層ごとに独立してカウントされる。",
+                "1": "元素スキル発動後の12秒間、元素熟知+65。この効果は最大2層まで重ね掛けでき、継続時間は層ごとに独立してカウントされる。",
+                "2": "元素スキル発動後の12秒間、元素熟知+78。この効果は最大2層まで重ね掛けでき、継続時間は層ごとに独立してカウントされる。",
+                "3": "元素スキル発動後の12秒間、元素熟知+91。この効果は最大2層まで重ね掛けでき、継続時間は層ごとに独立してカウントされる。",
+                "4": "元素スキル発動後の12秒間、元素熟知+104。この効果は最大2層まで重ね掛けでき、継続時間は層ごとに独立してカウントされる。"
+            }
+        }
+    }
+}

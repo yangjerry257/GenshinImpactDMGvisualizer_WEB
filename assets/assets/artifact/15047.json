@@ -1,0 +1,70 @@
+{
+    "id": "15047",
+    "ENname": "Scarlet Proof",
+    "CNname": "血红之证",
+    "JAname": "紅血の証",
+    "imageurl": "images/artifact/15047.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "ATK +18%.",
+            "DescriptionCN": "攻击力提高18%。",
+            "DescriptionJP": "攻撃力+18%。"
+        },
+        "4": {
+            "DescriptionEN": "Increases the equipping character's CRIT Rate by 16%, and their Stellar Swirl reaction DMG dealt by 40%, for 10s after they trigger a Stellar Swirl reaction.",
+            "DescriptionCN": "装备者触发星扩散反应后的10秒内，暴击率提升16%，星扩散反应伤害提升40%。",
+            "DescriptionJP": "装備者が星拡散反応を起こした後の10秒間、会心率+16%、星拡散反応ダメージ+40%。"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Honor to Your Devotion",
+            "CNname": "感谢你的奉献",
+            "JAname": "献身に感謝を",
+            "DescriptionEN": "A bright red flower ornament that symbolizes blazing glory.",
+            "DescriptionCN": "颜色鲜红的花饰。象征如火的荣光。",
+            "DescriptionJP": "鮮やかな赤い花飾り。炎のごとき栄光の象徴。",
+            "imageurl": "images/artifact/15047-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Glory to Your Legacy",
+            "CNname": "铭记你的功勋",
+            "JAname": "功績に栄光を",
+            "DescriptionEN": "A bright red quill pen, granted to the youngest blood.",
+            "DescriptionCN": "颜色鲜红的羽笔。赠与最年轻的血液。",
+            "DescriptionJP": "鮮やかな赤い羽根ペン。最も若き血に贈られる。",
+            "imageurl": "images/artifact/15047-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "Time Gifted Unto You",
+            "CNname": "授予你的年华",
+            "JAname": "歳月の贈呈を",
+            "DescriptionEN": "A bright red pocket watch marking the time allotted for a conversation.",
+            "DescriptionCN": "颜色鲜红的怀表。记录着一场对谈的时限。",
+            "DescriptionJP": "鮮やかな赤い懐中時計。とある会話の終わりの時を刻んでいる。",
+            "imageurl": "images/artifact/15047-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Chalice of Your Blood and Sorrow",
+            "CNname": "饮尽你的血泪",
+            "JAname": "聖杯に血涙を",
+            "DescriptionEN": "A bright red wine bottle. May you never learn what's been in it.",
+            "DescriptionCN": "颜色鲜红的酒瓶。祝你不知道里面装过什么。",
+            "DescriptionJP": "鮮やかな赤い酒瓶。何が入っていたかは、知らないままでいたほうがいい。",
+            "imageurl": "images/artifact/15047-ring.webp"
+        },
+        "dress": {
+            "ENname": "Testament to Your Faith",
+            "CNname": "缅怀你的信仰",
+            "JAname": "信仰に追悼を",
+            "DescriptionEN": "A bright red helmet. Hopefully it has, once upon a time, protected someone.",
+            "DescriptionCN": "颜色鲜红的头盔。但愿保护过谁。",
+            "DescriptionJP": "鮮やかな赤い被り物。この被り物が、誰かを守れた過去がありますように。",
+            "imageurl": "images/artifact/15047-dress.webp"
+        }
+    }
+}

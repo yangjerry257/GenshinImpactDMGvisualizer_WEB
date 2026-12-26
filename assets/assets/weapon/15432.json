@@ -1,0 +1,141 @@
+{
+    "id": "15432",
+    "ENname": "Sequence of Solitude",
+    "CNname": "冷寂迸音",
+    "JAname": "冷寂の音",
+    "imageurl": "images/weapon/15432.webp",
+    "type": "bow",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "hp_percent": 0.09
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "hp_percent": 0.10458
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "hp_percent": 0.12267
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "hp_percent": 0.14085
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "hp_percent": 0.15903
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "hp_percent": 0.17721
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "hp_percent": 0.19539
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "hp_percent": 0.21357
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "hp_percent": 0.23175
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "hp_percent": 0.24993
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "hp_percent": 0.26811
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "hp_percent": 0.28629
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "hp_percent": 0.30447
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "hp_percent": 0.32265
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "hp_percent": 0.34074
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "hp_percent": 0.35892
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "hp_percent": 0.3771
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "hp_percent": 0.39528
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "hp_percent": 0.41346
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Silent Trigger",
+            "upgrade": {
+                "0": "When an attack hits an opponent, deal AoE DMG equal to 40% of Max HP at the target location. This effect can be triggered once every 15s.",
+                "1": "When an attack hits an opponent, deal AoE DMG equal to 50% of Max HP at the target's location. This effect can be triggered once every 15s.",
+                "2": "When an attack hits an opponent, deal AoE DMG equal to 60% of Max HP at the target's location. This effect can be triggered once every 15s.",
+                "3": "When an attack hits an opponent, deal AoE DMG equal to 70% of Max HP at the target's location. This effect can be triggered once every 15s.",
+                "4": "When an attack hits an opponent, deal AoE DMG equal to 80% of Max HP at the target's location. This effect can be triggered once every 15s."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "静发",
+            "upgrade": {
+                "0": "攻击命中敌人时，在目标位置基于生命值上限的40%，造成范围伤害。该效果每15秒至多触发一次。",
+                "1": "攻击命中敌人时，在目标位置基于生命值上限的50%，造成范围伤害。该效果每15秒至多触发一次。",
+                "2": "攻击命中敌人时，在目标位置基于生命值上限的60%，造成范围伤害。该效果每15秒至多触发一次。",
+                "3": "攻击命中敌人时，在目标位置基于生命值上限的70%，造成范围伤害。该效果每15秒至多触发一次。",
+                "4": "攻击命中敌人时，在目标位置基于生命值上限的80%，造成范围伤害。该效果每15秒至多触发一次。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "サイレント・トリガー",
+            "upgrade": {
+                "0": "攻撃が敵に命中した時、目標の位置にHP上限の40%を基に範囲ダメージを与える。この効果は15秒毎に1回のみ発動可能。",
+                "1": "攻撃が敵に命中した時、目標の位置にHP上限の50%を基に範囲ダメージを与える。この効果は15秒毎に1回のみ発動可能。",
+                "2": "攻撃が敵に命中した時、目標の位置にHP上限の60%を基に範囲ダメージを与える。この効果は15秒毎に1回のみ発動可能。",
+                "3": "攻撃が敵に命中した時、目標の位置にHP上限の70%を基に範囲ダメージを与える。この効果は15秒毎に1回のみ発動可能。",
+                "4": "攻撃が敵に命中した時、目標の位置にHP上限の80%を基に範囲ダメージを与える。この効果は15秒毎に1回のみ発動可能。"
+            }
+        }
+    }
+}

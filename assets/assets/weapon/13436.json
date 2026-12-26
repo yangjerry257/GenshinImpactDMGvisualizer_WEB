@@ -1,0 +1,141 @@
+{
+    "id": "13436",
+    "ENname": "Song of the Vigil",
+    "CNname": "戍望谣歌",
+    "JAname": "遠望の歌",
+    "imageurl": "images/weapon/13436.webp",
+    "type": "pole",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 43.7349,
+            "element_mastery": 24
+        },
+        {
+            "level": "5",
+            "base_attack": 59.1733197,
+            "element_mastery": 27.888
+        },
+        {
+            "level": "10",
+            "base_attack": 78.72282,
+            "element_mastery": 32.712
+        },
+        {
+            "level": "15",
+            "base_attack": 98.5347297,
+            "element_mastery": 37.56
+        },
+        {
+            "level": "20",
+            "base_attack": 118.5653139,
+            "element_mastery": 42.408
+        },
+        {
+            "level": "25",
+            "base_attack": 164.6271028,
+            "element_mastery": 47.256
+        },
+        {
+            "level": "30",
+            "base_attack": 184.9638313,
+            "element_mastery": 52.104
+        },
+        {
+            "level": "35",
+            "base_attack": 205.4317645,
+            "element_mastery": 56.952
+        },
+        {
+            "level": "40",
+            "base_attack": 225.9871675,
+            "element_mastery": 61.8
+        },
+        {
+            "level": "45",
+            "base_attack": 272.6300403,
+            "element_mastery": 66.648
+        },
+        {
+            "level": "50",
+            "base_attack": 293.3603829,
+            "element_mastery": 71.496
+        },
+        {
+            "level": "55",
+            "base_attack": 340.0344604,
+            "element_mastery": 76.344
+        },
+        {
+            "level": "60",
+            "base_attack": 360.8960077,
+            "element_mastery": 81.192
+        },
+        {
+            "level": "65",
+            "base_attack": 407.7012899,
+            "element_mastery": 86.04
+        },
+        {
+            "level": "70",
+            "base_attack": 428.6940419,
+            "element_mastery": 90.864
+        },
+        {
+            "level": "75",
+            "base_attack": 475.6867939,
+            "element_mastery": 95.712
+        },
+        {
+            "level": "80",
+            "base_attack": 496.7232808,
+            "element_mastery": 100.56
+        },
+        {
+            "level": "85",
+            "base_attack": 543.7035026,
+            "element_mastery": 105.408
+        },
+        {
+            "level": "90",
+            "base_attack": 564.7837244,
+            "element_mastery": 110.256
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Cadence of Days Gone By",
+            "upgrade": {
+                "0": "Triggering an Elemental Reaction regenerates 4 Elemental Energy for the equipping character. This effect can trigger once every 9s. On the other hand, triggering a Stellar Glimmer reaction increases their ATK by 20% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "1": "Triggering an Elemental Reaction regenerates 5 Elemental Energy for the equipping character. This effect can trigger once every 9s. On the other hand, triggering a Stellar Glimmer reaction increases their ATK by 25% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "2": "Triggering an Elemental Reaction regenerates 6 Elemental Energy for the equipping character. This effect can trigger once every 9s. On the other hand, triggering a Stellar Glimmer reaction increases their ATK by 30% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "3": "Triggering an Elemental Reaction regenerates 7 Elemental Energy for the equipping character. This effect can trigger once every 9s. On the other hand, triggering a Stellar Glimmer reaction increases their ATK by 35% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "4": "Triggering an Elemental Reaction regenerates 8 Elemental Energy for the equipping character. This effect can trigger once every 9s. On the other hand, triggering a Stellar Glimmer reaction increases their ATK by 40% for 12s. The aforementioned effects can trigger even when the character is not on the field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "旧日和弦",
+            "upgrade": {
+                "0": "触发元素反应后，为装备者恢复4点元素能量，该效果每9秒至多触发一次；触发星烁反应的12秒内，装备者的攻击力提升20%。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "触发元素反应后，为装备者恢复5点元素能量，该效果每9秒至多触发一次；触发星烁反应的12秒内，装备者的攻击力提升25%。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "触发元素反应后，为装备者恢复6点元素能量，该效果每9秒至多触发一次；触发星烁反应的12秒内，装备者的攻击力提升30%。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "触发元素反应后，为装备者恢复7点元素能量，该效果每9秒至多触发一次；触发星烁反应的12秒内，装备者的攻击力提升35%。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "触发元素反应后，为装备者恢复8点元素能量，该效果每9秒至多触发一次；触发星烁反应的12秒内，装备者的攻击力提升40%。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "往日のコード",
+            "upgrade": {
+                "0": "元素反応を起こした後、装備者の元素エネルギーを4回復する。この効果は9秒ごとに1回のみ発動可能。星反応を起こしてからの12秒間、装備者の攻撃力+20%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "1": "元素反応を起こした後、装備者の元素エネルギーを5回復する。この効果は9秒ごとに1回のみ発動可能。星反応を起こしてからの12秒間、装備者の攻撃力+25%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "2": "元素反応を起こした後、装備者の元素エネルギーを6回復する。この効果は9秒ごとに1回のみ発動可能。星反応を起こしてからの12秒間、装備者の攻撃力+30%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "3": "元素反応を起こした後、装備者の元素エネルギーを7回復する。この効果は9秒ごとに1回のみ発動可能。星反応を起こしてからの12秒間、装備者の攻撃力+35%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "4": "元素反応を起こした後、装備者の元素エネルギーを8回復する。この効果は9秒ごとに1回のみ発動可能。星反応を起こしてからの12秒間、装備者の攻撃力+40%。装備したキャラクターが待機している場合にも効果を発動できる。"
+            }
+        }
+    }
+}

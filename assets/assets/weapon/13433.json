@@ -1,0 +1,141 @@
+{
+    "id": "13433",
+    "ENname": "Prospector's Shovel",
+    "CNname": "掘金之锹",
+    "JAname": "金掘りのシャベル",
+    "imageurl": "images/weapon/13433.webp",
+    "type": "pole",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "attack_percent": 0.09
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "attack_percent": 0.10458
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "attack_percent": 0.12267
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "attack_percent": 0.14085
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "attack_percent": 0.15903
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "attack_percent": 0.17721
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "attack_percent": 0.19539
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "attack_percent": 0.21357
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "attack_percent": 0.23175
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "attack_percent": 0.24993
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "attack_percent": 0.26811
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "attack_percent": 0.28629
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "attack_percent": 0.30447
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "attack_percent": 0.32265
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "attack_percent": 0.34074
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "attack_percent": 0.35892
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "attack_percent": 0.3771
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "attack_percent": 0.39528
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "attack_percent": 0.41346
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Swift and Sure",
+            "upgrade": {
+                "0": "Electro-Charged DMG is increased by 48%, and Lunar-Charged DMG is increased by 12%. Moonsign: Ascendant Gleam: Lunar-Charged DMG is increased by an additional 12%.",
+                "1": "Electro-Charged DMG is increased by 60%, and Lunar-Charged DMG is increased by 15%. Moonsign: Ascendant Gleam: Lunar-Charged DMG is increased by an additional 15%.",
+                "2": "Electro-Charged DMG is increased by 72%, and Lunar-Charged DMG is increased by 18%. Moonsign: Ascendant Gleam: Lunar-Charged DMG is increased by an additional 18%.",
+                "3": "Electro-Charged DMG is increased by 84%, and Lunar-Charged DMG is increased by 21%. Moonsign: Ascendant Gleam: Lunar-Charged DMG is increased by an additional 21%.",
+                "4": "Electro-Charged DMG is increased by 96%, and Lunar-Charged DMG is increased by 24%. Moonsign: Ascendant Gleam: Lunar-Charged DMG is increased by an additional 24%."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "当机立断",
+            "upgrade": {
+                "0": "感电反应造成的伤害提升48%，月感电反应造成的伤害提升12%。月兆·满辉：月感电反应造成的伤害额外提升12%。",
+                "1": "感电反应造成的伤害提升60%，月感电反应造成的伤害提升15%。月兆·满辉：月感电反应造成的伤害额外提升15%。",
+                "2": "感电反应造成的伤害提升72%，月感电反应造成的伤害提升18%。月兆·满辉：月感电反应造成的伤害额外提升18%。",
+                "3": "感电反应造成的伤害提升84%，月感电反应造成的伤害提升21%。月兆·满辉：月感电反应造成的伤害额外提升21%。",
+                "4": "感电反应造成的伤害提升96%，月感电反应造成的伤害提升24%。月兆·满辉：月感电反应造成的伤害额外提升24%。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "迅速果断",
+            "upgrade": {
+                "0": "感電反応ダメージ+48%、月感電反応ダメージ+12%。月兆・満照：上記の月感電反応ダメージアップ効果がさらに+12%。",
+                "1": "感電反応ダメージ+60%、月感電反応ダメージ+15%。月兆・満照：上記の月感電反応ダメージアップ効果がさらに+15%。",
+                "2": "感電反応ダメージ+72%、月感電反応ダメージ+18%。月兆・満照：上記の月感電反応ダメージアップ効果がさらに+18%。",
+                "3": "感電反応ダメージ+84%、月感電反応ダメージ+21%。月兆・満照：上記の月感電反応ダメージアップ効果がさらに+21%。",
+                "4": "感電反応ダメージ+96%、月感電反応ダメージ+24%。月兆・満照：上記の月感電反応ダメージアップ効果がさらに+24%。"
+            }
+        }
+    }
+}

@@ -1,0 +1,141 @@
+{
+    "id": "14432",
+    "ENname": "Etherlight Spindlelute",
+    "CNname": "天光的纺琴",
+    "JAname": "天光のリュート",
+    "imageurl": "images/weapon/14432.webp",
+    "type": "catalyst",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "charge_efficiency": 0.1
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "charge_efficiency": 0.1162
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "charge_efficiency": 0.1363
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "charge_efficiency": 0.1565
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "charge_efficiency": 0.1767
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "charge_efficiency": 0.1969
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "charge_efficiency": 0.2171
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "charge_efficiency": 0.2373
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "charge_efficiency": 0.2575
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "charge_efficiency": 0.2777
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "charge_efficiency": 0.2979
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "charge_efficiency": 0.3181
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "charge_efficiency": 0.3383
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "charge_efficiency": 0.3585
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "charge_efficiency": 0.3786
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "charge_efficiency": 0.3988
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "charge_efficiency": 0.419
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "charge_efficiency": 0.4392
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "charge_efficiency": 0.4594
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Last Singer",
+            "upgrade": {
+                "0": "For 20s after using an Elemental Skill, the equipping character's Elemental Mastery is increased by 100.",
+                "1": "For 20s after using an Elemental Skill, the equipping character's Elemental Mastery is increased by 125.",
+                "2": "For 20s after using an Elemental Skill, the equipping character's Elemental Mastery is increased by 150.",
+                "3": "For 20s after using an Elemental Skill, the equipping character's Elemental Mastery is increased by 175.",
+                "4": "For 20s after using an Elemental Skill, the equipping character's Elemental Mastery is increased by 200."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "最后的歌者",
+            "upgrade": {
+                "0": "施放元素战技后的20秒内，装备者的元素精通提升100点。",
+                "1": "施放元素战技后的20秒内，装备者的元素精通提升125点。",
+                "2": "施放元素战技后的20秒内，装备者的元素精通提升150点。",
+                "3": "施放元素战技后的20秒内，装备者的元素精通提升175点。",
+                "4": "施放元素战技后的20秒内，装备者的元素精通提升200点。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "最後の歌い手",
+            "upgrade": {
+                "0": "元素スキルを発動した後の20秒間、装備者の元素熟知+100。",
+                "1": "元素スキルを発動した後の20秒間、装備者の元素熟知+125。",
+                "2": "元素スキルを発動した後の20秒間、装備者の元素熟知+150。",
+                "3": "元素スキルを発動した後の20秒間、装備者の元素熟知+175。",
+                "4": "元素スキルを発動した後の20秒間、装備者の元素熟知+200。"
+            }
+        }
+    }
+}

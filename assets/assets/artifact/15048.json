@@ -1,0 +1,70 @@
+{
+    "id": "15048",
+    "ENname": "Heart of the Furnace",
+    "CNname": "炉火融炼之心",
+    "JAname": "炉炎溶錬の心",
+    "imageurl": "images/artifact/15048.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "ATK +18%.",
+            "DescriptionCN": "攻击力提高18%。",
+            "DescriptionJP": "攻撃力+18%。"
+        },
+        "4": {
+            "DescriptionEN": "Increases the equipping character's ATK by 12% for 12s when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG. Also increases Stellar Glimmer reaction DMG dealt by all nearby party members by 50%. The above effects can trigger even when the equipping character is not on the field, and the DMG bonus from multiple Artifact Sets with the same name do not stack.",
+            "DescriptionCN": "装备者触发星烁反应或造成星烁反应伤害后的12秒内，攻击力提升12%，队伍中附近的所有角色造成的星烁反应伤害提升50%。装备者处于后台时也能触发上述效果。同名圣遗物套装产生的伤害加成效果无法叠加。",
+            "DescriptionJP": "装備者が星反応を起こす、または星反応ダメージを与えた後の12秒間、攻撃力+12%、近くにいるチーム内のすべてのキャラクターが与える星反応ダメージ+50%。装備したキャラクターが待機している場合にも効果を発動できる。同じ名前の聖遺物セットによるダメージアップ効果は重ね掛けできない。"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Foundryman's Conjecture",
+            "CNname": "熔铸者的揣度",
+            "JAname": "鋳造者の推察",
+            "DescriptionEN": "He knew that, unlike the temperature at the heart of the furnace, just how warm or cold a human heart is towards another cannot be clearly measured in degrees.",
+            "DescriptionCN": "他知晓人心的冷暖不似炉心的温度，可通过计量明晰变化。",
+            "DescriptionJP": "彼は知っていた——人の心とは、炉心の温度のように数値で測れるものではないことを。",
+            "imageurl": "images/artifact/15048-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Foundryman's Observation",
+            "CNname": "熔铸者的观测",
+            "JAname": "鋳造者の観測",
+            "DescriptionEN": "He knew that, unlike the colors at the heart of the furnace, the outcome of various worldly affairs could not be predicted simply through close observation.",
+            "DescriptionCN": "他知晓世事的流迁不似炉心的颜色，可通过观察明白结果。",
+            "DescriptionJP": "彼は知っていた——世の移ろいとは、炉心の色のように観察によって結果が分かるものではないことを。",
+            "imageurl": "images/artifact/15048-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "Foundryman's Calculus",
+            "CNname": "熔铸者的计算",
+            "JAname": "鋳造者の計算",
+            "DescriptionEN": "He knew that, unlike the heat at the heart of the furnace, the workings of power could not be controlled by the simple pull of a lever or the press of a button.",
+            "DescriptionCN": "他知晓权势的运转不似炉心的能量，可通过开关控制移涌。",
+            "DescriptionJP": "彼は知っていた——権勢の移り変わりとは、炉心のエネルギーのようにスイッチで制御できるものではないことを。",
+            "imageurl": "images/artifact/15048-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Foundryman's Magnanimity",
+            "CNname": "熔铸者的雅量",
+            "JAname": "鋳造者の寛容",
+            "DescriptionEN": "He knew that, unlike the flame at the heart of the furnace, which would continue burning indefinitely so long as it is supplied with fuel, friendship was far more fleeting.",
+            "DescriptionCN": "他知晓友谊之短暂不似炉心的火焰，供给源料便可长燃不熄。",
+            "DescriptionJP": "彼は知っていた——友情とは、炉心の炎のように燃料さえ与えれば燃え続けるものではないことを。",
+            "imageurl": "images/artifact/15048-ring.webp"
+        },
+        "dress": {
+            "ENname": "Foundryman's Legacy",
+            "CNname": "熔铸者的继志",
+            "JAname": "鋳造者の遺志",
+            "DescriptionEN": "He knew that, unlike the flame at the heart of the furnace, the resolve to pursue a dream could never be simply passed on to those to come after.",
+            "DescriptionCN": "他知晓梦想之坚定不似炉心的光亮，无法如炬传至后继者的手中。",
+            "DescriptionJP": "彼は知っていた——揺るがぬ理想とは、炉心の輝きのように後継者へと受け継がれるものではないことを。",
+            "imageurl": "images/artifact/15048-dress.webp"
+        }
+    }
+}

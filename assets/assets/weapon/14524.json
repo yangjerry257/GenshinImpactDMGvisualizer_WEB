@@ -1,0 +1,141 @@
+{
+    "id": "14524",
+    "ENname": "Hymn of the Maelstrom",
+    "CNname": "漩流颂歌",
+    "JAname": "旋流の讃美歌",
+    "imageurl": "images/weapon/14524.webp",
+    "type": "catalyst",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 44.3358,
+            "hp_percent": 0.144
+        },
+        {
+            "level": "5",
+            "base_attack": 58.3902486,
+            "hp_percent": 0.167328
+        },
+        {
+            "level": "10",
+            "base_attack": 75.7698822,
+            "hp_percent": 0.196272
+        },
+        {
+            "level": "15",
+            "base_attack": 93.0165084,
+            "hp_percent": 0.22536
+        },
+        {
+            "level": "20",
+            "base_attack": 110.174463,
+            "hp_percent": 0.254448
+        },
+        {
+            "level": "25",
+            "base_attack": 158.3880818,
+            "hp_percent": 0.283536
+        },
+        {
+            "level": "30",
+            "base_attack": 175.5017006,
+            "hp_percent": 0.312624
+        },
+        {
+            "level": "35",
+            "base_attack": 192.6596552,
+            "hp_percent": 0.341712
+        },
+        {
+            "level": "40",
+            "base_attack": 209.8176098,
+            "hp_percent": 0.3708
+        },
+        {
+            "level": "45",
+            "base_attack": 258.1199002,
+            "hp_percent": 0.399888
+        },
+        {
+            "level": "50",
+            "base_attack": 275.455198,
+            "hp_percent": 0.428976
+        },
+        {
+            "level": "55",
+            "base_attack": 323.9904958,
+            "hp_percent": 0.458064
+        },
+        {
+            "level": "60",
+            "base_attack": 341.458801,
+            "hp_percent": 0.487152
+        },
+        {
+            "level": "65",
+            "base_attack": 390.1157778,
+            "hp_percent": 0.51624
+        },
+        {
+            "level": "70",
+            "base_attack": 407.805762,
+            "hp_percent": 0.545184
+        },
+        {
+            "level": "75",
+            "base_attack": 456.6844178,
+            "hp_percent": 0.574272
+        },
+        {
+            "level": "80",
+            "base_attack": 474.5517452,
+            "hp_percent": 0.60336
+        },
+        {
+            "level": "85",
+            "base_attack": 523.6964158,
+            "hp_percent": 0.632448
+        },
+        {
+            "level": "90",
+            "base_attack": 541.829758,
+            "hp_percent": 0.661536
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Rondo of Slumber",
+            "upgrade": {
+                "0": "Increases Healing Bonus by 4%. When performing healing, the equipping character gains the \"Vatsamonga's Vatic Vintage\" effect, which increases Max HP by 4% as well as increases the currently active party member's ATK by 0.4% for every 1,000 Max HP the equipping character has over 40,000. A maximum of 8% ATK can be gained in this way. This effect lasts 10s, max 3 stacks. When a nearby party member triggers a Frozen or Stellar Swirl reaction, the aforementioned Max HP and ATK boosts will be further increased by 75% for the next 5s. The aforementioned effects can still trigger even when the equipping character is not on the field.",
+                "1": "Increases Healing Bonus by 5%. When performing healing, the equipping character gains the \"Vatsamonga's Vatic Vintage\" effect, which increases Max HP by 5% as well as increases the currently active party member's ATK by 0.5% for every 1,000 Max HP the equipping character has over 40,000. A maximum of 10% ATK can be gained in this way. This effect lasts 10s, max 3 stacks. When a nearby party member triggers a Frozen or Stellar Swirl reaction, the aforementioned Max HP and ATK boosts will be further increased by 75% for the next 5s. The aforementioned effects can still trigger even when the equipping character is not on the field.",
+                "2": "Increases Healing Bonus by 6%. When performing healing, the equipping character gains the \"Vatsamonga's Vatic Vintage\" effect, which increases Max HP by 6% as well as increases the currently active party member's ATK by 0.6% for every 1,000 Max HP the equipping character has over 40,000. A maximum of 12% ATK can be gained in this way. This effect lasts 10s, max 3 stacks. When a nearby party member triggers a Frozen or Stellar Swirl reaction, the aforementioned Max HP and ATK boosts will be further increased by 75% for the next 5s. The aforementioned effects can still trigger even when the equipping character is not on the field.",
+                "3": "Increases Healing Bonus by 7%. When performing healing, the equipping character gains the \"Vatsamonga's Vatic Vintage\" effect, which increases Max HP by 7% as well as increases the currently active party member's ATK by 0.7% for every 1,000 Max HP the equipping character has over 40,000. A maximum of 14% ATK can be gained in this way. This effect lasts 10s, max 3 stacks. When a nearby party member triggers a Frozen or Stellar Swirl reaction, the aforementioned Max HP and ATK boosts will be further increased by 75% for the next 5s. The aforementioned effects can still trigger even when the equipping character is not on the field.",
+                "4": "Increases Healing Bonus by 8%. When performing healing, the equipping character gains the \"Vatsamonga's Vatic Vintage\" effect, which increases Max HP by 8% as well as increases the currently active party member's ATK by 0.8% for every 1,000 Max HP the equipping character has over 40,000. A maximum of 16% ATK can be gained in this way. This effect lasts 10s, max 3 stacks. When a nearby party member triggers a Frozen or Stellar Swirl reaction, the aforementioned Max HP and ATK boosts will be further increased by 75% for the next 5s. The aforementioned effects can still trigger even when the equipping character is not on the field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "沉眠的回旋曲",
+            "upgrade": {
+                "0": "治疗加成提升4%； 进行治疗时，装备者获得「告真的蜜酿」效果：生命值上限提升4%，且基于装备者生命值上限超过40000的部分，每1000点生命值上限都会使队伍中自己的当前场上角色的攻击力提升0.4%，通过这种方式至多提升8%。该效果持续10秒，至多叠加3层。 队伍中附近的角色触发冻结反应或星扩散反应后的5秒内，上述效果中生命值上限与攻击力提升的效果额外提高75%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "治疗加成提升5%； 进行治疗时，装备者获得「告真的蜜酿」效果：生命值上限提升5%，且基于装备者生命值上限超过40000的部分，每1000点生命值上限都会使队伍中自己的当前场上角色的攻击力提升0.5%，通过这种方式至多提升10%。该效果持续10秒，至多叠加3层。 队伍中附近的角色触发冻结反应或星扩散反应后的5秒内，上述效果中生命值上限与攻击力提升的效果额外提高75%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "治疗加成提升6%； 进行治疗时，装备者获得「告真的蜜酿」效果：生命值上限提升6%，且基于装备者生命值上限超过40000的部分，每1000点生命值上限都会使队伍中自己的当前场上角色的攻击力提升0.6%，通过这种方式至多提升12%。该效果持续10秒，至多叠加3层。 队伍中附近的角色触发冻结反应或星扩散反应后的5秒内，上述效果中生命值上限与攻击力提升的效果额外提高75%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "治疗加成提升7%； 进行治疗时，装备者获得「告真的蜜酿」效果：生命值上限提升7%，且基于装备者生命值上限超过40000的部分，每1000点生命值上限都会使队伍中自己的当前场上角色的攻击力提升0.7%，通过这种方式至多提升14%。该效果持续10秒，至多叠加3层。 队伍中附近的角色触发冻结反应或星扩散反应后的5秒内，上述效果中生命值上限与攻击力提升的效果额外提高75%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "治疗加成提升8%； 进行治疗时，装备者获得「告真的蜜酿」效果：生命值上限提升8%，且基于装备者生命值上限超过40000的部分，每1000点生命值上限都会使队伍中自己的当前场上角色的攻击力提升0.8%，通过这种方式至多提升16%。该效果持续10秒，至多叠加3层。 队伍中附近的角色触发冻结反应或星扩散反应后的5秒内，上述效果中生命值上限与攻击力提升的效果额外提高75%。 装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "深き眠りのロンド",
+            "upgrade": {
+                "0": "与える治療効果+4%。 治療を行う時、装備者は「真実を告げる蜜酒」効果を獲得し、HP上限+4%。さらに、装備者のHP上限が40000を超えている時、その上限が1000超えるごとにチーム内の自身のフィールド上キャラクターの攻撃力+0.4%。この方法で最大8%までアップできる。この効果は継続時間10秒、最大3層まで重ね掛け可能。 付近にいるチーム内キャラクターが凍結反応または星拡散反応を起こした後の5秒間、上記の効果によるHP上限と攻撃力アップの効果が追加で元の75%分アップする。 装備者が待機中でも、上記の効果を発動できる。",
+                "1": "与える治療効果+5%。 治療を行う時、装備者は「真実を告げる蜜酒」効果を獲得し、HP上限+5%。さらに、装備者のHP上限が40000を超えている時、その上限が1000超えるごとにチーム内の自身のフィールド上キャラクターの攻撃力+0.5%。この方法で最大10%までアップできる。この効果は継続時間10秒、最大3層まで重ね掛け可能。 付近にいるチーム内キャラクターが凍結反応または星拡散反応を起こした後の5秒間、上記の効果によるHP上限と攻撃力アップの効果が追加で元の75%分アップする。 装備者が待機中でも、上記の効果を発動できる。",
+                "2": "与える治療効果+6%。 治療を行う時、装備者は「真実を告げる蜜酒」効果を獲得し、HP上限+6%。さらに、装備者のHP上限が40000を超えている時、その上限が1000超えるごとにチーム内の自身のフィールド上キャラクターの攻撃力+0.6%。この方法で最大12%までアップできる。この効果は継続時間10秒、最大3層まで重ね掛け可能。 付近にいるチーム内キャラクターが凍結反応または星拡散反応を起こした後の5秒間、上記の効果によるHP上限と攻撃力アップの効果が追加で元の75%分アップする。 装備者が待機中でも、上記の効果を発動できる。",
+                "3": "与える治療効果+7%。 治療を行う時、装備者は「真実を告げる蜜酒」効果を獲得し、HP上限+7%。さらに、装備者のHP上限が40000を超えている時、その上限が1000超えるごとにチーム内の自身のフィールド上キャラクターの攻撃力+0.7%。この方法で最大14%までアップできる。この効果は継続時間10秒、最大3層まで重ね掛け可能。 付近にいるチーム内キャラクターが凍結反応または星拡散反応を起こした後の5秒間、上記の効果によるHP上限と攻撃力アップの効果が追加で元の75%分アップする。 装備者が待機中でも、上記の効果を発動できる。",
+                "4": "与える治療効果+8%。 治療を行う時、装備者は「真実を告げる蜜酒」効果を獲得し、HP上限+8%。さらに、装備者のHP上限が40000を超えている時、その上限が1000超えるごとにチーム内の自身のフィールド上キャラクターの攻撃力+0.8%。この方法で最大16%までアップできる。この効果は継続時間10秒、最大3層まで重ね掛け可能。 付近にいるチーム内キャラクターが凍結反応または星拡散反応を起こした後の5秒間、上記の効果によるHP上限と攻撃力アップの効果が追加で元の75%分アップする。 装備者が待機中でも、上記の効果を発動できる。"
+            }
+        }
+    }
+}

@@ -1,0 +1,141 @@
+{
+    "id": "13516",
+    "ENname": "Bloodsoaked Ruins",
+    "CNname": "血染荒城",
+    "JAname": "血染めの荒れ地",
+    "imageurl": "images/weapon/13516.webp",
+    "type": "pole",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 47.537,
+            "critical": 0.048
+        },
+        {
+            "level": "5",
+            "base_attack": 65.030616,
+            "critical": 0.055776
+        },
+        {
+            "level": "10",
+            "base_attack": 87.325469,
+            "critical": 0.065424
+        },
+        {
+            "level": "15",
+            "base_attack": 110.143229,
+            "critical": 0.07512
+        },
+        {
+            "level": "20",
+            "base_attack": 133.293748,
+            "critical": 0.084816
+        },
+        {
+            "level": "25",
+            "base_attack": 187.9721,
+            "critical": 0.094512
+        },
+        {
+            "level": "30",
+            "base_attack": 211.883211,
+            "critical": 0.104208
+        },
+        {
+            "level": "35",
+            "base_attack": 236.079544,
+            "critical": 0.113904
+        },
+        {
+            "level": "40",
+            "base_attack": 260.561099,
+            "critical": 0.1236
+        },
+        {
+            "level": "45",
+            "base_attack": 316.427876,
+            "critical": 0.133296
+        },
+        {
+            "level": "50",
+            "base_attack": 341.432338,
+            "critical": 0.142992
+        },
+        {
+            "level": "55",
+            "base_attack": 397.922022,
+            "critical": 0.152688
+        },
+        {
+            "level": "60",
+            "base_attack": 423.401854,
+            "critical": 0.162384
+        },
+        {
+            "level": "65",
+            "base_attack": 480.266908,
+            "critical": 0.17208
+        },
+        {
+            "level": "70",
+            "base_attack": 506.22211,
+            "critical": 0.181728
+        },
+        {
+            "level": "75",
+            "base_attack": 563.46746,
+            "critical": 0.191424
+        },
+        {
+            "level": "80",
+            "base_attack": 589.850495,
+            "critical": 0.20112
+        },
+        {
+            "level": "85",
+            "base_attack": 647.523678,
+            "critical": 0.210816
+        },
+        {
+            "level": "90",
+            "base_attack": 674.334546,
+            "critical": 0.220512
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Mournful Tribute",
+            "upgrade": {
+                "0": "For 3.5s after using an Elemental Burst, the equipping character's Lunar-Charged DMG dealt to opponents is increased by 36%. Additionally, after triggering a Lunar-Charged reaction, the equipping character will gain Requiem of Ruin: CRIT DMG is increased by 28% for 6s. They will also regain 12 Elemental Energy. Elemental Energy can be restored this way once every 14s.",
+                "1": "For 3.5s after using an Elemental Burst, the equipping character's Lunar-Charged DMG dealt to opponents is increased by 48%. Additionally, after triggering a Lunar-Charged reaction, the equipping character will gain Requiem of Ruin: CRIT DMG is increased by 35% for 6s. They will also regain 13 Elemental Energy. Elemental Energy can be restored this way once every 14s.",
+                "2": "For 3.5s after using an Elemental Burst, the equipping character's Lunar-Charged DMG dealt to opponents is increased by 60%. Additionally, after triggering a Lunar-Charged reaction, the equipping character will gain Requiem of Ruin: CRIT DMG is increased by 42% for 6s. They will also regain 14 Elemental Energy. Elemental Energy can be restored this way once every 14s.",
+                "3": "For 3.5s after using an Elemental Burst, the equipping character's Lunar-Charged DMG dealt to opponents is increased by 72%. Additionally, after triggering a Lunar-Charged reaction, the equipping character will gain Requiem of Ruin: CRIT DMG is increased by 49% for 6s. They will also regain 15 Elemental Energy. Elemental Energy can be restored this way once every 14s.",
+                "4": "For 3.5s after using an Elemental Burst, the equipping character's Lunar-Charged DMG dealt to opponents is increased by 84%. Additionally, after triggering a Lunar-Charged reaction, the equipping character will gain Requiem of Ruin: CRIT DMG is increased by 56% for 6s. They will also regain 16 Elemental Energy. Elemental Energy can be restored this way once every 14s."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "哀恸的赞礼",
+            "upgrade": {
+                "0": "施放元素爆发后的3.5秒内，装备者对敌人造成的月感电反应伤害提高36%。此外，装备者触发月感电反应后，将获得「荒落的挽歌」：暴击伤害提高28%，持续6秒；并为装备者恢复12点元素能量，每14秒至多通过这种方式恢复一次元素能量。",
+                "1": "施放元素爆发后的3.5秒内，装备者对敌人造成的月感电反应伤害提高48%。此外，装备者触发月感电反应后，将获得「荒落的挽歌」：暴击伤害提高35%，持续6秒；并为装备者恢复13点元素能量，每14秒至多通过这种方式恢复一次元素能量。",
+                "2": "施放元素爆发后的3.5秒内，装备者对敌人造成的月感电反应伤害提高60%。此外，装备者触发月感电反应后，将获得「荒落的挽歌」：暴击伤害提高42%，持续6秒；并为装备者恢复14点元素能量，每14秒至多通过这种方式恢复一次元素能量。",
+                "3": "施放元素爆发后的3.5秒内，装备者对敌人造成的月感电反应伤害提高72%。此外，装备者触发月感电反应后，将获得「荒落的挽歌」：暴击伤害提高49%，持续6秒；并为装备者恢复15点元素能量，每14秒至多通过这种方式恢复一次元素能量。",
+                "4": "施放元素爆发后的3.5秒内，装备者对敌人造成的月感电反应伤害提高84%。此外，装备者触发月感电反应后，将获得「荒落的挽歌」：暴击伤害提高56%，持续6秒；并为装备者恢复16点元素能量，每14秒至多通过这种方式恢复一次元素能量。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "悲愴なる礼賛",
+            "upgrade": {
+                "0": "元素爆発を発動した後の3.5秒間、装備者が敵に与える月感電反応ダメージ+36%。装備者が月感電反応を起こした後、「荒涼たる挽歌」効果を獲得し、会心ダメージ+28%、継続時間6秒。さらに、装備者の元素エネルギーを12ポイント回復する。この方法での元素エネルギー回復は、14秒毎に1回のみ可能。",
+                "1": "元素爆発を発動した後の3.5秒間、装備者が敵に与える月感電反応ダメージ+48%。装備者が月感電反応を起こした後、「荒涼たる挽歌」効果を獲得し、会心ダメージ+35%、継続時間6秒。さらに、装備者の元素エネルギーを13ポイント回復する。この方法での元素エネルギー回復は、14秒毎に1回のみ可能。",
+                "2": "元素爆発を発動した後の3.5秒間、装備者が敵に与える月感電反応ダメージ+60%。装備者が月感電反応を起こした後、「荒涼たる挽歌」効果を獲得し、会心ダメージ+42%、継続時間6秒。さらに、装備者の元素エネルギーを14ポイント回復する。この方法での元素エネルギー回復は、14秒毎に1回のみ可能。",
+                "3": "元素爆発を発動した後の3.5秒間、装備者が敵に与える月感電反応ダメージ+72%。装備者が月感電反応を起こした後、「荒涼たる挽歌」効果を獲得し、会心ダメージ+49%、継続時間6秒。さらに、装備者の元素エネルギーを15ポイント回復する。この方法での元素エネルギー回復は、14秒毎に1回のみ可能。",
+                "4": "元素爆発を発動した後の3.5秒間、装備者が敵に与える月感電反応ダメージ+84%。装備者が月感電反応を起こした後、「荒涼たる挽歌」効果を獲得し、会心ダメージ+56%、継続時間6秒。さらに、装備者の元素エネルギーを16ポイント回復する。この方法での元素エネルギー回復は、14秒毎に1回のみ可能。"
+            }
+        }
+    }
+}

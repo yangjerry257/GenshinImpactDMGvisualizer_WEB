@@ -1,0 +1,70 @@
+{
+    "id": "15043",
+    "ENname": "Aubade of Morningstar and Moon",
+    "CNname": "晨星与月的晓歌",
+    "JAname": "暁の星と月の歌",
+    "imageurl": "images/artifact/15043.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "Increases Elemental Mastery by 80.",
+            "DescriptionCN": "元素精通提高80点。",
+            "DescriptionJP": "元素熟知+80。"
+        },
+        "4": {
+            "DescriptionEN": "When the equipping character is off-field, Lunar Reaction DMG is increased by 20%. When the party's Moonsign Level is at least Ascendant Gleam, Lunar Reaction DMG will be further increased by 40%. This effect will disappear after the equipping character is active for 3s.",
+            "DescriptionCN": "装备者处于队伍后台时，造成的月曜反应伤害提升20%；队伍的月兆等级至少为满辉时，造成的月曜反应伤害进一步提升40%。上述效果将在装备者位于场上3秒后移除。",
+            "DescriptionJP": "装備者が待機中の時、与える月反応のダメージ+20%。チーム全体の月兆レベルが満照以上の時、与える月反応のダメージがさらに+40%。上記効果は装備者がフィールド上に3秒間滞在すると解除される。"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Moonlit Offering's Opulent Dream",
+            "CNname": "献与月的华梦",
+            "JAname": "月に捧ぐ夢華",
+            "DescriptionEN": "A meticulously carved floral ornament meant to highlight the resplendent beauty of the goddesses of the heavenly moons, crafted in ancient times by artisans who sculpted statues of them.",
+            "DescriptionCN": "古时为空月女神塑像的工匠，为彰显神明华美的容姿而精心雕琢的花饰。",
+            "DescriptionJP": "空月の女神の彫像を作っていた古代の匠が、その美しい姿を表現すべく精巧に彫った花飾り。",
+            "imageurl": "images/artifact/15043-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Moonlit Offering's Parting Light",
+            "CNname": "献与月的离光",
+            "JAname": "月に捧ぐ彩光",
+            "DescriptionEN": "A quill that, in ancient times, granted boundless inspiration to priests who penned prayers to the heavenly moons.",
+            "DescriptionCN": "古时为空月书写祷文的司祭，从这支羽笔中汲取了无数的灵感。",
+            "DescriptionJP": "空月のために祈祷文を書いていた古代の司祭が、無数の発想を得ていた羽根ペン。",
+            "imageurl": "images/artifact/15043-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "Moonlit Offering's Final Hour",
+            "CNname": "献与月的终时",
+            "JAname": "月に捧ぐ終幕",
+            "DescriptionEN": "An hourglass meant to commemorate the final hour, prepared by sages who, in ancient times, sought truth from the heavenly moons.",
+            "DescriptionCN": "古时向空月求索真相的贤者，为铭记终末之时而准备的沙漏。",
+            "DescriptionJP": "空月に真相を求めた古代の賢者が、終末の時を記録するために用意した砂時計。",
+            "imageurl": "images/artifact/15043-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Moonlit Offering's Libation",
+            "CNname": "献与月的酹祭",
+            "JAname": "月に捧ぐ祭礼",
+            "DescriptionEN": "A wine cup lost in the final revelry of an ancient rite, in which believers once offered sacrifices to the heavenly moons.",
+            "DescriptionCN": "古时向空月奉献祭祀的信徒，在仪式最后的狂欢宴上遗失的酒杯。",
+            "DescriptionJP": "空月に祭祀を捧げていた古代の信者が、儀式の最後の宴で失くした酒杯。",
+            "imageurl": "images/artifact/15043-ring.webp"
+        },
+        "dress": {
+            "ENname": "Moonlit Offering's Silver Crown",
+            "CNname": "献与月的银冕",
+            "JAname": "月に捧ぐ銀冠",
+            "DescriptionEN": "A silver circlet set aside at the final syllable of a hymn, worn by poets who, in ancient times, sang in praise of the heavenly moons.",
+            "DescriptionCN": "古时为空月献上赞美诗的诗人，在念诵出最后一个音节时摘下的银冠。",
+            "DescriptionJP": "空月に讃美歌を捧げていた古代の詩人が、最後の一音節を詠み終えた時に取り出した銀の冠。",
+            "imageurl": "images/artifact/15043-dress.webp"
+        }
+    }
+}

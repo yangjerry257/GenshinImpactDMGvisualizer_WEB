@@ -1,0 +1,141 @@
+{
+    "id": "11521",
+    "ENname": "Exaiphanes Blade",
+    "CNname": "星锋剑",
+    "JAname": "星鋒の剣",
+    "imageurl": "images/weapon/11521.webp",
+    "type": "sword",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 45.9364,
+            "critical": 0.072
+        },
+        {
+            "level": "5",
+            "base_attack": 61.6925852,
+            "critical": 0.083664
+        },
+        {
+            "level": "10",
+            "base_attack": 81.53711,
+            "critical": 0.098136
+        },
+        {
+            "level": "15",
+            "base_attack": 101.5653804,
+            "critical": 0.11268
+        },
+        {
+            "level": "20",
+            "base_attack": 121.73146,
+            "critical": 0.127224
+        },
+        {
+            "level": "25",
+            "base_attack": 173.1812852,
+            "critical": 0.141768
+        },
+        {
+            "level": "30",
+            "base_attack": 193.6689196,
+            "critical": 0.156312
+        },
+        {
+            "level": "35",
+            "base_attack": 214.3402996,
+            "critical": 0.170856
+        },
+        {
+            "level": "40",
+            "base_attack": 235.1954252,
+            "critical": 0.1854
+        },
+        {
+            "level": "45",
+            "base_attack": 287.28836,
+            "critical": 0.199944
+        },
+        {
+            "level": "50",
+            "base_attack": 308.419104,
+            "critical": 0.214488
+        },
+        {
+            "level": "55",
+            "base_attack": 360.97953,
+            "critical": 0.229032
+        },
+        {
+            "level": "60",
+            "base_attack": 382.4318288,
+            "critical": 0.243576
+        },
+        {
+            "level": "65",
+            "base_attack": 435.1678732,
+            "critical": 0.25812
+        },
+        {
+            "level": "70",
+            "base_attack": 456.9876632,
+            "critical": 0.272592
+        },
+        {
+            "level": "75",
+            "base_attack": 510.0911988,
+            "critical": 0.287136
+        },
+        {
+            "level": "80",
+            "base_attack": 532.2325436,
+            "critical": 0.30168
+        },
+        {
+            "level": "85",
+            "base_attack": 585.6116976,
+            "critical": 0.316224
+        },
+        {
+            "level": "90",
+            "base_attack": 608.0745972,
+            "critical": 0.330768
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Traveler's Path",
+            "upgrade": {
+                "0": "When the Traveler equips this, their ATK will increase by 16% for 8s after they hit an opponent. At the same time, they will also regenerate 3 Elemental Energy. This effect can trigger once every 5s. This can be triggered even when the character is not on the field.",
+                "1": "When the Traveler equips this, their CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by 20% for 8s, and regenerate 3 Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5s. This can be triggered even when the character is not on the field.",
+                "2": "When the Traveler equips this, their CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by 24% for 8s, and regenerate 5 Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5s. This can be triggered even when the character is not on the field.",
+                "3": "When the Traveler equips this, their CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by 32% for 8s, and regenerate 5 Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5s. This can be triggered even when the character is not on the field.",
+                "4": "When the Traveler equips this, their CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by 40% for 8s, and regenerate 5 Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5s. This can be triggered even when the character is not on the field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "旅者之路",
+            "upgrade": {
+                "0": "旅行者装备时，命中敌人后，攻击力提升16%，持续8秒，并使旅行者恢复3点元素能量。该效果每5秒至多触发一次，角色处于队伍后台也能触发。",
+                "1": "旅行者装备时，每与一种元素共鸣过，旅行者的暴击伤害就会提升6%。此外，旅行者的攻击命中敌人后，攻击力提升20%，持续8秒，并使旅行者恢复3点元素能量。该效果每5秒至多触发一次，角色处于队伍后台也能触发。",
+                "2": "旅行者装备时，每与一种元素共鸣过，旅行者的暴击伤害就会提升6%。此外，旅行者的攻击命中敌人后，攻击力提升24%，持续8秒，并使旅行者恢复5点元素能量。该效果每5秒至多触发一次，角色处于队伍后台也能触发。",
+                "3": "旅行者装备时，每与一种元素共鸣过，旅行者的暴击伤害就会提升6%。此外，旅行者的攻击命中敌人后，攻击力提升32%，持续8秒，并使旅行者恢复5点元素能量。该效果每5秒至多触发一次，角色处于队伍后台也能触发。",
+                "4": "旅行者装备时，每与一种元素共鸣过，旅行者的暴击伤害就会提升6%。此外，旅行者的攻击命中敌人后，攻击力提升40%，持续8秒，并使旅行者恢复5点元素能量。该效果每5秒至多触发一次，角色处于队伍后台也能触发。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "旅する者の道",
+            "upgrade": {
+                "0": "旅人の装備時、敵に命中すると攻撃力+16%、継続時間8秒。さらに、旅人の元素エネルギーを3回復する。この効果は5秒ごとに1回のみ発動可能。キャラクターが待機中でも発動できる。",
+                "1": "旅人の装備時、共鳴したことのある元素1種類につき、旅人の会心ダメージ+6%。また、旅人の攻撃が敵に命中すると攻撃力+20%、継続時間8秒。さらに、旅人の元素エネルギーを3回復する。この効果は5秒ごとに1回のみ発動可能。キャラクターが待機中でも発動できる。",
+                "2": "旅人の装備時、共鳴したことのある元素1種類につき、旅人の会心ダメージ+6%。また、旅人の攻撃が敵に命中すると攻撃力+24%、継続時間8秒。さらに、旅人の元素エネルギーを5回復する。この効果は5秒ごとに1回のみ発動可能。キャラクターが待機中でも発動できる。",
+                "3": "旅人の装備時、共鳴したことのある元素1種類につき、旅人の会心ダメージ+6%。また、旅人の攻撃が敵に命中すると攻撃力+32%、継続時間8秒。さらに、旅人の元素エネルギーを5回復する。この効果は5秒ごとに1回のみ発動可能。キャラクターが待機中でも発動できる。",
+                "4": "旅人の装備時、共鳴したことのある元素1種類につき、旅人の会心ダメージ+6%。また、旅人の攻撃が敵に命中すると攻撃力+40%、継続時間8秒。さらに、旅人の元素エネルギーを5回復する。この効果は5秒ごとに1回のみ発動可能。キャラクターが待機中でも発動できる。"
+            }
+        }
+    }
+}

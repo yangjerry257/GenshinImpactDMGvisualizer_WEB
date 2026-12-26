@@ -1,0 +1,141 @@
+{
+    "id": "12436",
+    "ENname": "Blade of Atonement",
+    "CNname": "救赎之斩",
+    "JAname": "救済の剣",
+    "imageurl": "images/weapon/12436.webp",
+    "type": "claymore",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 43.7349,
+            "attack_percent": 0.06
+        },
+        {
+            "level": "5",
+            "base_attack": 59.1733197,
+            "attack_percent": 0.06972
+        },
+        {
+            "level": "10",
+            "base_attack": 78.72282,
+            "attack_percent": 0.08178
+        },
+        {
+            "level": "15",
+            "base_attack": 98.5347297,
+            "attack_percent": 0.0939
+        },
+        {
+            "level": "20",
+            "base_attack": 118.5653139,
+            "attack_percent": 0.10602
+        },
+        {
+            "level": "25",
+            "base_attack": 164.6271028,
+            "attack_percent": 0.11814
+        },
+        {
+            "level": "30",
+            "base_attack": 184.9638313,
+            "attack_percent": 0.13026
+        },
+        {
+            "level": "35",
+            "base_attack": 205.4317645,
+            "attack_percent": 0.14238
+        },
+        {
+            "level": "40",
+            "base_attack": 225.9871675,
+            "attack_percent": 0.1545
+        },
+        {
+            "level": "45",
+            "base_attack": 272.6300403,
+            "attack_percent": 0.16662
+        },
+        {
+            "level": "50",
+            "base_attack": 293.3603829,
+            "attack_percent": 0.17874
+        },
+        {
+            "level": "55",
+            "base_attack": 340.0344604,
+            "attack_percent": 0.19086
+        },
+        {
+            "level": "60",
+            "base_attack": 360.8960077,
+            "attack_percent": 0.20298
+        },
+        {
+            "level": "65",
+            "base_attack": 407.7012899,
+            "attack_percent": 0.2151
+        },
+        {
+            "level": "70",
+            "base_attack": 428.6940419,
+            "attack_percent": 0.22716
+        },
+        {
+            "level": "75",
+            "base_attack": 475.6867939,
+            "attack_percent": 0.23928
+        },
+        {
+            "level": "80",
+            "base_attack": 496.7232808,
+            "attack_percent": 0.2514
+        },
+        {
+            "level": "85",
+            "base_attack": 543.7035026,
+            "attack_percent": 0.26352
+        },
+        {
+            "level": "90",
+            "base_attack": 564.7837244,
+            "attack_percent": 0.27564
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Repentance and Redemption",
+            "upgrade": {
+                "0": "Triggering an Elemental Reaction increases the equipping character's Elemental Mastery by 64 for 12s, while triggering a Stellar Glimmer reaction increases their ATK by 16% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "1": "Triggering an Elemental Reaction increases the equipping character's Elemental Mastery by 80 for 12s, while triggering a Stellar Glimmer reaction increases their ATK by 20% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "2": "Triggering an Elemental Reaction increases the equipping character's Elemental Mastery by 96 for 12s, while triggering a Stellar Glimmer reaction increases their ATK by 24% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "3": "Triggering an Elemental Reaction increases the equipping character's Elemental Mastery by 112 for 12s, while triggering a Stellar Glimmer reaction increases their ATK by 28% for 12s. The aforementioned effects can trigger even when the character is not on the field.",
+                "4": "Triggering an Elemental Reaction increases the equipping character's Elemental Mastery by 128 for 12s, while triggering a Stellar Glimmer reaction increases their ATK by 32% for 12s. The aforementioned effects can trigger even when the character is not on the field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "罪责的悔赎",
+            "upgrade": {
+                "0": "触发元素反应的12秒内，装备者的元素精通提升64点；触发星烁反应的12秒内，装备者的攻击力提升16%。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "触发元素反应的12秒内，装备者的元素精通提升80点；触发星烁反应的12秒内，装备者的攻击力提升20%。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "触发元素反应的12秒内，装备者的元素精通提升96点；触发星烁反应的12秒内，装备者的攻击力提升24%。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "触发元素反应的12秒内，装备者的元素精通提升112点；触发星烁反应的12秒内，装备者的攻击力提升28%。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "触发元素反应的12秒内，装备者的元素精通提升128点；触发星烁反应的12秒内，装备者的攻击力提升32%。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "罪業の贖い",
+            "upgrade": {
+                "0": "元素反応を起こしてからの12秒間、装備者の元素熟知+64。星反応を起こしてからの12秒間、装備者の攻撃力+16%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "1": "元素反応を起こしてからの12秒間、装備者の元素熟知+80。星反応を起こしてからの12秒間、装備者の攻撃力+20%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "2": "元素反応を起こしてからの12秒間、装備者の元素熟知+96。星反応を起こしてからの12秒間、装備者の攻撃力+24%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "3": "元素反応を起こしてからの12秒間、装備者の元素熟知+112。星反応を起こしてからの12秒間、装備者の攻撃力+28%。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "4": "元素反応を起こしてからの12秒間、装備者の元素熟知+128。星反応を起こしてからの12秒間、装備者の攻撃力+32%。装備したキャラクターが待機している場合にも効果を発動できる。"
+            }
+        }
+    }
+}

@@ -1,0 +1,141 @@
+{
+    "id": "15515",
+    "ENname": "The Daybreak Chronicles",
+    "CNname": "黎明破晓之史",
+    "JAname": "暁を告げる歴史",
+    "imageurl": "images/weapon/15515.webp",
+    "type": "bow",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 47.537,
+            "critical_hurt": 0.096
+        },
+        {
+            "level": "5",
+            "base_attack": 65.030616,
+            "critical_hurt": 0.111552
+        },
+        {
+            "level": "10",
+            "base_attack": 87.325469,
+            "critical_hurt": 0.130848
+        },
+        {
+            "level": "15",
+            "base_attack": 110.143229,
+            "critical_hurt": 0.15024
+        },
+        {
+            "level": "20",
+            "base_attack": 133.293748,
+            "critical_hurt": 0.169632
+        },
+        {
+            "level": "25",
+            "base_attack": 187.9721,
+            "critical_hurt": 0.189024
+        },
+        {
+            "level": "30",
+            "base_attack": 211.883211,
+            "critical_hurt": 0.208416
+        },
+        {
+            "level": "35",
+            "base_attack": 236.079544,
+            "critical_hurt": 0.227808
+        },
+        {
+            "level": "40",
+            "base_attack": 260.561099,
+            "critical_hurt": 0.2472
+        },
+        {
+            "level": "45",
+            "base_attack": 316.427876,
+            "critical_hurt": 0.266592
+        },
+        {
+            "level": "50",
+            "base_attack": 341.432338,
+            "critical_hurt": 0.285984
+        },
+        {
+            "level": "55",
+            "base_attack": 397.922022,
+            "critical_hurt": 0.305376
+        },
+        {
+            "level": "60",
+            "base_attack": 423.401854,
+            "critical_hurt": 0.324768
+        },
+        {
+            "level": "65",
+            "base_attack": 480.266908,
+            "critical_hurt": 0.34416
+        },
+        {
+            "level": "70",
+            "base_attack": 506.22211,
+            "critical_hurt": 0.363456
+        },
+        {
+            "level": "75",
+            "base_attack": 563.46746,
+            "critical_hurt": 0.382848
+        },
+        {
+            "level": "80",
+            "base_attack": 589.850495,
+            "critical_hurt": 0.40224
+        },
+        {
+            "level": "85",
+            "base_attack": 647.523678,
+            "critical_hurt": 0.421632
+        },
+        {
+            "level": "90",
+            "base_attack": 674.334546,
+            "critical_hurt": 0.441024
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Ode Beyond Time",
+            "upgrade": {
+                "0": "The equipping character gains Stirring Dawn Breeze: 3s after leaving combat, Normal Attack, Elemental Skill, and Elemental Burst DMG is increased by 60%. While in combat, this DMG Bonus will decrease by 10% per second until it reaches 0%. When the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for the corresponding DMG type is increased by 10% until it reaches 60%. This effect can be triggered once every 0.1s for each of the attack types mentioned above. This effect can be triggered even if the equipping character is off-field. Additionally, when the party possesses Hexerei: Secret Rite effects, when the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for all these DMG types is increased by 20% instead.",
+                "1": "The equipping character gains Stirring Dawn Breeze: 3s after leaving combat, Normal Attack, Elemental Skill, and Elemental Burst DMG is increased by 75%. While in combat, this DMG Bonus will decrease by 12.5% per second until it reaches 0%. When the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for the corresponding DMG type is increased by 12.5% until it reaches 75%. This effect can be triggered once every 0.1s for each of the attack types mentioned above. This effect can be triggered even if the equipping character is off-field. Additionally, when the party possesses Hexerei: Secret Rite effects, when the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for all these DMG types is increased by 25% instead.",
+                "2": "The equipping character gains Stirring Dawn Breeze: 3s after leaving combat, Normal Attack, Elemental Skill, and Elemental Burst DMG is increased by 90%. While in combat, this DMG Bonus will decrease by 15% per second until it reaches 0%. When the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for the corresponding DMG type is increased by 15% until it reaches 90%. This effect can be triggered once every 0.1s for each of the attack types mentioned above. This effect can be triggered even if the equipping character is off-field. Additionally, when the party possesses Hexerei: Secret Rite effects, when the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for all these DMG types is increased by 30% instead.",
+                "3": "The equipping character gains Stirring Dawn Breeze: 3s after leaving combat, Normal Attack, Elemental Skill, and Elemental Burst DMG is increased by 105%. While in combat, this DMG Bonus will decrease by 17.5% per second until it reaches 0%. When the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for the corresponding DMG type is increased by 17.5% until it reaches 105%. This effect can be triggered once every 0.1s for each of the attack types mentioned above. This effect can be triggered even if the equipping character is off-field. Additionally, when the party possesses Hexerei: Secret Rite effects, when the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for all these DMG types is increased by 35% instead.",
+                "4": "The equipping character gains Stirring Dawn Breeze: 3s after leaving combat, Normal Attack, Elemental Skill, and Elemental Burst DMG is increased by 120%. While in combat, this DMG Bonus will decrease by 20% per second until it reaches 0%. When the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for the corresponding DMG type is increased by 20% until it reaches 120%. This effect can be triggered once every 0.1s for each of the attack types mentioned above. This effect can be triggered even if the equipping character is off-field. Additionally, when the party possesses Hexerei: Secret Rite effects, when the equipping character's Normal Attacks, Elemental Skills, or Elemental Bursts hit an opponent, the DMG Bonus for all these DMG types is increased by 40% instead."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "悠远的流颂之歌",
+            "upgrade": {
+                "0": "装备者获得「渐起的晓风」：脱离战斗状态3秒后，普通攻击、元素战技和元素爆发造成的伤害提升60%。在战斗状态下，上述伤害提升效果每秒降低10%，直到降低至0%；装备者的普通攻击、元素战技或元素爆发命中敌人时，对应类别的伤害提升效果提升10%，直到提升至60%，上述每种类别的攻击每0.1秒至多触发一次该效果。装备者处于队伍后台时，依然能触发上述效果。 此外，队伍拥有「魔导·秘仪」效果时，装备者的普通攻击、元素战技或元素爆发命中敌人时，改为使所有类别的伤害提升效果提升20%。",
+                "1": "装备者获得「渐起的晓风」：脱离战斗状态3秒后，普通攻击、元素战技和元素爆发造成的伤害提升75%。在战斗状态下，上述伤害提升效果每秒降低12.5%，直到降低至0%；装备者的普通攻击、元素战技或元素爆发命中敌人时，对应类别的伤害提升效果提升12.5%，直到提升至75%，上述每种类别的攻击每0.1秒至多触发一次该效果。装备者处于队伍后台时，依然能触发上述效果。 此外，队伍拥有「魔导·秘仪」效果时，装备者的普通攻击、元素战技或元素爆发命中敌人时，改为使所有类别的伤害提升效果提升25%。",
+                "2": "装备者获得「渐起的晓风」：脱离战斗状态3秒后，普通攻击、元素战技和元素爆发造成的伤害提升90%。在战斗状态下，上述伤害提升效果每秒降低15%，直到降低至0%；装备者的普通攻击、元素战技或元素爆发命中敌人时，对应类别的伤害提升效果提升15%，直到提升至90%，上述每种类别的攻击每0.1秒至多触发一次该效果。装备者处于队伍后台时，依然能触发上述效果。 此外，队伍拥有「魔导·秘仪」效果时，装备者的普通攻击、元素战技或元素爆发命中敌人时，改为使所有类别的伤害提升效果提升30%。",
+                "3": "装备者获得「渐起的晓风」：脱离战斗状态3秒后，普通攻击、元素战技和元素爆发造成的伤害提升105%。在战斗状态下，上述伤害提升效果每秒降低17.5%，直到降低至0%；装备者的普通攻击、元素战技或元素爆发命中敌人时，对应类别的伤害提升效果提升17.5%，直到提升至105%，上述每种类别的攻击每0.1秒至多触发一次该效果。装备者处于队伍后台时，依然能触发上述效果。 此外，队伍拥有「魔导·秘仪」效果时，装备者的普通攻击、元素战技或元素爆发命中敌人时，改为使所有类别的伤害提升效果提升35%。",
+                "4": "装备者获得「渐起的晓风」：脱离战斗状态3秒后，普通攻击、元素战技和元素爆发造成的伤害提升120%。在战斗状态下，上述伤害提升效果每秒降低20%，直到降低至0%；装备者的普通攻击、元素战技或元素爆发命中敌人时，对应类别的伤害提升效果提升20%，直到提升至120%，上述每种类别的攻击每0.1秒至多触发一次该效果。装备者处于队伍后台时，依然能触发上述效果。 此外，队伍拥有「魔导·秘仪」效果时，装备者的普通攻击、元素战技或元素爆发命中敌人时，改为使所有类别的伤害提升效果提升40%。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "遥かなる旋律の歌",
+            "upgrade": {
+                "0": "装備者は「忍び寄る暁風」効果を獲得する。戦闘状態が解除されてから3秒間経過すると、通常攻撃、元素スキル、元素爆発ダメージ+60%。戦闘状態にある時、上記ダメージアップ効果は0%になるまで1秒毎に10%ずつ減少する。装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中すると、対応するダメージアップ効果が10%アップし、最大60%までアップできる。上記の各種ダメージアップ効果は0.1秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。 また、チームが「魔導秘儀」効果を発動している場合は、装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中したときのダメージアップ効果がこれら全種類の20%アップに変わる。",
+                "1": "装備者は「忍び寄る暁風」効果を獲得する。戦闘状態が解除されてから3秒間経過すると、通常攻撃、元素スキル、元素爆発ダメージ+75%。戦闘状態にある時、上記ダメージアップ効果は0%になるまで1秒毎に12.5%ずつ減少する。装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中すると、対応するダメージアップ効果が12.5%アップし、最大75%までアップできる。上記の各種ダメージアップ効果は0.1秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。 また、チームが「魔導秘儀」効果を発動している場合は、装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中したときのダメージアップ効果がこれら全種類の25%アップに変わる。",
+                "2": "装備者は「忍び寄る暁風」効果を獲得する。戦闘状態が解除されてから3秒間経過すると、通常攻撃、元素スキル、元素爆発ダメージ+90%。戦闘状態にある時、上記ダメージアップ効果は0%になるまで1秒毎に15%ずつ減少する。装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中すると、対応するダメージアップ効果が15%アップし、最大90%までアップできる。上記の各種ダメージアップ効果は0.1秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。 また、チームが「魔導秘儀」効果を発動している場合は、装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中したときのダメージアップ効果がこれら全種類の30%アップに変わる。",
+                "3": "装備者は「忍び寄る暁風」効果を獲得する。戦闘状態が解除されてから3秒間経過すると、通常攻撃、元素スキル、元素爆発ダメージ+105%。戦闘状態にある時、上記ダメージアップ効果は0%になるまで1秒毎に17.5%ずつ減少する。装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中すると、対応するダメージアップ効果が17.5%アップし、最大105%までアップできる。上記の各種ダメージアップ効果は0.1秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。 また、チームが「魔導秘儀」効果を発動している場合は、装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中したときのダメージアップ効果がこれら全種類の35%アップに変わる。",
+                "4": "装備者は「忍び寄る暁風」効果を獲得する。戦闘状態が解除されてから3秒間経過すると、通常攻撃、元素スキル、元素爆発ダメージ+120%。戦闘状態にある時、上記ダメージアップ効果は0%になるまで1秒毎に20%ずつ減少する。装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中すると、対応するダメージアップ効果が20%アップし、最大120%までアップできる。上記の各種ダメージアップ効果は0.1秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。 また、チームが「魔導秘儀」効果を発動している場合は、装備者の通常攻撃、元素スキルまたは元素爆発が敵に命中したときのダメージアップ効果がこれら全種類の40%アップに変わる。"
+            }
+        }
+    }
+}

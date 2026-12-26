@@ -1,0 +1,141 @@
+{
+    "id": "15517",
+    "ENname": "Silverdawn",
+    "CNname": "银昼",
+    "JAname": "白銀の夜明け",
+    "imageurl": "images/weapon/15517.webp",
+    "type": "bow",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 47.537,
+            "critical_hurt": 0.096
+        },
+        {
+            "level": "5",
+            "base_attack": 65.030616,
+            "critical_hurt": 0.111552
+        },
+        {
+            "level": "10",
+            "base_attack": 87.325469,
+            "critical_hurt": 0.130848
+        },
+        {
+            "level": "15",
+            "base_attack": 110.143229,
+            "critical_hurt": 0.15024
+        },
+        {
+            "level": "20",
+            "base_attack": 133.293748,
+            "critical_hurt": 0.169632
+        },
+        {
+            "level": "25",
+            "base_attack": 187.9721,
+            "critical_hurt": 0.189024
+        },
+        {
+            "level": "30",
+            "base_attack": 211.883211,
+            "critical_hurt": 0.208416
+        },
+        {
+            "level": "35",
+            "base_attack": 236.079544,
+            "critical_hurt": 0.227808
+        },
+        {
+            "level": "40",
+            "base_attack": 260.561099,
+            "critical_hurt": 0.2472
+        },
+        {
+            "level": "45",
+            "base_attack": 316.427876,
+            "critical_hurt": 0.266592
+        },
+        {
+            "level": "50",
+            "base_attack": 341.432338,
+            "critical_hurt": 0.285984
+        },
+        {
+            "level": "55",
+            "base_attack": 397.922022,
+            "critical_hurt": 0.305376
+        },
+        {
+            "level": "60",
+            "base_attack": 423.401854,
+            "critical_hurt": 0.324768
+        },
+        {
+            "level": "65",
+            "base_attack": 480.266908,
+            "critical_hurt": 0.34416
+        },
+        {
+            "level": "70",
+            "base_attack": 506.22211,
+            "critical_hurt": 0.363456
+        },
+        {
+            "level": "75",
+            "base_attack": 563.46746,
+            "critical_hurt": 0.382848
+        },
+        {
+            "level": "80",
+            "base_attack": 589.850495,
+            "critical_hurt": 0.40224
+        },
+        {
+            "level": "85",
+            "base_attack": 647.523678,
+            "critical_hurt": 0.421632
+        },
+        {
+            "level": "90",
+            "base_attack": 674.334546,
+            "critical_hurt": 0.441024
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "White Star Overture",
+            "upgrade": {
+                "0": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 40% and Stellar Glimmer reaction CRIT DMG by 40%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+                "1": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 52% and Stellar Glimmer reaction CRIT DMG by 52%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+                "2": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 64% and Stellar Glimmer reaction CRIT DMG by 64%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+                "3": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 76% and Stellar Glimmer reaction CRIT DMG by 76%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+                "4": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 88% and Stellar Glimmer reaction CRIT DMG by 88%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 12 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "致白星的序礼",
+            "upgrade": {
+                "0": "装备者施放元素战技或元素爆发时，获得「白冕的遗礼」：攻击力提升40%，星烁反应的暴击伤害提升40%，持续6秒。持续期间，装备者触发星烁反应或造成星烁反应伤害时，会使该效果的持续时间延长3秒，每次效果持续期间至多触发8次，每0.1秒至多触发一次；此外，装备者触发星烁反应或造成星烁反应伤害时，还会为装备者恢复10点元素能量，每18秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "装备者施放元素战技或元素爆发时，获得「白冕的遗礼」：攻击力提升52%，星烁反应的暴击伤害提升52%，持续6秒。持续期间，装备者触发星烁反应或造成星烁反应伤害时，会使该效果的持续时间延长3秒，每次效果持续期间至多触发8次，每0.1秒至多触发一次；此外，装备者触发星烁反应或造成星烁反应伤害时，还会为装备者恢复10.5点元素能量，每18秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "装备者施放元素战技或元素爆发时，获得「白冕的遗礼」：攻击力提升64%，星烁反应的暴击伤害提升64%，持续6秒。持续期间，装备者触发星烁反应或造成星烁反应伤害时，会使该效果的持续时间延长3秒，每次效果持续期间至多触发8次，每0.1秒至多触发一次；此外，装备者触发星烁反应或造成星烁反应伤害时，还会为装备者恢复11点元素能量，每18秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "装备者施放元素战技或元素爆发时，获得「白冕的遗礼」：攻击力提升76%，星烁反应的暴击伤害提升76%，持续6秒。持续期间，装备者触发星烁反应或造成星烁反应伤害时，会使该效果的持续时间延长3秒，每次效果持续期间至多触发8次，每0.1秒至多触发一次；此外，装备者触发星烁反应或造成星烁反应伤害时，还会为装备者恢复11.5点元素能量，每18秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "装备者施放元素战技或元素爆发时，获得「白冕的遗礼」：攻击力提升88%，星烁反应的暴击伤害提升88%，持续6秒。持续期间，装备者触发星烁反应或造成星烁反应伤害时，会使该效果的持续时间延长3秒，每次效果持续期间至多触发8次，每0.1秒至多触发一次；此外，装备者触发星烁反应或造成星烁反应伤害时，还会为装备者恢复12点元素能量，每18秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "白星の礼節",
+            "upgrade": {
+                "0": "装備者が元素スキルまたは元素爆発を発動した時、「ペールクラウンの遺産」を獲得し、攻撃力+40%、星反応の会心ダメージ+40%、継続時間6秒。継続期間中、装備者が星反応を起こした時、または星反応ダメージを与えた時、この効果の継続時間は3秒延長される。各継続期間中最大8回まで発動でき、0.1秒ごとに1回のみ発動可能。また、装備者が星反応を起こした時、または星反応ダメージを与えた時、さらに装備者の元素エネルギーを10回復する。この効果は18秒に1回のみ発動可能。装備者が待機中でも、上記の効果を発動できる。",
+                "1": "装備者が元素スキルまたは元素爆発を発動した時、「ペールクラウンの遺産」を獲得し、攻撃力+52%、星反応の会心ダメージ+52%、継続時間6秒。継続期間中、装備者が星反応を起こした時、または星反応ダメージを与えた時、この効果の継続時間は3秒延長される。各継続期間中最大8回まで発動でき、0.1秒ごとに1回のみ発動可能。また、装備者が星反応を起こした時、または星反応ダメージを与えた時、さらに装備者の元素エネルギーを10.5回復する。この効果は18秒に1回のみ発動可能。装備者が待機中でも、上記の効果を発動できる。",
+                "2": "装備者が元素スキルまたは元素爆発を発動した時、「ペールクラウンの遺産」を獲得し、攻撃力+64%、星反応の会心ダメージ+64%、継続時間6秒。継続期間中、装備者が星反応を起こした時、または星反応ダメージを与えた時、この効果の継続時間は3秒延長される。各継続期間中最大8回まで発動でき、0.1秒ごとに1回のみ発動可能。また、装備者が星反応を起こした時、または星反応ダメージを与えた時、さらに装備者の元素エネルギーを11回復する。この効果は18秒に1回のみ発動可能。装備者が待機中でも、上記の効果を発動できる。",
+                "3": "装備者が元素スキルまたは元素爆発を発動した時、「ペールクラウンの遺産」を獲得し、攻撃力+76%、星反応の会心ダメージ+76%、継続時間6秒。継続期間中、装備者が星反応を起こした時、または星反応ダメージを与えた時、この効果の継続時間は3秒延長される。各継続期間中最大8回まで発動でき、0.1秒ごとに1回のみ発動可能。また、装備者が星反応を起こした時、または星反応ダメージを与えた時、さらに装備者の元素エネルギーを11.5回復する。この効果は18秒に1回のみ発動可能。装備者が待機中でも、上記の効果を発動できる。",
+                "4": "装備者が元素スキルまたは元素爆発を発動した時、「ペールクラウンの遺産」を獲得し、攻撃力+88%、星反応の会心ダメージ+88%、継続時間6秒。継続期間中、装備者が星反応を起こした時、または星反応ダメージを与えた時、この効果の継続時間は3秒延長される。各継続期間中最大8回まで発動でき、0.1秒ごとに1回のみ発動可能。また、装備者が星反応を起こした時、または星反応ダメージを与えた時、さらに装備者の元素エネルギーを12回復する。この効果は18秒に1回のみ発動可能。装備者が待機中でも、上記の効果を発動できる。"
+            }
+        }
+    }
+}

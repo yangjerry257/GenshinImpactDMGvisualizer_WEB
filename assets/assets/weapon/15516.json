@@ -1,0 +1,141 @@
+{
+    "id": "15516",
+    "ENname": "Golden Frostbound Oath",
+    "CNname": "霜结的誓金枝",
+    "JAname": "霜契の金枝",
+    "imageurl": "images/weapon/15516.webp",
+    "type": "bow",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 44.3358,
+            "critical_hurt": 0.192
+        },
+        {
+            "level": "5",
+            "base_attack": 58.3902486,
+            "critical_hurt": 0.223104
+        },
+        {
+            "level": "10",
+            "base_attack": 75.7698822,
+            "critical_hurt": 0.261696
+        },
+        {
+            "level": "15",
+            "base_attack": 93.0165084,
+            "critical_hurt": 0.30048
+        },
+        {
+            "level": "20",
+            "base_attack": 110.174463,
+            "critical_hurt": 0.339264
+        },
+        {
+            "level": "25",
+            "base_attack": 158.3880818,
+            "critical_hurt": 0.378048
+        },
+        {
+            "level": "30",
+            "base_attack": 175.5017006,
+            "critical_hurt": 0.416832
+        },
+        {
+            "level": "35",
+            "base_attack": 192.6596552,
+            "critical_hurt": 0.455616
+        },
+        {
+            "level": "40",
+            "base_attack": 209.8176098,
+            "critical_hurt": 0.4944
+        },
+        {
+            "level": "45",
+            "base_attack": 258.1199002,
+            "critical_hurt": 0.533184
+        },
+        {
+            "level": "50",
+            "base_attack": 275.455198,
+            "critical_hurt": 0.571968
+        },
+        {
+            "level": "55",
+            "base_attack": 323.9904958,
+            "critical_hurt": 0.610752
+        },
+        {
+            "level": "60",
+            "base_attack": 341.458801,
+            "critical_hurt": 0.649536
+        },
+        {
+            "level": "65",
+            "base_attack": 390.1157778,
+            "critical_hurt": 0.68832
+        },
+        {
+            "level": "70",
+            "base_attack": 407.805762,
+            "critical_hurt": 0.726912
+        },
+        {
+            "level": "75",
+            "base_attack": 456.6844178,
+            "critical_hurt": 0.765696
+        },
+        {
+            "level": "80",
+            "base_attack": 474.5517452,
+            "critical_hurt": 0.80448
+        },
+        {
+            "level": "85",
+            "base_attack": 523.6964158,
+            "critical_hurt": 0.843264
+        },
+        {
+            "level": "90",
+            "base_attack": 541.829758,
+            "critical_hurt": 0.882048
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Dawn's Salutation Returned",
+            "upgrade": {
+                "0": "Increase DEF by 16%. When the equipping character's Elemental Skill or Lunar-Crystallize attacks hit opponents, gain the Frost Fae's Favor effect for 6s: Geo DMG inflicted by the equipping character increases by 40%, Lunar-Crystallize Reaction DMG increases by 40%. While this effect is active, if there are Moondrifts near the equipping character, all other nearby party members will gain the Frost Fae's Mischief effect: Geo DMG dealt increases by 20% and Lunar-Crystallize Reaction DMG increases by 20%. This effect can be triggered even when the equipping character is off-field.",
+                "1": "Increase DEF by 20%. When the equipping character's Elemental Skill or Lunar-Crystallize attacks hit opponents, gain the Frost Fae's Favor effect for 6s: Geo DMG inflicted by the equipping character increases by 50%, Lunar-Crystallize Reaction DMG increases by 50%. While this effect is active, if there are Moondrifts near the equipping character, all other nearby party members will gain the Frost Fae's Mischief effect: Geo DMG dealt increases by 25% and Lunar-Crystallize Reaction DMG increases by 25%. This effect can be triggered even when the equipping character is off-field.",
+                "2": "Increase DEF by 24%. When the equipping character's Elemental Skill or Lunar-Crystallize attacks hit opponents, gain the Frost Fae's Favor effect for 6s: Geo DMG inflicted by the equipping character increases by 60%, Lunar-Crystallize Reaction DMG increases by 60%. While this effect is active, if there are Moondrifts near the equipping character, all other nearby party members will gain the Frost Fae's Mischief effect: Geo DMG dealt increases by 30% and Lunar-Crystallize Reaction DMG increases by 30%. This effect can be triggered even when the equipping character is off-field.",
+                "3": "Increase DEF by 28%. When the equipping character's Elemental Skill or Lunar-Crystallize attacks hit opponents, gain the Frost Fae's Favor effect for 6s: Geo DMG inflicted by the equipping character increases by 70%, Lunar-Crystallize Reaction DMG increases by 70%. While this effect is active, if there are Moondrifts near the equipping character, all other nearby party members will gain the Frost Fae's Mischief effect: Geo DMG dealt increases by 35% and Lunar-Crystallize Reaction DMG increases by 35%. This effect can be triggered even when the equipping character is off-field.",
+                "4": "Increase DEF by 32%. When the equipping character's Elemental Skill or Lunar-Crystallize attacks hit opponents, gain the Frost Fae's Favor effect for 6s: Geo DMG inflicted by the equipping character increases by 80%, Lunar-Crystallize Reaction DMG increases by 80%. While this effect is active, if there are Moondrifts near the equipping character, all other nearby party members will gain the Frost Fae's Mischief effect: Geo DMG dealt increases by 40% and Lunar-Crystallize Reaction DMG increases by 40%. This effect can be triggered even when the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "与君致意的黎明",
+            "upgrade": {
+                "0": "防御力提高16%。装备者的元素战技或月结晶攻击命中敌人时，将获得持续6秒的「霜妖精的报恩」效果：装备者造成的岩元素伤害提升40%，月结晶反应伤害提升40%；持续期间，若装备者附近存在月笼，则队伍中附近的所有其他角色还会获得「霜妖精的恶戏」效果：造成的岩元素伤害提升20%，月结晶反应伤害提升20%。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "防御力提高20%。装备者的元素战技或月结晶攻击命中敌人时，将获得持续6秒的「霜妖精的报恩」效果：装备者造成的岩元素伤害提升50%，月结晶反应伤害提升50%；持续期间，若装备者附近存在月笼，则队伍中附近的所有其他角色还会获得「霜妖精的恶戏」效果：造成的岩元素伤害提升25%，月结晶反应伤害提升25%。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "防御力提高24%。装备者的元素战技或月结晶攻击命中敌人时，将获得持续6秒的「霜妖精的报恩」效果：装备者造成的岩元素伤害提升60%，月结晶反应伤害提升60%；持续期间，若装备者附近存在月笼，则队伍中附近的所有其他角色还会获得「霜妖精的恶戏」效果：造成的岩元素伤害提升30%，月结晶反应伤害提升30%。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "防御力提高28%。装备者的元素战技或月结晶攻击命中敌人时，将获得持续6秒的「霜妖精的报恩」效果：装备者造成的岩元素伤害提升70%，月结晶反应伤害提升70%；持续期间，若装备者附近存在月笼，则队伍中附近的所有其他角色还会获得「霜妖精的恶戏」效果：造成的岩元素伤害提升35%，月结晶反应伤害提升35%。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "防御力提高32%。装备者的元素战技或月结晶攻击命中敌人时，将获得持续6秒的「霜妖精的报恩」效果：装备者造成的岩元素伤害提升80%，月结晶反应伤害提升80%；持续期间，若装备者附近存在月笼，则队伍中附近的所有其他角色还会获得「霜妖精的恶戏」效果：造成的岩元素伤害提升40%，月结晶反应伤害提升40%。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "想いを伝える黎明",
+            "upgrade": {
+                "0": "防御力+16%。装備者の元素スキルまたは月結晶攻撃が敵に命中した時、6秒間継続する「霜の精の恩返し」効果を獲得する。この効果により、装備者の与える岩元素ダメージ+40%。月結晶反応ダメージ+40%。継続期間中、装備者の近くに月籠が存在する場合、チーム内の近くにいる他のキャラクター全員が「霜の精のいたずら」効果を獲得し、与える岩元素ダメージ+20%、月結晶反応ダメージ+20%。装備者が待機中でも、上記効果を発動できる。",
+                "1": "防御力+20%。装備者の元素スキルまたは月結晶攻撃が敵に命中した時、6秒間継続する「霜の精の恩返し」効果を獲得する。この効果により、装備者の与える岩元素ダメージ+50%。月結晶反応ダメージ+50%。継続期間中、装備者の近くに月籠が存在する場合、チーム内の近くにいる他のキャラクター全員が「霜の精のいたずら」効果を獲得し、与える岩元素ダメージ+25%、月結晶反応ダメージ+25%。装備者が待機中でも、上記効果を発動できる。",
+                "2": "防御力+24%。装備者の元素スキルまたは月結晶攻撃が敵に命中した時、6秒間継続する「霜の精の恩返し」効果を獲得する。この効果により、装備者の与える岩元素ダメージ+60%。月結晶反応ダメージ+60%。継続期間中、装備者の近くに月籠が存在する場合、チーム内の近くにいる他のキャラクター全員が「霜の精のいたずら」効果を獲得し、与える岩元素ダメージ+30%、月結晶反応ダメージ+30%。装備者が待機中でも、上記効果を発動できる。",
+                "3": "防御力+28%。装備者の元素スキルまたは月結晶攻撃が敵に命中した時、6秒間継続する「霜の精の恩返し」効果を獲得する。この効果により、装備者の与える岩元素ダメージ+70%。月結晶反応ダメージ+70%。継続期間中、装備者の近くに月籠が存在する場合、チーム内の近くにいる他のキャラクター全員が「霜の精のいたずら」効果を獲得し、与える岩元素ダメージ+35%、月結晶反応ダメージ+35%。装備者が待機中でも、上記効果を発動できる。",
+                "4": "防御力+32%。装備者の元素スキルまたは月結晶攻撃が敵に命中した時、6秒間継続する「霜の精の恩返し」効果を獲得する。この効果により、装備者の与える岩元素ダメージ+80%。月結晶反応ダメージ+80%。継続期間中、装備者の近くに月籠が存在する場合、チーム内の近くにいる他のキャラクター全員が「霜の精のいたずら」効果を獲得し、与える岩元素ダメージ+40%、月結晶反応ダメージ+40%。装備者が待機中でも、上記効果を発動できる。"
+            }
+        }
+    }
+}

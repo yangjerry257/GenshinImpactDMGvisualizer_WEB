@@ -27028,7 +27028,7 @@ q.e=A.bsa(r.gpj())
 q.f=A.b7G(q.a.gdC())
 q.r=b
 s=$.bbn().h(0,r.gM(r))
-q.w=s==null?"":s
+q.w=s==null?GIUpdate.defaultWeapon(r.gM(r)) :s
 return q},
 i7:function i7(){var _=this
 _.a=$
@@ -27207,7 +27207,8 @@ p===$&&A.h()
 k=B.a9
 s=3
 return A.Q(A.rY("assets/character/"+p.gM(p)+".json",!1),$async$tt)
-case 3:o=k.cM(0,c)
+case 3:GIUpdate.character(c,A,B,t)
+o=k.cM(0,c)
 p=a.c
 n=a.d
 m=a.r
@@ -29115,7 +29116,10 @@ l=l.d.h(0,n)
 j.p(0,p+"On",l===!0)
 m=m.h(0,r)
 m.toString
-j.p(0,p,m.ai(n))}}return j},
+j.p(0,p,m.ai(n))}}
+const extraOptions=GIUpdate.serialize()
+if(extraOptions)j.p(0,"extraOptions",extraOptions)
+return j},
 m7(a,b,c,d){var s=null,r=t.p
 return A.k0(A.hQ(A.de(A.u(A.a([A.r(A.a([A.a2(b,A.j(s,s,a,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s))],r),B.e,B.h,B.d),A.r(A.a([A.cL(s,c,s,B.ah,s,A.be(0,0,500,0),s,20,d/50*$.mm().id/10)],r),B.e,B.h,B.d)],r),B.T,B.h,B.d),s,B.R,s,s,B.am),s,s,s),1)},
 cD(a,b,c,a0,a1,a2,a3,a4,a5,a6){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d={}
@@ -29232,6 +29236,8 @@ case"other":n=0
 break
 default:n=0}q=$.mm()
 o=q.ay
+a2+=GIUpdate.crit(c,a0,"CD")
+a3+=GIUpdate.crit(c,a0,"CR")
 if(o==="13415"&&a0==="burst")a3+=4.5+q.CW*1.5
 if(o==="11413"&&a0==="skill")a3+=4.5+q.CW*1.5
 if($.bb6&&a0==="plunge")a3+=2+$.bb7*2
@@ -29257,6 +29263,7 @@ i=l+k+i
 l=i}}j=1+(q+a2+o+m)/100*l/100
 break
 default:j=1}J.mn(a,new A.b33(d,a4))
+d.a+=GIUpdate.flat(c,a0,$)
 if($.FK)d.a=d.a+0.08*$.ma
 if($.bb8&&a0==="plunge"){q=$.bb5
 o=d.a
@@ -29278,7 +29285,8 @@ f=1+s/100+n/100+q/100+o
 for(q=J.b6(b);q.E();){e=q.gR(q)
 if(e!=null)f+=J.GM(e,100)}q=$.mm()
 o=q.z
-m=$.ei
+m=Math.min(90,$.ei)
+a5=Math.min(100,a5+GIUpdate.ignoreDef())
 q=q.dx
 return d.a*f*((100+o)/((1-m/100)*(100+q)*(1-a5/100)+100+o)*r)*j},
 SS(a,b){var s,r,q="reminiscenceofshime"
@@ -31620,6 +31628,7 @@ $.bbj().toString
 s=6
 return A.Q(A.rY("assets/artifactlist.json",!1),$async$akS)
 case 6:o=b
+GIUpdate.sets(o,A,B,t)
 n=B.a9.cM(0,o)
 j=J.ad(n,"data")
 j.toString
@@ -31726,6 +31735,7 @@ h1=$.kq?20:0
 h2=$.l==="10000091"&&$.ba_?20:0
 r.p(0,B.ch,g8-g9-h0-h1-h2)
 h2=$.bbJ()
+const extra=GIUpdate.prepare(h2,B)
 p=A.aD(h2.y)
 o=A.cx(h2.ay)
 n=h2.ch
@@ -31768,7 +31778,7 @@ g8.toString
 $.TC=g8
 g8=$.l==="10000002"&&$.b8y?30:0
 g9=$.pB?30:0
-$.ei=g8+g9+h2.fr
+$.ei=g8+g9+h2.fr+(extra.defShred||0)
 $.ahO=p.Ed(h2.z)
 $.aj6=o.Ed(n)
 l=h2.kS(B.aQ)
@@ -31778,7 +31788,7 @@ g8=$.GD?20:0
 h0=$.pu?$.A5:0
 h1=$.FS?25+5*m:0
 h3=$.l==="10000042"&&$.zL?15:0
-h3=g9+k+l+g8+h0+h1+h3
+h3=g9+k+l+g8+h0+h1+h3+extra.er
 $.bj4=h3
 $.eh=$.ahO+h3
 $.bk=p.h6(h2.z)
@@ -31787,10 +31797,10 @@ $.baZ=h3
 $.aj7=$.bk*h3/100
 if(B.Ee.h(0,$.l)!=null){g8=B.Ee.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 g8+=0}else g8=0
-$.aiB=g8
+$.aiB=g8+extra.innate.hp
 g8=$.bk
 j=B.b.cw(h2.kS(B.ad)*g8,100)
 g8=$.bk
@@ -31830,15 +31840,16 @@ a6=$.l==="10000089"&&$.aib?$.rO*0.35/100*$.bk:0
 a7=o.a
 a7=a7.gM(a7)==="11513"?(10.5+h2.CW*3.5)*$.pL/100*$.bk:0
 a7=g8+g9*h0/100+g+h+j+i+h1+h3+s+r+q+f+d+c+e+b+a+a0+a1+a2+a3+a4+a5+a6+a7
+a7+=$.bk*extra.hp/100
 $.b8D=a7
 $.as=$.bk+a7
 $.cK=p.h5(h2.z)
 if(B.E7.h(0,$.l)!=null){g8=B.E7.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 g8+=0}else g8=0
-$.aiA=g8
+$.aiA=g8+extra.innate.def
 g8=o.a_g(n)
 $.blC=g8
 g9=$.cK
@@ -31865,14 +31876,15 @@ c=$.px?$.cK*$.A8/100:0
 b=o.a
 b=b.gM(b)==="11514"?$.cK*(15+h2.CW*5)/100:0
 b=g9*g8/100+h0+b0+a8+a9+h1+h3+s+r+q+f+e+d+c+b
+b+=$.cK*extra.def/100+(extra.flatDef||0)
 $.b8F=b
 $.cu=$.cK+b
 $.aj5=o.a_h(n)
 if(B.f_.h(0,$.l)!=null){g8=B.f_.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString}else g8=0
-$.b46=g8+$.aj5
+$.b46=g8+$.aj5+extra.innate.em
 b1=B.b.H(h2.kS(B.ao))
 b2=B.b.H(h2.fR(B.ao))
 g8=$.Ar?80:0
@@ -31905,7 +31917,7 @@ a4=o.a
 a4=a4.gM(a4)==="14424"?30+m*10:0
 a5=$.l
 a6=a5==="10000082"&&$.ahM?80:0
-a6=$.bj3=b2+b1+g8+g9+h1+h3+s+r+q+f+e+d+c+h0+b+a+a0+a1+a3+a2+a4+a6
+a6=$.bj3=extra.em+b2+b1+g8+g9+h1+h3+s+r+q+f+e+d+c+h0+b+a+a0+a1+a3+a2+a4+a6
 g8=$.baU?$.TD=$.b46+a6:$.TD=$.bld
 if(a5==="10000073"&&$.io&&$.FI){g8=B.b.aR(g8*0.25)
 if(g8>250)g8=250}else g8=0
@@ -31916,7 +31928,7 @@ g8=o.Ea(n)
 $.blB=g8
 a6=$.b9F
 g9=$.nJ?$.vH:0
-g9=a6+g8+g9
+g9=a6+g8+g9+(extra.baseAtk||0)
 $.ag=g9
 b3=B.b.cw(h2.kS(B.ab)*g9,100)
 g9=$.ag
@@ -32053,13 +32065,15 @@ f2=$.Ge?$.ag*18/100:0
 f3=$.FX?$.ag*18/100:0
 f4=$.Gq?$.ag*18/100:0
 f4=a6+b6+b5+b3+b4+g8*g9/100+h0+h1+h3+s+r+q+f+e+d+c+b+a+a0+a1+a2+a3+a4+a5+a7+b7+b8+b9+c0+c1+c2+c3+c4+c5+c6+c7+c8+c9+d0+d1+d2+d4+d3+d5+d6+d7+d8+e0+d9+e1+e2+e3+e4+e5+e6+e7+e8+e9+f0+f1+f2+f3+f4
+f4+=$.ag*(extra.atk+extra.healthAttack($.as))/100+(extra.flatAtk||0)
 $.b8E=f4
 $.bo=$.ag+f4
 if(B.Ec.h(0,$.l)!=null){g8=B.Ec.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 $.SW=g8+0}else $.SW=5
+$.SW+=extra.innate.cr
 $.aj3=o.a_d(n)
 f5=h2.kS(B.aL)
 f6=h2.fR(B.aL)
@@ -32089,15 +32103,17 @@ a1=a1==="10000098"
 a4=a1&&$.aW>=100?10*$.vE:0
 a1=a1&&$.vs?10:0
 a1=g8+f6+f5+g9+h0+h1+h3+s+r+q+f+e+c+b+a+d+a0+a2+a3+a4+a1
+a1+=extra.cr
 $.bj2=a1
 $.bK=$.SW+a1
 g8=o.a
 $.ko=g8.gM(g8)==="13415"?4.5+m*1.5:0
 if(B.Eb.h(0,$.l)!=null){g8=B.Eb.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 $.SV=g8+0}else $.SV=50
+$.SV+=extra.innate.cd
 $.TI=o.a_e(n)
 f7=h2.kS(B.aH)
 f8=h2.fR(B.aH)
@@ -32118,6 +32134,7 @@ r=r==="10000098"&&$.vs?70:0
 c=o.a
 c=c.gM(c)==="11515"?15+5*m:0
 c=g8+f8+f7+g9+h0+h3+h1+s+q+f+e+d+r+c
+c+=extra.cd
 $.bj1=c
 $.bs=$.SV+c
 g8=$.kq?15:0
@@ -32130,10 +32147,10 @@ s=h3==="10000030"&&$.fE?5*$.Gp:0
 $.ahS=g8+g9+h0+h1+s
 if(B.Ed.h(0,h3)!=null){g8=B.Ed.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 g8+=0}else g8=0
-$.aiz=g8
+$.aiz=g8+extra.heal
 f9=h2.fR(B.eA)
 g8=$.aiz
 g9=$.l==="10000054"?25:0
@@ -32337,7 +32354,7 @@ if(g8<=2)$.FE=$.t1?(6+m*2)*3:0
 else{g9=$.t1
 g8=g9?(6+m*2)*g8:0
 g9=g9?(6+m*2)*5:0
-$.FE=0-g8+g9}$.bAR.h(0,h2.z)
+$.FE=0-g8+g9}$.bAR.h(0,Math.min(90,h2.z))
 $.aj8=o.a_u(n)
 g0=h2.fR(B.e6)
 g8=$.b41
@@ -32348,7 +32365,7 @@ h1=$.l==="10000051"&&$.ai6?30:0
 h3=$.FD?25:0
 s=$.pz?10*$.vJ:0
 $.dn=g8+g9+g0+h0+h1+h3+s
-$.bAS.h(0,h2.z)
+$.bAS.h(0,Math.min(90,h2.z))
 $.bDq.h(0,n)
 g1=h2.fR(B.e9)
 g8=$.b42
@@ -32382,7 +32399,7 @@ a1=a0==="10000096"?40:0
 $.p9=g8+g9+g1+h1+0+h0+h3+s+r+q+e+d+f+c+b+a+a1
 if(B.Em.h(0,a0)!=null){g8=B.Em.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 $.Tm=g8+0}else $.Tm=0
 $.bDp.h(0,n)
@@ -32416,7 +32433,7 @@ a=a.gM(a)==="14425"?6+m*2:0
 a0=o.a
 a0=a0.gM(a0)==="14425"&&$.eX?(1.5+m*0.5)*$.dV:0
 $.kn=g8+g9+g2+h0+h1+h3+s+r+q+f+d+c+e+b+a+a0
-$.bAP.h(0,h2.z)
+$.bAP.h(0,Math.min(90,h2.z))
 $.aj4=o.a_k(n)
 g3=h2.fR(B.dD)
 g8=$.b4_
@@ -32443,7 +32460,7 @@ c=c.gM(c)==="14425"?6+m*2:0
 b=o.a
 b=b.gM(b)==="14425"&&$.eX?(1.5+m*0.5)*$.dV:0
 $.b2Z=g8+g9+g3+h0+h1+s+h3+r+q+f+e+d+c+b
-$.bAQ.h(0,h2.z)
+$.bAQ.h(0,Math.min(90,h2.z))
 $.bDn.h(0,n)
 g4=h2.fR(B.ec)
 g8=$.b40
@@ -32472,7 +32489,7 @@ b=b.gM(b)==="14425"?6+m*2:0
 a=o.a
 a=a.gM(a)==="14425"&&$.eX?(1.5+m*0.5)*$.dV:0
 $.rL=g8+g9+g4+h0+h1+h3+s+r+f+q+e+c+d+b+a
-$.bAO.h(0,h2.z)
+$.bAO.h(0,Math.min(90,h2.z))
 $.bDl.h(0,n)
 g5=h2.fR(B.eb)
 g8=$.b3Z
@@ -32499,7 +32516,7 @@ d=d.gM(d)==="14425"&&$.eX?(1.5+m*0.5)*$.dV:0
 $.T1=g8+g9+g5+h0+h1+h3+s+r+q+f+e+d
 if(B.E8.h(0,$.l)!=null){g8=B.E8.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 $.Tl=g8+0}else $.Tl=0
 $.bDo.h(0,n)
@@ -32530,7 +32547,7 @@ a=b==="10000094"&&$.aiV?20:0
 $.T2=g8+g9+g6+h0+h1+h3+s+r+q+f+e+d+c+a
 if(B.Ef.h(0,b)!=null){g8=B.Ef.h(0,$.l)
 g8.toString
-g8=g8.h(0,h2.z)
+g8=g8.h(0,Math.min(90,h2.z))
 g8.toString
 $.Tk=g8+0}else $.Tk=0
 $.bDm.h(0,n)
@@ -32558,6 +32575,7 @@ d=d.gM(d)==="14425"?6+m*2:0
 c=o.a
 c=c.gM(c)==="14425"&&$.eX?(1.5+m*0.5)*$.dV:0
 $.b3_=g8+g9+g7+h0+h1+h3+s+r+q+e+f+d+c
+GIUpdate.bonuses($,extra)
 if(h2.aj(B.c8)<0)$.dU=1-h2.aj(B.c8)/2/100
 else if(h2.aj(B.c8)<76)$.dU=1-h2.aj(B.c8)/100
 else if(h2.aj(B.c8)<800)$.dU=1/(4*h2.aj(B.c8)/100+1)
@@ -34243,18 +34261,18 @@ h1=h1<5e4?h1*0.8/1e5:0.4}else h1=0
 if(!h0&&$.cC){h0=$.fn
 h0=h0<5e4?h0*0.8/1e5:0.4}else h0=0
 $.b2Q=(1+g8+g9+h1+h0)*100
-if($.ahH){g8=$.hH().h(0,h2.z)
+if($.ahH){g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g8=g8*2*1.15*$.b2Q/100}else g8=0
 $.biH=g8
-if($.ahH){g8=$.hH().h(0,h2.z)
+if($.ahH){g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g9=$.ap+100
 h0=$.fV?0.2:0
 h0=g8*2*1.15*(1+5*g9/(g9+1200)+h0)
 g8=h0}else g8=0
 $.biI=g8
-if($.ahH){g8=$.hH().h(0,h2.z)
+if($.ahH){g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g9=$.ap+23
 h0=$.fV?0.2:0
@@ -34268,17 +34286,17 @@ h0=h0<5e4?h0*0.8/1e5:0.4}else h0=0
 if(!g9&&$.cC){g9=$.fn
 g9=g9<5e4?g9*0.8/1e5:0.4}else g9=0
 $.b4C=(1+g8+h0+g9)*100
-if($.aiR){g8=$.hH().h(0,h2.z)
+if($.aiR){g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g8=g8*2*1.25*$.b4C/100}else g8=0
 $.bkV=g8
-if($.aiR){g8=$.hH().h(0,h2.z)
+if($.aiR){g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g9=$.ap+100
 g9=g8*2*1.25*(1+5*g9/(g9+1200))
 g8=g9}else g8=0
 $.bkW=g8
-if($.aiR){g8=$.hH().h(0,h2.z)
+if($.aiR){g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g9=$.ap+23
 g9=g8*2*1.25*(1+5*g9/(g9+1200))
@@ -34286,17 +34304,17 @@ g8=g9}else g8=0
 $.bkX=g8
 g8=$.es
 g9=$.fV?0.4:0
-$.aiT=(1+g8+g9)*100
-g9=$.hH().h(0,h2.z)
+$.aiT=(1+g8+g9)*100+extra.superconduct
+g9=GIUpdate.reactionBase(h2.z)
 g9.toString
-$.baD=g9*$.aiT/100*$.FQ
+$.baD=g9*3*$.aiT/100*$.FQ
 g9=$.es
 g8=$.fV?0.4:0
 h0=$.dH?0.4:0
 $.aiK=(1+g9+g8+h0)*100
-h0=$.hH().h(0,h2.z)
+h0=GIUpdate.reactionBase(h2.z)
 h0.toString
-$.bab=h0*4*$.aiK/100*$.zW
+$.bab=h0*5.5*$.aiK/100*$.zW
 h0=$.es
 g8=$.lk?0.4+0.1*$.fa:0
 g9=$.l==="10000082"
@@ -34304,20 +34322,20 @@ if(g9&&$.cC){h1=$.as
 h1=h1<5e4?h1*2/1e5:1}else h1=0
 if(!g9&&$.cC){g9=$.fn
 g9=g9<5e4?g9*2/1e5:1}else g9=0
-$.T0=(1+h0+g8+h1+g9)*100
-g9=$.hH().h(0,h2.z)
+$.T0=(1+h0+g8+h1+g9)*100+extra.bloom
+g9=GIUpdate.reactionBase(h2.z)
 g9.toString
-$.b2Y=g9*4*$.T0/100*$.vv
+$.b2Y=(g9*4*$.T0/100+extra.bloomFlat)*$.vv
 g9=$.es
 if($.b91&&$.as-3e4>0){g8=($.as-3e4)*0.00009
 g8=g8<4?g8:4}else g8=0
 h0=$.lk?0.4+0.1*$.fa:0
 if($.l!=="10000082"&&$.cC){h1=$.fn
 h1=h1<5e4?h1*2/1e5:1}else h1=0
-$.T3=(1+g9+g8+h0+h1)*100
-h1=$.hH().h(0,h2.z)
+$.T3=(1+g9+g8+h0+h1)*100+extra.bloom
+h1=GIUpdate.reactionBase(h2.z)
 h1.toString
-$.vr=h1*4*$.T3/100*$.vv
+$.vr=(h1*4*$.T3/100+extra.bloomFlat)*$.vv
 h1=$.es
 g8=$.fV?0.4:0
 g9=$.lk?0.4+0.1*$.fa:0
@@ -34326,10 +34344,10 @@ if(h0&&$.cC){h3=$.as
 h3=h3<5e4?h3*2/1e5:1}else h3=0
 if(!h0&&$.cC){h0=$.fn
 h0=h0<5e4?h0*2/1e5:1}else h0=0
-$.Ti=(1+h1+g8+g9+h3+h0)*100
-h0=$.hH().h(0,h2.z)
+$.Ti=(1+h1+g8+g9+h3+h0)*100+extra.hyperBloom
+h0=GIUpdate.reactionBase(h2.z)
 h0.toString
-$.b3F=h0*6*$.Ti/100*$.vv
+$.b3F=(h0*6*$.Ti/100+extra.bloomFlat)*$.vv
 h0=$.es
 g8=$.dH?0.4:0
 g9=$.lk?0.4+0.1*$.fa:0
@@ -34338,10 +34356,10 @@ if(h1&&$.cC){h3=$.as
 h3=h3<5e4?h3*2/1e5:1}else h3=0
 if(!h1&&$.cC){h1=$.fn
 h1=h1<5e4?h1*2/1e5:1}else h1=0
-$.T4=(1+h0+g8+g9+h3+h1)*100
-h1=$.hH().h(0,h2.z)
+$.T4=(1+h0+g8+g9+h3+h1)*100+extra.burgeon
+h1=GIUpdate.reactionBase(h2.z)
 h1.toString
-$.b30=h1*6*$.T4/100*$.vv
+$.b30=(h1*6*$.T4/100+extra.bloomFlat)*$.vv
 h1=$.es
 g8=$.dH?0.4:0
 g9=$.l==="10000082"
@@ -34350,39 +34368,39 @@ h0=h0<5e4?h0*2/1e5:1}else h0=0
 if(!g9&&$.cC){g9=$.fn
 g9=g9<5e4?g9*2/1e5:1}else g9=0
 $.T5=(1+h1+g8+h0+g9)*100
-g9=$.hH().h(0,h2.z)
+g9=GIUpdate.reactionBase(h2.z)
 g9.toString
 $.b31=g9*0.5*$.T5/100*$.zW
 g9=$.es
 g8=$.fV?0.4:0
-$.ai3=(1+g9+g8)*100
-g8=$.hH().h(0,h2.z)
+$.ai3=(1+g9+g8)*100+extra.electroCharged
+g8=GIUpdate.reactionBase(h2.z)
 g8.toString
-$.b93=g8*2.4*$.ai3/100*$.FR
+$.b93=g8*4*$.ai3/100*$.FR
 $.Ty=(1+$.es)*100
-g8=$.hH().h(0,h2.z)
+g8=GIUpdate.reactionBase(h2.z)
 g8.toString
 g9=$.Ty
 h0=$.dU
-$.bat=g8*3*g9/100*h0
+$.bat=g8*6*g9/100*h0
 if($.aiJ)$.ba8=27e3*h0
 g8=1+$.SX
 g9=$.dH
-$.a7=100*(g8+(g9?0.15:0))
-$.bG=100*(g8+(g9?0.15:0))
-$.Gz=(1+$.es)*100
-g8=$.hH().h(0,h2.z)
+$.a7=100*(g8+(g9?0.15:0))+extra.vapeMelt
+$.bG=100*(g8+(g9?0.15:0))+extra.vapeMelt
+$.Gz=(1+$.es)*100+extra.swirl
+g8=GIUpdate.reactionBase(h2.z)
 g8.toString
-$.baH=g8*1.2*$.Gz/100*$.Tb
-g8=$.hH().h(0,h2.z)
+$.baH=(g8*1.2*$.Gz/100+extra.swirlFlat)*$.Tb
+g8=GIUpdate.reactionBase(h2.z)
 g8.toString
-$.baI=g8*1.2*$.Gz/100*$.zW
-g8=$.hH().h(0,h2.z)
+$.baI=(g8*1.2*$.Gz/100+extra.swirlFlat)*$.zW
+g8=GIUpdate.reactionBase(h2.z)
 g8.toString
-$.baG=g8*1.2*$.Gz/100*$.FR
-g8=$.hH().h(0,h2.z)
+$.baG=(g8*1.2*$.Gz/100+extra.swirlFlat)*$.FR
+g8=GIUpdate.reactionBase(h2.z)
 g8.toString
-$.baF=g8*1.2*$.Gz/100*$.FQ
+$.baF=(g8*1.2*$.Gz/100+extra.swirlFlat)*$.FQ
 g8=$.bo
 h0=$.az
 g9=$.eu?g8*70/100:0
@@ -35050,7 +35068,8 @@ m=A
 l=B.a9
 s=3
 return A.Q(A.rY("assets/weapon/"+p.gM(p)+".json",!1),$async$z1)
-case 3:o=m.bwK(l.cM(0,c),a.c)
+case 3:GIUpdate.weapon(c)
+o=m.bwK(l.cM(0,c),a.c)
 o.b=!0
 p=a.a
 $.NU.p(0,p.gM(p),o)
@@ -96955,7 +96974,7 @@ $2(a,b){var s=null,r=A.c5(A.d("Select Artifact 2-Set A:",s,s,s,s,s,s,s,s,s,s,s,s
 return A.uK(s,A.aK(new A.an(B.wT,new A.alk(this.a,b,a),q),!0,q.k("bJ.E")),r)},
 $S:44}
 A.alk.prototype={
-$1(a){return this.a.a6T(this.b,this.c,a.c,a.b)},
+$1(a){return this.a.a6T(this.b,this.c,GIUpdate.label(a.b,A,this.c)===a.b?a.c:GIUpdate.label(a.b,A,this.c),a.b)},
 $S:203}
 A.alp.prototype={
 $1(a){return new A.js(new A.alo(this.a),null)},
@@ -96965,7 +96984,7 @@ $2(a,b){var s=null,r=A.c5(A.d("Select Artifact 2-Set B:",s,s,s,s,s,s,s,s,s,s,s,s
 return A.uK(s,A.aK(new A.an(B.wT,new A.aln(this.a,b,a),q),!0,q.k("bJ.E")),r)},
 $S:44}
 A.aln.prototype={
-$1(a){return this.a.a6U(this.b,this.c,a.c,a.b)},
+$1(a){return this.a.a6U(this.b,this.c,GIUpdate.label(a.b,A,this.c)===a.b?a.c:GIUpdate.label(a.b,A,this.c),a.b)},
 $S:203}
 A.al1.prototype={
 $0(){this.a.aiS(this.b)
@@ -97139,6 +97158,7 @@ if($.b43!==0){s=A.b(j)
 r=$.b43
 b6.push(b3.v(B.n,s+"%("+A.i(r)+")",B.b.i(A.R(B.b.l(r*$.ag/100,1)))))}if($.nJ)b6.push(b3.v(B.mG,A.b("Basic ATK"),""+$.vH))
 if($.b4P!==0)b6.push(b3.v(B.a2,A.b(i)+"%("+B.b.l($.b4P,1)+")",B.b.i(A.R(B.b.l($.bb_,1)))))
+GIUpdate.breakdown(b6,b3,"atk",$.ag,b7,A,B,null)
 s=b4.db
 r=s.h(0,B.a5)
 r.toString
@@ -97358,6 +97378,7 @@ q=$.b43
 if(q!==0)r.push(b3.ah(B.n,q*$.ag/100))
 if($.nJ)r.push(b3.ah(B.mG,$.vH))
 r.push(b3.ah(B.a2,$.bb_))
+GIUpdate.breakdown(r,b3,"atk",$.ag,b7,A,B,"ah")
 q=s.h(0,B.a5)
 q.toString
 if(q.aK(B.b3)){q=s.h(0,B.a5)
@@ -97499,6 +97520,7 @@ r=A.e(k,10,k)
 q=A.a2(A.b("HP")+":"+$.bk+" + "+B.b.i(A.R(B.b.l($.b8D,1)))+" = "+B.b.i(A.R(B.b.l($.as,1))),A.j(k,k,k,k,k,k,k,k,k,k,k,15,k,k,k,k,k,!0,k,k,k,k,k,k,k,k))
 p=A.a([b3.v(B.n,A.b(j),""+$.bk)],b5)
 if($.aj7>0)p.push(b3.v(B.z,A.b(i)+"%("+A.i($.baZ)+")",B.b.i(A.R(B.b.l($.aj7,1)))))
+GIUpdate.breakdown(p,b3,"hp",$.bk,b7,A,B,null)
 if($.aiB!==0){o=A.b(j)
 n=$.aiB
 p.push(b3.v(B.n,o+"%("+A.i(n)+")",B.b.i(A.R(B.b.l(n*$.bk/100,1)))))}o=s.h(0,B.a5)
@@ -97606,6 +97628,7 @@ m=$.A9
 p.push(b3.v(B.W,o+":"+n+"%("+m+")",B.b.l($.bk*m/100,1)))}p=A.r(p,B.e,B.h,B.d)
 o=A.a([b3.cZ(B.n,$.bk)],b5)
 if($.baZ!==0)o.push(b3.cZ(B.z,$.aj7))
+GIUpdate.breakdown(o,b3,"hp",$.bk,b7,A,B,"cZ")
 n=$.aiB
 if(n!==0)o.push(b3.cZ(B.n,n*$.bk/100))
 n=s.h(0,B.a5)
@@ -97679,6 +97702,7 @@ b1=A.a([b3.v(B.n,A.b(j),""+$.cK)],b5)
 if($.aiA!==0){b2=A.b(j)
 b6=$.aiA
 b1.push(b3.v(B.n,b2+"%("+A.i(b6)+")",B.b.i(A.R(B.b.l(b6*$.cK/100,1)))))}if($.aj9!==0)b1.push(b3.v(B.z,A.b(i)+"%("+A.i($.blC)+")",B.b.i(A.R(B.b.l($.aj9,1)))))
+GIUpdate.breakdown(b1,b3,"def",$.cK,b7,A,B,null)
 b2=s.h(0,B.a5)
 b2.toString
 if(b2.aK(B.bf)){b2=A.b(h)
@@ -97777,6 +97801,7 @@ b6=$.aiA
 if(b6!==0)b2.push(b3.cZ(B.n,b6*$.cK/100))
 b6=$.aj9
 if(b6!==0)b2.push(b3.ah(B.z,b6))
+GIUpdate.breakdown(b2,b3,"def",$.cK,b7,A,B,"ah")
 b6=s.h(0,B.a5)
 b6.toString
 if(b6.aK(B.bf)){b6=s.h(0,B.a5)
@@ -97831,9 +97856,10 @@ if($.pk)b2.push(b3.ah(B.aw,$.cK*25/100))
 if(b4.ay==="11514")b2.push(b3.ah(B.aw,$.cK*(15+b4.CW*5)/100))
 if($.px)b2.push(b3.ah(B.W,$.cK*$.A8/100))
 b0.push(new A.ah(B.bm,A.k0(A.hQ(A.de(A.u(A.a([b1,A.r(b2,B.e,B.h,B.d)],b5),B.T,B.h,B.d),k,B.R,k,k,B.am),k,k,k),1),k))
-b0.push(A.a2(A.b("Energy Recharge")+":"+A.i($.ahO)+"% + "+B.b.i(A.R(B.b.l($.bj4,1)))+"% = "+B.b.i(A.R(B.b.l($.eh,1)))+"%",A.j(k,k,k,k,k,k,k,k,k,k,k,15,k,k,k,k,k,!0,k,k,k,k,k,k,k,k)))
-b1=A.a([b3.v(B.n,A.b("baseER")+"%",A.i($.ahO))],b5)
+b0.push(A.a2(A.b("Energy Recharge")+":"+B.b.i(A.R(B.b.l($.ahO,1)))+"% + "+B.b.i(A.R(B.b.l($.bj4,1)))+"% = "+B.b.i(A.R(B.b.l($.eh,1)))+"%",A.j(k,k,k,k,k,k,k,k,k,k,k,15,k,k,k,k,k,!0,k,k,k,k,k,k,k,k)))
+b1=A.a([b3.v(B.n,A.b("baseER")+"%",B.b.i(A.R(B.b.l($.ahO,1))))],b5)
 if($.aj6!==0)b1.push(b3.v(B.z,A.b(i)+"%",B.b.l($.aj6,1)))
+GIUpdate.breakdown(b1,b3,"er",0,b7,A,B,null)
 b2=s.h(0,B.a5)
 b2.toString
 if(b2.aK(B.aQ)){b2=A.b(h)
@@ -97868,6 +97894,7 @@ b1=A.r(b1,B.e,B.h,B.d)
 b2=A.a([b3.C(B.n,$.ahO)],b5)
 b6=$.aj6
 if(b6!==0)b2.push(b3.C(B.z,b6))
+GIUpdate.breakdown(b2,b3,"er",0,b7,A,B,"C")
 b6=s.h(0,B.a5)
 b6.toString
 if(b6.aK(B.aQ)){b6=s.h(0,B.a5)
@@ -97955,7 +97982,8 @@ b9.a=r}if(B.f2.ao(0,s)){r=B.f2.h(0,s)
 r.toString
 s=r}f.U(new A.arJ(b9,f,c4))
 r=f.d
-r.z=c1.h(c0,"level")
+GIUpdate.restore(c1.h(c0,"extraOptions"))
+r.z=GIUpdate.levels[GIUpdate.levelIndex(c1.h(c0,"level"))]
 r.V()
 r.Q=c1.h(c0,"normalatklv")
 r.V()
@@ -98282,6 +98310,7 @@ $0(){A.FH()},
 $S:0}
 A.arI.prototype={
 $3(n1,n2,n3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=null,a="Strong-Willed1: Normal and Charged Attack DMG + ",a0="Strong-Willed2: ",a1="% every 0.1s the arrow is in the air for up to 5 times.",a2="Echoing Ballad1: Crit DMG + ",a3="Echoing Ballad2: ",a4="% chance get a 125% Physical ATK AoE DMG every ",a5="Unreturning: Charged Attack hits on weak points + 10% Movement SPD & ",a6="% ATK for 10s",a7="Protector's Virtue: HP +",a8="% & ATK + ",a9="% of Max HP",b0="DMG",b1="Crit Rate",b2="Normal Attack DMG",b3="Elemental Skill DMG",b4="EM",b5="ATK",b6="Rapid Firing: Normal ATK DMG + ",b7="% & Charged ATK DMG - 10%",b8="Charged Attack DMG",b9="Healing Bonus",c0="Damage Bonus",c1="HP",c2="0",c3="1",c4="2",c5="3",c6="All Element DMG + ",c7="4",c8="5",c9="Elemental Skill",d0="Rule by thunder1: ATK + ",d1="Rule-by-thunder2: Normal ATK DMG +",d2="% Thunder Seal stack lv",d3="Mistsplitter's Edge1: Element DMG + ",d4="Mistsplitter's Edge2: Character Element DMG +",d5="% Mistsplitter's Emblem lv",d6="Charged Attack DMG +",d7="Honed Flow1: Element DMG + ",d8="Honed Flow2: Normal Atk DMG +",d9="% Wavespike stack",e0="Sky-Piercing Fang1: Crit Rate + ",e1="Sky-Piercing Fang2: Movement/ATK SPD + 10% & Normal/Charged hit deal additional DMG equal to ",e2="% ATK for 12s after Elemental Burst",e3="Energy reaches 100%",e4="Reckless Cinnabar1: HP + ",e5="% ATK + ",e6="Reckless Cinnabar2: When HP is less than 50%, ATK + ",e7="Iwakura Succession: Gain 1 Succession Seed by Elemental Skill up to 3.After Elmental Burst regenerates ",e8="Energy for each Seed.",e9="Justice: Normal and Charged Attacks DMG + ",f0="Elemental Burst DMG",f1="Press the Advantage: ATK + ",f2="Timeless Dream-Eternal Stove1: ATK+",f3="Timeless Dream-Eternal Stove2: ER +",f4="% after Elemental Burst",f5="Black Wing1: Crit Rate + ",f6="% & Normal ATK SPD + 10%",f7="Black Wing2: Normal/Charged hit have 50% chance to deal additional AoE DMG equal to ",f8="% ATK",f9="Elemental Burst Damage",g0="Elemental Burst Critical Rate",g1="Gladiator1: At least 2 opponents nearby,ATK & DEF increased by ",g2="Gladiator2: Fewer than 2 opponents nearby,ATK increased by ",g3="Bane of Flame and Water: Increased DMG against opponents affected by Hydro or Pyro by ",g4="Eagle Spear of Justice1: on hit increases ATK by",g5="% for 6s",g6="Eagle Spear of Justice2: While in maximum stacks, DMG increased by",g7="Rebel's Banner-Hymn1: ATK + ",g8="Rebel's Banner-Hymn2: Normal ATK SPD + ",g9="Gokadaiou Otogibanashi: DEF + ",h0="Gokadaiou Otogibanashi:Normal and Charged Attack DMG +",h1="% of DEF",h2="Wolfish Tracker1: ATK + ",h3="Wolfish Tracker2:Party Attack +",h4="DEF",h5="Effect Increase",h6="Sky-ripping Dragon Spine1: DMG + ",h7="Sky-ripping Dragon Spine2: vacuum blade DMG equal to ",h8="Golden Majesty: on hit increases ATK by",h9="Golden Majesty: While protected by a shield, this ATK increase effect + 100%",i0="Shield Strength",i1="Elemental Skill Damage",i2="Ashen Sun's Shadow",i3="LifeBondPercent",i4="Wavesplitter: (per stack)Deal DMG +",i5="Oceanic Victory:Elemental Burst DMG + ",i6="2 set",i7="Physical DMG",i8="Anemo DMG",i9="Dendro DMG",j0="Geo DMG",j1="4 set",j2="Normal and Charged Attack DMG",j3="Cryo DMG",j4="Charged ATK",j5="Using an Elemental Burst increases all party members' ATK by 20% for 12s",j6="Increase Normal Attack DMG by 35% (Using sword/claymore/poleram)",j7="Character Healing Effectiveness +15%",j8="Healing Received +20%",j9="Electro DMG Bonus +15%",k0="Superconduct DMG",k1="Electro RES",k2="DMG Against Opponents Affected By Electro +35%",k3="reminiscenceofshime",k4="Normal/Charged/ Plunging Attack DMG +50%",k5="Normal/Charged/ Plunging Attack DMG +40%",k6="Bloom/Hyperbloom/Burgeon DMG +",k7="Hydro Damage",k8="Energy Recharge",k9="Pyro Damage",l0="Overloaded and Burning Damage",l1="Vaporize and Melt Damage",l2="2-Piece Set Bonus +50% of its starting value (Max 3 stacks)",l3="Physical Damage",l4="Geo Damage",l5="Normal Attack DMG +70% of Atk(probably)",l6="Critical Rate",l7="Not on the field",l8="Bonus atk",l9="Crit Damage",m0="RES debuff",m1="Basic ATK",m2="^\\d+\\.?\\d{0,2}",m3="Plunge Damage",m4=A.iz(255,255,255,0.8),m5=A.bm(new A.am(10,10)),m6=A.a2(A.b("Options Panel"),A.j(b,b,b,b,b,b,b,b,b,b,b,20,b,b,b,b,b,!0,b,b,b,b,b,b,b,b)),m7=A.e(b,10,b),m8=t.p,m9=A.u(A.a([A.r(A.a([A.a2(A.b("Weapon"),A.j(b,b,B.c,b,b,b,b,b,b,b,b,15,b,b,b,b,1.1,!0,b,b,b,b,b,b,b,b))],m8),B.e,B.h,B.d)],m8),B.e,B.h,B.d),n0=A.a([A.r(A.a([A.a2(A.b("Weapon bonus"),A.j(b,b,B.c,b,b,b,b,b,b,b,b,15,b,b,b,b,1.1,!0,b,b,b,b,b,b,b,b))],m8),B.e,B.h,B.d),A.e(b,10,b)],m8)
+GIUpdate.options(n0,A,B,t,$,n1,"weapon")
 if($.vU){s=A.b(a)
 r=this.a
 q=r.d
@@ -98796,6 +98825,7 @@ n0=A.u(A.a([A.r(A.a([A.a2(A.b("Artifact"),A.j(b,b,B.c,b,b,b,b,b,b,b,b,15,b,b,b,b
 q=A.r(A.a([A.a2(A.b("Artifact Bonus"),A.j(b,b,B.c,b,b,b,b,b,b,b,b,15,b,b,b,b,1.1,!0,b,b,b,b,b,b,b,b))],m8),B.e,B.h,B.d)
 p=A.e(b,10,b)
 o=A.a([],m8)
+GIUpdate.options(o,A,B,t,$,n1,"artifact")
 if(r.cx==="blood"||r.cy==="blood"){n=A.b(i6)
 m=A.b(i7)
 o.push(A.D(B.h5,A.C(A.d(A.b(i6)+": "+A.b(i7)+" +25%",b,b,b,b,b,b,b,b,b,b,b,b),n+": "+m+" +25%",!1),new A.ao6(s),$.FD,B.fp))}if(r.cx==="viridescent"||r.cy==="viridescent"){n=A.b(i6)
@@ -100582,7 +100612,7 @@ q=A.q(l,A.r(o,B.e,B.y,B.d),B.k,l,l,new A.aq(s,l,l,q,l,l,l,B.w),l,l,l,new A.z(10,
 s=A.e(l,200,l)
 o=A.iz(255,255,255,0.8)
 m=A.bm(new A.am(10,10))
-return A.q(l,A.dr(A.de(A.u(A.a([r,q,s,A.q(l,A.u(A.a([A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Lv")+": "+h.z,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,9,A.w(a).ax.f,B.f.i(h.z),90,1,new A.asi(i),h.z),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Normal Attack Lv")+": "+h.Q,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,14,A.w(a).ax.f,B.f.i(h.Q),15,1,new A.asj(i),h.Q),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Elemental Skill Lv")+": "+h.as,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,14,A.w(a).ax.f,B.f.i(h.as),15,1,new A.ask(i),h.as),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Elemental Burst Lv")+": "+h.at,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,14,A.w(a).ax.f,B.f.i(h.at),15,1,new A.asl(i),h.at),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Constellation")+": "+h.ax,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,6,A.w(a).ax.f,B.f.i(h.ax),6,0,new A.asm(i),h.ax),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d)],p),B.e,B.y,B.d),B.k,l,l,new A.aq(o,l,l,m,l,l,l,B.w),l,400,l,new A.z(10,10,10,10),new A.z(10,10,10,10),l,l,l)],p),B.e,B.y,B.d),l,B.R,l,l,B.av),l,l),B.k,l,l,new A.aq(j.ax.f,g,l,l,l,l,l,B.w),l,k,l,l,l,l,l,l)},
+return A.q(l,A.dr(A.de(A.u(A.a([r,q,s,A.q(l,A.u(A.a([A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Lv")+": "+h.z,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,11,A.w(a).ax.f,B.f.i(h.z),11,0,new A.asi(i),GIUpdate.levelIndex(h.z)),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Normal Attack Lv")+": "+h.Q,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,14,A.w(a).ax.f,B.f.i(h.Q),15,1,new A.asj(i),h.Q),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Elemental Skill Lv")+": "+h.as,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,14,A.w(a).ax.f,B.f.i(h.as),15,1,new A.ask(i),h.as),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Elemental Burst Lv")+": "+h.at,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,14,A.w(a).ax.f,B.f.i(h.at),15,1,new A.asl(i),h.at),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d),A.r(A.a([new A.ff(1,B.bX,A.q(new A.dA(0,0),A.a2(A.b("Constellation")+": "+h.ax,A.j(l,l,B.c,l,l,l,l,l,l,l,l,20,l,l,l,l,1.1,!0,l,l,l,l,l,l,l,l)),B.k,l,l,l,l,l,l,l,l,l,l,240),l),new A.ff(1,B.bX,A.q(new A.dA(0,0),A.dk(l,6,A.w(a).ax.f,B.f.i(h.ax),6,0,new A.asm(i),h.ax),B.k,l,l,l,l,l,l,l,l,l,l,200),l)],p),B.e,B.y,B.d)],p),B.e,B.y,B.d),B.k,l,l,new A.aq(o,l,l,m,l,l,l,B.w),l,400,l,new A.z(10,10,10,10),new A.z(10,10,10,10),l,l,l)],p),B.e,B.y,B.d),l,B.R,l,l,B.av),l,l),B.k,l,l,new A.aq(j.ax.f,g,l,l,l,l,l,B.w),l,k,l,l,l,l,l,l)},
 $C:"$3",
 $R:3,
 $S:29}
@@ -100599,7 +100629,7 @@ $1(a){return new A.z7(null)},
 $S:545}
 A.asi.prototype={
 $1(a){var s=this.a.d
-s.z=B.b.H(a)
+s.z=GIUpdate.levels[Math.round(a)]
 s.V()},
 $S:4}
 A.asj.prototype={
@@ -100635,7 +100665,9 @@ if(s2.c==="electro"||$.l==="diy"){s2=A.b(a1)
 s1.push(A.D(B.bC,A.C(A.d(A.b(a1),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),s2,!1),new A.asp(a.a),$.ahH,B.G))}s2=A.aD($.l).e
 s2===$&&A.h()
 if(s2.c==="dendro"||$.l==="diy"){s2=A.b(a2)
-s1.push(A.D(B.dd,A.C(A.d(A.b(a2),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),s2,!1),new A.asq(a.a),$.aiR,B.d0))}s1=A.a([A.G(B.l,s1,B.m,10,10),A.r(A.a([A.a2(A.b("Talents"),A.j(a0,a0,B.c,a0,a0,a0,a0,a0,a0,a0,a0,15,a0,a0,a0,a0,a0,!0,a0,a0,a0,a0,a0,a0,a0,a0))],r9),B.e,B.h,B.d),A.e(a0,10,a0)],r9)
+s1.push(A.D(B.dd,A.C(A.d(A.b(a2),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),s2,!1),new A.asq(a.a),$.aiR,B.d0))}GIUpdate.options(s1,A,B,t,$,s3,"reaction")
+s1=A.a([A.G(B.be,s1,B.aK,10,10),A.r(A.a([A.a2(A.b("Talents"),A.j(a0,a0,B.c,a0,a0,a0,a0,a0,a0,a0,a0,15,a0,a0,a0,a0,a0,!0,a0,a0,a0,a0,a0,a0,a0,a0))],r9),B.e,B.h,B.d),A.e(a0,10,a0)],r9)
+GIUpdate.options(s1,A,B,t,$,s3,"character")
 if($.l==="10000037"){s2=A.b(a3)
 s=a.a
 s2=A.D(B.dK,A.C(A.d(A.b(a3),a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),s2,!1),new A.asr(s),$.aiZ,B.af)
@@ -101006,6 +101038,7 @@ n=A.d(b9,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0)
 l=$.vE
 s1.push(A.u(A.a([q,r,s2,s,p,o,A.G(B.l,A.a([A.a5(n,new A.asI(m),l===0,a0),A.a5(A.d(d1,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),new A.asJ(m),l===1,a0),A.a5(A.d(d2,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),new A.asK(m),l===2,a0)],r9),B.m,10,10),A.e(a0,10,a0)],r9),B.e,B.h,B.d))}s1.push(A.r(A.a([A.a2(A.b(j8),A.j(a0,a0,B.c,a0,a0,a0,a0,a0,a0,a0,a0,15,a0,a0,a0,a0,a0,!0,a0,a0,a0,a0,a0,a0,a0,a0))],r9),B.e,B.h,B.d))
 s1.push(A.e(a0,10,a0))
+GIUpdate.options(s1,A,B,t,$,s3,"constellation")
 s2=a.a
 s=s2.d
 if(A.bcT(s.y).length>0){s=A.bcT(s.y)
@@ -103211,7 +103244,7 @@ p=A.aD(e1.y)
 o=A.cj(e2)
 p=p.a
 p===$&&A.h()
-e.push(A.ch(a8,A.q(a8,new A.ah(B.n2,A.u(A.a([A.q(a8,A.r(A.a([A.q(a8,A.d(s+" Made by "+q+" ver "+p.bQ(o)+"3.7",a8,a8,a8,a8,a8,a8,a8,A.j(a8,a8,A.x(204,255,255,255),a8,a8,a8,a8,a8,a8,a8,a8,12,a8,a8,a8,a8,a8,!0,a8,a8,a8,a8,a8,a8,a8,a8),a8,a8,a8,a8),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.h,B.d),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8),A.q(a8,A.r(A.a([A.cf(B.tm,A.x(204,255,255,255),a8,a8,25),A.q(a8,A.d('"'+A.b("title")+" "+A.b("Genshin")+'"',a8,a8,a8,a8,a8,a8,a8,A.j(a8,a8,A.x(204,255,255,255),a8,a8,a8,a8,a8,a8,a8,a8,25,a8,a8,B.E,a8,a8,!0,a8,a8,a8,a8,a8,a8,a8,a8),a8,a8,a8,a8),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.h,B.d),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8),A.q(a8,A.r(A.a([A.cf(B.tn,A.x(204,255,255,255),a8,a8,18),A.q(a8,A.d(A.b("https://genshincalc.yunlu18.net/"),a8,a8,a8,a8,a8,a8,a8,A.j(a8,a8,A.x(204,255,255,255),a8,a8,a8,a8,a8,a8,a8,a8,12,a8,a8,B.E,a8,a8,!0,a8,a8,a8,a8,a8,a8,a8,a8),a8,a8,a8,a8),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.h,B.d),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.y,B.d),a8),B.k,a8,a8,new A.aq(d9.ax.ax,a8,a8,e0,r,a8,a8,B.w),a8,90,a8,a8,a8,a8,a8,660),a8,a8,420,a8,700,a8))
+e.push(A.ch(a8,A.q(a8,new A.ah(B.n2,A.u(A.a([A.q(a8,A.r(A.a([A.q(a8,A.d(s+" Made by "+q+" ver "+p.bQ(o)+" 3.7+",a8,a8,a8,a8,a8,a8,a8,A.j(a8,a8,A.x(204,255,255,255),a8,a8,a8,a8,a8,a8,a8,a8,12,a8,a8,a8,a8,a8,!0,a8,a8,a8,a8,a8,a8,a8,a8),a8,a8,a8,a8),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.h,B.d),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8),A.q(a8,A.r(A.a([A.cf(B.tm,A.x(204,255,255,255),a8,a8,25),A.q(a8,A.d('"'+A.b("title")+" "+A.b("Genshin")+'"',a8,a8,a8,a8,a8,a8,a8,A.j(a8,a8,A.x(204,255,255,255),a8,a8,a8,a8,a8,a8,a8,a8,25,a8,a8,B.E,a8,a8,!0,a8,a8,a8,a8,a8,a8,a8,a8),a8,a8,a8,a8),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.h,B.d),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8),A.q(a8,A.r(A.a([A.cf(B.tn,A.x(204,255,255,255),a8,a8,18),A.q(a8,A.d(A.b("https://genshincalc.yunlu18.net/"),a8,a8,a8,a8,a8,a8,a8,A.j(a8,a8,A.x(204,255,255,255),a8,a8,a8,a8,a8,a8,a8,a8,12,a8,a8,B.E,a8,a8,!0,a8,a8,a8,a8,a8,a8,a8,a8),a8,a8,a8,a8),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.h,B.d),B.k,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8,a8)],a3),B.e,B.y,B.d),a8),B.k,a8,a8,new A.aq(d9.ax.ax,a8,a8,e0,r,a8,a8,B.w),a8,90,a8,a8,a8,a8,a8,660),a8,a8,420,a8,700,a8))
 e.push(A.ch(a8,A.q(a8,a8,B.k,a8,a8,new A.aq(a8,A.cg(a8,B.N,B.as,new A.aE("images/enka.png"),a8),a8,a8,a8,a8,a8,B.w),a8,70,a8,a8,a8,a8,a8,300),a8,a8,720,a8,710,a8))
 r=A.bm(new A.am(10,10))
 e.push(A.ch(a8,A.q(a8,a8,B.k,a8,a8,new A.aq(a8,A.cg(new A.mz(A.x(a2,255,255,255),B.jk),B.d4,B.as,new A.aE("images/dong.png"),a8),a8,r,a8,a8,a8,B.w),a8,30,a8,a8,a8,a8,a8,30),a8,a8,1010,a8,735,a8))
@@ -103729,8 +103762,9 @@ aq(){this.aL()},
 L(a){var s=t.B
 return A.ht(A.hu(new A.axv(this),s),this.d,s)}}
 A.axv.prototype={
-$3(a3,a4,a5){var s,r,q,p,o,n,m,l=null,k="character",j="a5",i="20",h="Nilou(Constellation6)",g="Alhaitham(Constellation6)",f="Clorinde(C6)",e=A.iz(255,255,255,0.8),d=A.bm(new A.am(10,10)),c=A.a2(A.b("Crit Panel"),A.j(l,l,l,l,l,l,l,l,l,l,l,20,l,l,l,l,l,!0,l,l,l,l,l,l,l,l)),b=A.e(l,10,l),a=A.a2(A.b("Critical Rate")+":"+B.b.i(A.R(B.b.l($.SW,1)))+"% + "+B.b.i(A.R(B.b.l($.bj2,1)))+"% = "+B.b.i(A.R(B.b.l($.bK,1)))+"%",A.j(l,l,l,l,l,l,l,l,l,l,l,15,l,l,l,l,l,!0,l,l,l,l,l,l,l,l)),a0=this.a,a1=t.p,a2=A.a([a0.v(B.n,A.b(k),A.i($.SW))],a1)
+$3(a3,a4,a5){var s,r,q,p,o,n,m,l=null,k="character",j="a5",i="20",h="Nilou(Constellation6)",g="Alhaitham(Constellation6)",f="Clorinde(C6)",e=A.iz(255,255,255,0.8),d=A.bm(new A.am(10,10)),c=A.a2(A.b("Crit Panel"),A.j(l,l,l,l,l,l,l,l,l,l,l,20,l,l,l,l,l,!0,l,l,l,l,l,l,l,l)),b=A.e(l,10,l),a=A.a2(A.b("Critical Rate")+":"+B.b.i(A.R(B.b.l($.SW,1)))+"% + "+B.b.i(A.R(B.b.l($.bj2,1)))+"% = "+B.b.i(A.R(B.b.l($.bK,1)))+"%",A.j(l,l,l,l,l,l,l,l,l,l,l,15,l,l,l,l,l,!0,l,l,l,l,l,l,l,l)),a0=this.a,a1=t.p,a2=A.a([a0.v(B.n,A.b(k),B.b.i(A.R(B.b.l($.SW,1))))],a1)
 if($.aj3!==0)a2.push(a0.v(B.eH,A.b("weapon"),B.b.l($.aj3,2)))
+GIUpdate.breakdown(a2,a0,"cr",0,a3,A,B,null)
 s=a0.d
 r=s.db
 q=r.h(0,B.a5)
@@ -103786,6 +103820,7 @@ a2=A.r(a2,B.e,B.h,B.d)
 q=A.a([A.u(A.a([A.cL(l,B.n,l,B.ah,l,A.be(0,0,500,0),l,20,$.SW*2)],a1),B.e,B.y,B.d)],a1)
 p=$.aj3
 if(p!==0)q.push(a0.C(B.eH,p))
+GIUpdate.breakdown(q,a0,"cr",0,a3,A,B,"C")
 p=r.h(0,B.a5)
 p.toString
 if(p.aK(B.aL)){p=r.h(0,B.a5)
@@ -103831,8 +103866,9 @@ if($.l==="10000054"){p=A.be(0,0,500,0)
 o=A.a([0,0.5,0.5,1],t.up)
 q.push(A.u(A.a([A.cL(l,l,l,B.ah,new A.aq(l,l,l,l,l,new A.jl(new A.dA(0.5,0.5),new A.dA(0.6,0.8),B.ps,A.a([B.o,B.o,B.x,B.x],t.t_),o,l),l,B.w),p,l,20,200)],a1),B.e,B.y,B.d))}a2.push(A.r(q,B.e,B.h,B.d))}a2=A.k0(A.hQ(A.de(A.u(a2,B.T,B.h,B.d),l,B.R,l,l,B.am),l,l,l),1)
 q=A.a2(A.b("Critical Damage")+":"+B.b.i(A.R(B.b.l($.SV,1)))+"% + "+B.b.i(A.R(B.b.l($.bj1,1)))+"% = "+B.b.i(A.R(B.b.l($.bs,1)))+"%",A.j(l,l,l,l,l,l,l,l,l,l,l,15,l,l,l,l,l,!0,l,l,l,l,l,l,l,l))
-p=A.a([a0.v(B.n,A.b(k),A.i($.SV))],a1)
+p=A.a([a0.v(B.n,A.b(k),B.b.i(A.R(B.b.l($.SV,1))))],a1)
 if($.TI!==0)p.push(a0.v(B.z,A.b("weapon"),B.b.l($.TI,2)))
+GIUpdate.breakdown(p,a0,"cd",0,a3,A,B,null)
 o=r.h(0,B.a5)
 o.toString
 if(o.aK(B.aH)){o=A.b("a1")
@@ -103881,6 +103917,7 @@ n=$.SV
 if(n-$.TI!==0)o.push(a0.C(B.n,n))
 n=$.TI
 if(n!==0)o.push(a0.C(B.z,n))
+GIUpdate.breakdown(o,a0,"cd",0,a3,A,B,"C")
 n=r.h(0,B.a5)
 n.toString
 if(n.aK(B.aH)){n=r.h(0,B.a5)
@@ -104715,8 +104752,9 @@ if(B.f_.h(0,$.l)!=null){s=this.a
 r=A.b("baseEM")
 if(B.f_.h(0,$.l)!=null){q=B.f_.h(0,$.l)
 q.toString
-q=q.h(0,s.d.z)}else q=0
+q=q.h(0,Math.min(90,s.d.z))}else q=0
 a2.push(s.v(B.n,r,J.bL(q)))}if($.aj5!==0)a2.push(this.a.v(B.z,A.b("weapon"),""+$.aj5))
+GIUpdate.breakdown(a2,this.a,"em",0,a3,A,B,null)
 s=this.a
 r=s.d
 q=r.db
@@ -104784,9 +104822,10 @@ a2.push(s.v(B.S,p.bQ(o),B.f.i(30+r.CW*10)))}a2=A.r(a2,B.e,B.h,B.d)
 p=A.a([],a1)
 if(B.f_.h(0,$.l)!=null){if(B.f_.h(0,$.l)!=null){o=B.f_.h(0,$.l)
 o.toString
-o=o.h(0,r.z)}else o=0
+o=o.h(0,Math.min(90,r.z))}else o=0
 p.push(s.ah(B.n,o))}o=$.aj5
 if(o!==0)p.push(s.ah(B.z,o))
+GIUpdate.breakdown(p,this.a,"em",0,a3,A,B,"ah")
 o=q.h(0,B.a5)
 o.toString
 if(o.aK(B.ao)){o=q.h(0,B.a5)
@@ -107124,6 +107163,7 @@ $2(a,b){return new A.wv(null)},
 $S:562}
 A.aTH.prototype={
 $0(){$.jO=$.ps=$.pt=$.pu=$.pq=$.pr=$.px=$.py=$.pw=$.nJ=$.pv=$.fU=$.pB=$.pp=$.nC=$.pg=$.rP=$.vI=$.pz=$.nB=$.fT=$.jF=$.pA=$.pR=$.dq=$.mi=$.iq=$.ky=$.pk=$.lm=$.kr=$.pJ=$.Am=$.cC=$.hG=$.po=$.p7=$.p8=$.pe=$.fE=$.rN=$.ny=$.nx=$.mc=$.kq=$.pb=$.pG=$.pN=$.pn=$.pI=$.nT=!1
+GIUpdate.restore(null)
 var s=this.a
 s.d.q()
 s.U(new A.aTG())},
@@ -107311,7 +107351,7 @@ $0(){var s=0,r=A.O(t.H),q,p=this,o,n,m,l,k,j,i,h,g
 var $async$$0=A.P(function(a,b){if(a===1)return A.L(b,r)
 while(true)switch(s){case 0:j=B.a9.fn(A.b96(),null)
 i=t.N
-h=A.aJ(["content-type","application/json; charset=UTF-8","Authorization","Bearer 14f9224a2d53b2d64f702f2bd565b271bddf8fbcef1123165eb307a0e4aec93b0dc6f23515d493a80ef37f2ae367e51890689a0330cbabbdb8c947b009e4284dd557836a1300fd4f37fa7fa869661e642bd322b6c78b1009c8adfc269f04def751c2aa36cbe42436268a7b22526b05f34eb5327ee6d84d43d41cc3f2ebc6ad06"],i,i)
+h=A.aJ(["content-type","application/json; charset=UTF-8","Authorization","Bearer "],i,i)
 g=B.a9.ko(A.aJ(["data",A.aJ(["character",$.l,"buildinfo",j],i,i)],i,t.GU))
 i=p.b
 o=t.q
@@ -107547,7 +107587,7 @@ m=A.cj(a)
 h=h.a
 h===$&&A.h()
 l=t.p
-n=A.wa(r.ax.f,j,2,B.c,A.dr(A.bp(A.r(A.a([q,p,A.q(j,A.dr(A.bp(A.d("ver "+h.bQ(m)+"3.7",j,j,j,j,j,j,j,A.j(j,j,A.w(a).ax.b,j,j,j,j,j,j,j,j,15,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j,j),B.D),j,j),B.k,j,j,new A.aq(o,j,j,n,j,j,j,B.w),j,j,j,j,j,j,j,120)],l),B.e,B.h,B.d),B.D),j,j))
+n=A.wa(r.ax.f,j,2,B.c,A.dr(A.bp(A.r(A.a([q,p,A.q(j,A.dr(A.bp(A.d("ver "+h.bQ(m)+" 3.7+",j,j,j,j,j,j,j,A.j(j,j,A.w(a).ax.b,j,j,j,j,j,j,j,j,15,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j,j,j),B.D),j,j),B.k,j,j,new A.aq(o,j,j,n,j,j,j,B.w),j,j,j,j,j,j,j,120)],l),B.e,B.h,B.d),B.D),j,j))
 o=i.e
 m=A.a([A.be8(B.bV),A.be8(B.bA)],t.Op)
 h=$.boE()
@@ -107756,7 +107796,7 @@ $S:0}
 A.MD.prototype={
 a9(){return new A.ae9($.eP(),B.u)}}
 A.MJ.prototype={
-wi(a,b,c,d,e,f,g,h,i,a0){var s,r,q,p,o=null,n=t.p,m=A.r(A.a([A.a2(b,A.j(o,o,a,o,o,o,o,o,o,o,o,15,o,o,o,o,1.1,!0,o,o,o,o,o,o,o,o))],n),B.e,B.h,B.d),l=A.a2(A.b("Non-Crit")+":",A.j(o,o,B.c,o,o,o,o,o,o,o,o,15,o,o,o,o,1.1,!0,o,o,o,o,o,o,o,o)),k=B.b.i(A.R(B.b.l(A.cD(c,d,e,f,"nc",h,i,"",a0,!1)*g,1))),j=B.cb.h(0,e)
+wi(a,b,c,d,e,f,g,h,i,a0){var s,r,q,p,o=null,n=t.p,m=A.a2(b,A.j(o,o,a,o,o,o,o,o,o,o,o,15,o,o,o,o,1.1,!0,o,o,o,o,o,o,o,o)),l=A.a2(A.b("Non-Crit")+":",A.j(o,o,B.c,o,o,o,o,o,o,o,o,15,o,o,o,o,1.1,!0,o,o,o,o,o,o,o,o)),k=B.b.i(A.R(B.b.l(A.cD(c,d,e,f,"nc",h,i,"",a0,!1)*g,1))),j=B.cb.h(0,e)
 k=A.a2(k,A.j(o,o,j==null?o:j.b.h(0,500),o,o,o,o,o,o,o,o,15,o,o,o,o,o,!0,o,o,o,o,o,o,o,o))
 j=A.a2(A.b("Expectation")+":",A.j(o,o,B.c,o,o,o,o,o,o,o,o,15,o,o,o,o,1.1,!0,o,o,o,o,o,o,o,o))
 s=B.b.i(A.R(B.b.l(A.cD(c,d,e,f,"exp",h,i,"",a0,!1)*g,1)))
@@ -107828,12 +107868,13 @@ e=B.cb.h(0,a2)
 f=e==null?b:e.b.h(0,500)
 return A.k0(A.hQ(A.de(A.u(A.a([p,l,A.r(A.a([A.c4(B.an,A.a([g,j,A.cL(b,f,b,B.ah,b,h,b,20,k/50*i/10)],s),B.A,B.a0,b)],s),B.e,B.h,B.d)],s),B.T,B.h,B.d),b,B.R,b,b,B.am),b,b,b),1)},
 el(a,b,c,d,e,f){return this.wk(a,b,c,d,e,f,0,0)},
-hk(a,b,c,d,e,f,g,h){var s=null,r=t.p,q=A.r(A.a([A.a2(b,A.j(s,s,a,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s))],r),B.e,B.h,B.d),p=A.r(A.a([A.a2(A.b("Non-Crit")+":",A.j(s,s,B.c,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),A.a2(B.b.i(A.R(B.b.l(f,1))),A.j(s,s,c,s,s,s,s,s,s,s,s,15,s,s,s,s,s,!0,s,s,s,s,s,s,s,s)),A.a2(A.b("Expectation")+":",A.j(s,s,B.c,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),A.a2(B.b.i(A.R(B.b.l(g,1))),A.j(s,s,d,s,s,s,s,s,s,s,s,15,s,s,s,s,s,!0,s,s,s,s,s,s,s,s)),A.a2(A.b("Crit")+":",A.j(s,s,B.c,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),A.a2(B.b.i(A.R(B.b.l(h,1))),A.j(s,s,e,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s))],r),B.e,B.h,B.d),o=A.be(0,0,500,0),n=this.d.id
+hk(a,b,c,d,e,f,g,h){var s=null,r=t.p,q=A.a2(b,A.j(s,s,a,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),p=A.r(A.a([A.a2(A.b("Non-Crit")+":",A.j(s,s,B.c,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),A.a2(B.b.i(A.R(B.b.l(f,1))),A.j(s,s,c,s,s,s,s,s,s,s,s,15,s,s,s,s,s,!0,s,s,s,s,s,s,s,s)),A.a2(A.b("Expectation")+":",A.j(s,s,B.c,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),A.a2(B.b.i(A.R(B.b.l(g,1))),A.j(s,s,d,s,s,s,s,s,s,s,s,15,s,s,s,s,s,!0,s,s,s,s,s,s,s,s)),A.a2(A.b("Crit")+":",A.j(s,s,B.c,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s)),A.a2(B.b.i(A.R(B.b.l(h,1))),A.j(s,s,e,s,s,s,s,s,s,s,s,15,s,s,s,s,1.1,!0,s,s,s,s,s,s,s,s))],r),B.e,B.h,B.d),o=A.be(0,0,500,0),n=this.d.id
 return A.k0(A.hQ(A.de(A.u(A.a([q,p,A.r(A.a([A.c4(B.an,A.a([A.cL(s,e,s,B.ah,s,o,s,20,h/50*n/10),A.cL(s,d,s,B.ah,s,A.be(0,0,500,0),s,20,g/50*n/10),A.cL(s,c,s,B.ah,s,A.be(0,0,500,0),s,20,f/50*n/10)],r),B.A,B.a0,s)],r),B.e,B.h,B.d)],r),B.T,B.h,B.d),s,B.R,s,s,B.am),s,s,s),1)},
 L(a){var s=t.B
 return A.ht(A.hu(new A.aKt(this),s),this.d,s)}}
 A.aKt.prototype={
 $3(h6,h7,h8){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2=this,b3=null,b4="Charged Aim Shoot Damage",b5="allatk",b6="cryo",b7="charged",b8="Melt",b9="other",c0="1-Hit Damage",c1="physical",c2="normal",c3="2-Hit Damage",c4="3-Hit Damage",c5="4-Hit Damage",c6="5-Hit Damage",c7="6-Hit Damage",c8="Aim Shoot Damage",c9="Plunge Damage",d0="plunge",d1="Low Plunge Damage",d2="High Plunge Damage",d3="pyro",d4="Charged Attack Damage",d5="Normal Attack Damage",d6="per loop",d7="Vaporize",d8="alldef",d9="geo",e0="Charged Attack Spinning Damage",e1="Charged Attack Final Damage",e2="anemo",e3="allHP",e4="electro",e5="Physical",e6="hydro",e7="dendro",e8="Clusterbloom Arrow DMG",e9="allEM",f0="Spiritbreath Thorn DMG",f1="Cryo",f2="Pyro",f3="Anemo",f4="Electro",f5="Geo",f6="Hydro",f7="Dendro",f8="DMG",f9="Dragon Spine",g0="skill",g1="burst",g2="Base Damage",g3="Rosula Shardshot DMG",g4="Surging Blade DMG",g5="Elemental Skill Damage",g6="Resolve Bonus",g7="Particular Field: Fetters of Phenomena whole DMG",g8="Elemental Burst Damage",g9="Bountiful Cores Bloom",h0="Hyperbloom",h1=A.bx(h6,b3,t.l).w.a.a>1200?b2.a.a.c:b3,h2=A.iz(255,255,255,0.8),h3=A.bm(new A.am(10,10)),h4=t.p,h5=A.a([A.a2(A.b("Normal ATK DMG Panel"),A.j(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,20,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.e(b3,10,b3)],h4)
+GIUpdate.rows(h5,0,b2.a,h6,A,B,t,$)
 if($.l==="10000037"){s=b2.a
 r=A.b(b4)
 q=$.b9j
@@ -111474,10 +111515,11 @@ if(r.ay==="12412")h5.push(s.hk(B.c,A.b("a huge onrush of tuna")+":("+B.f.i(75+r.
 if(r.ay==="15409")h5.push(s.hk(B.c,A.b("The Viridescent Hunt")+A.b(f8)+":("+B.f.i(30+r.CW*10)+"%)",B.cE,B.ce,B.bN,$.bjn,$.bjm,$.bjl))
 if(r.ay==="13409")B.j.Y(h5,A.a([s.hk(B.c,A.b(f9)+":("+B.f.i(65+r.CW*15)+"%)",B.cE,B.ce,B.bN,$.bjx,$.bjt,$.bjs),A.e(b3,10,b3),s.hk(B.c,A.b(f9)+A.b(f1)+":("+B.f.i(160+r.CW*40)+"%)",B.cE,B.ce,B.bN,$.bjw,$.bjv,$.bju)],h4))
 if(r.ay==="13403")h5.push(s.hk(B.c,A.b("Crescent Pike")+":("+B.f.i(15+r.CW*5)+"%)",B.cE,B.ce,B.bN,$.bjj,$.bji,$.bjh))
-h2=A.a([A.q(b3,A.u(h5,B.e,B.h,B.d),B.k,b3,b3,new A.aq(h2,b3,b3,h3,b3,b3,b3,B.w),b3,b3,b3,new A.z(10,10,10,10),new A.z(10,10,10,10),b3,b3,b3)],h4)
+h2=GIUpdate.hideNA($.l)?A.a([],h4):A.a([A.q(b3,A.u(h5,B.e,B.h,B.d),B.k,b3,b3,new A.aq(h2,b3,b3,h3,b3,b3,b3,B.w),b3,b3,b3,new A.z(10,10,10,10),new A.z(10,10,10,10),b3,b3,b3)],h4)
 if($.l!=="10000086"){h3=A.iz(255,255,255,0.8)
 h5=A.bm(new A.am(10,10))
 q=A.a([A.a2(A.b("Elemental Skill Panel"),A.j(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,20,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.e(b3,10,b3)],h4)
+GIUpdate.rows(q,1,b2.a,h6,A,B,t,$)
 if($.l==="10000037")q.push(A.r(A.a([A.a2(A.b("Trail of the Qilin HP")+":("+B.b.l($.baQ,1)+")",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 if($.l==="10000037")q.push(A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.bN,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.baQ/500)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d))
 q.push(A.e(b3,10,b3))
@@ -112583,6 +112625,7 @@ q.push(A.aO(A.a([k,p,i,j,g,h,e,f,c,d,a,b,a1,a0,a3,a2,a5,a4,a7,a6,s.t(B.c,n+o+(":
 if(h3!=="10000057"&&h3!=="10000026"&&h3!=="10000071"&&h3!=="10000073"){h3=A.iz(255,255,255,0.8)
 h5=A.bm(new A.am(10,10))
 q=A.a([A.a2(A.b("Elemental Burst Panel"),A.j(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,20,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.e(b3,10,b3)],h4)
+GIUpdate.rows(q,2,b2.a,h6,A,B,t,$)
 if($.l==="10000037"){p=A.b("Celestial Shower/per Ice Shard")
 o=$.b8L
 n=new A.f()
@@ -113650,11 +113693,11 @@ q.push(A.aO(A.a([l,r,j,k,h,i,f,g,d,e,b,c,a0,a,a2,a1,a4,a3,a6,a5,s.t(B.c,o+p+(":(
 h5=A.bm(new A.am(10,10))
 r=A.a([A.a2(A.b("Elemental Reactions Panel"),A.j(b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,b3,20,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.e(b3,10,b3)],h4)
 if($.aiJ)B.j.Y(r,A.a([A.k0(A.de(A.u(A.a([A.r(A.a([A.a2(A.b("Sea-Dyed Foam")+":(30000HP)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d),A.r(A.a([A.a2(A.b(f8)+":",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.a2(B.b.i(A.R(B.b.l($.ba8,1))),A.j(b3,b3,B.d2,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d),A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.d2,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.ba8/50)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d)],h4),B.T,B.h,B.d),b3,B.R,b3,b3,B.am),1),A.e(b3,10,b3)],h4))
-r.push(A.r(A.a([A.a2(A.b("Superconduct")+":("+B.b.l($.aiT,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
+r.push(A.r(A.a([A.a2(A.b("Superconduct")+":("+B.b.l($.aiT*3,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.a2(A.b(f8)+":",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.a2(B.b.i(A.R(B.b.l($.baD,1))),A.j(b3,b3,B.fi,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.fi,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.baD/50)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d))
 r.push(A.e(b3,10,b3))
-r.push(A.r(A.a([A.a2(A.b("Overloaded")+":("+B.b.l($.aiK*4,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
+r.push(A.r(A.a([A.a2(A.b("Overloaded")+":("+B.b.l($.aiK*5.5,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.a2(A.b(f8)+":",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.a2(B.b.i(A.R(B.b.l($.bab,1))),A.j(b3,b3,B.bd,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.bd,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.bab/50)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d))
 r.push(A.e(b3,10,b3))
@@ -113677,15 +113720,15 @@ if($.fU){q=A.b("Burgeon")
 p=B.b.l($.T4*6,1)
 o=$.b30
 r.push(s.hk(B.c,q+":("+p+"%)",B.S,B.d_,B.cP,o,o*1.2,o*2))}r.push(A.e(b3,10,b3))
-r.push(A.r(A.a([A.a2(A.b("Electro-Charged")+":("+B.b.l($.ai3*2.4,1)+"% \xd7 2)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
+r.push(A.r(A.a([A.a2(A.b("Electro-Charged")+":("+B.b.l($.ai3*4,1)+"% \xd7 2)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.a2(A.b(f8)+":",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.a2(B.b.i(A.R(B.b.l($.b93,1)))+" \xd7 2",A.j(b3,b3,B.bc,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.bc,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.b93/50)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d))
 r.push(A.e(b3,10,b3))
-r.push(A.r(A.a([A.a2(A.b("Shattered")+":("+B.b.l($.Ty,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
+r.push(A.r(A.a([A.a2(A.b("Shattered")+":("+B.b.l($.Ty*6,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.a2(A.b(f8)+":",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.a2(B.b.i(A.R(B.b.l($.bat,1))),A.j(b3,b3,B.d2,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.d2,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.bat/50)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d))
 r.push(A.e(b3,10,b3))
-r.push(A.r(A.a([A.a2(A.b("Swirl")+":("+B.b.l($.Gz,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
+r.push(A.r(A.a([A.a2(A.b("Swirl")+":("+B.b.l($.Gz*1.2,1)+"%)",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.a2(A.b("DMG on Cryo")+":",A.j(b3,b3,B.c,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,1.1,!0,b3,b3,b3,b3,b3,b3,b3,b3)),A.a2(B.b.i(A.R(B.b.l($.baF,1))),A.j(b3,b3,B.fi,b3,b3,b3,b3,b3,b3,b3,b3,15,b3,b3,b3,b3,b3,!0,b3,b3,b3,b3,b3,b3,b3,b3))],h4),B.e,B.h,B.d))
 r.push(A.r(A.a([A.c4(B.an,A.a([A.cL(b3,B.fi,b3,B.ah,b3,A.be(0,0,500,0),b3,20,$.baF/50)],h4),B.A,B.a0,b3)],h4),B.e,B.h,B.d))
 r.push(A.e(b3,5,b3))
@@ -113702,7 +113745,9 @@ if(!$.fU)B.j.Y(r,A.a([A.r(A.a([A.a2(A.b("Burning")+":("+B.b.l($.T5*0.5,1)+"%)",A
 if($.fU){h4=A.b("Burning")
 q=B.b.l($.T5*0.5,1)
 p=$.b31
-r.push(s.hk(B.c,h4+":("+q+"%)",B.il,B.bg,B.fo,p,p*1.2,p*2))}h2.push(A.q(b3,A.u(r,B.e,B.h,B.d),B.k,b3,b3,new A.aq(h3,b3,b3,h5,b3,b3,b3,B.w),b3,b3,b3,new A.z(10,10,10,10),new A.z(10,10,10,10),b3,b3,b3))
+r.push(s.hk(B.c,h4+":("+q+"%)",B.il,B.bg,B.fo,p,p*1.2,p*2))}
+GIUpdate.reactions(r,b2.a,h6,A,B,$,t)
+h2.push(A.q(b3,A.u(r,B.e,B.h,B.d),B.k,b3,b3,new A.aq(h3,b3,b3,h5,b3,b3,b3,B.w),b3,b3,b3,new A.z(10,10,10,10),new A.z(10,10,10,10),b3,b3,b3))
 return A.q(b3,A.dr(A.de(A.u(h2,B.e,B.y,B.d),b3,B.R,b3,b3,B.av),b3,b3),B.k,B.rg,b3,b3,b3,h1,b3,b3,b3,b3,b3,b3)},
 $C:"$3",
 $R:3,
@@ -113938,6 +113983,7 @@ d=A.b(a1)
 f=B.b.l($.ma*0.08,0)
 i.push(A.u(A.a([s,e,A.u(A.a([A.D(B.fn,A.C(A.d(A.b(f7)+": "+A.b(a1)+" + "+B.b.l($.ma*0.08,0),b,b,b,b,b,b,b,b,b,b,b,b),o+": "+d+" + "+f,!1),new A.aNV(g3),$.FK,B.dG),A.e(b,10,b),A.bp(A.r(A.a([A.a2(A.b("Healing")+": "+$.ma,A.j(b,b,B.c,b,b,b,b,b,b,b,b,15,b,b,b,b,b,!0,b,b,b,b,b,b,b,b)),A.dk(B.dG,15e3,B.fn,B.f.i($.ma),15e3,0,new A.aNW(g3),$.ma)],f8),B.e,B.y,B.d),B.D)],f8),B.e,B.h,B.d)],f8),B.e,B.h,B.d))
 i.push(A.e(b,10,b))
+GIUpdate.options(i,A,B,t,$,g4,"party")
 return A.aO(i,new A.z(0,0,0,0),!1,new A.z(0,0,0,0),f9)},
 $C:"$3",
 $R:3,
@@ -114657,7 +114703,9 @@ if(m.gdC()!=="catalyst"){m=A.aD($.l).a
 m===$&&A.h()
 m=m.gdC()==="diy"}else m=!0
 if(m){m=s.a
-B.j.Y(n,A.a([m.b5(b,a,"Kagura's Verity","14509"),m.b5(b,a,"atfd","14511"),m.b5(b,a,"Memory of Dust","14504"),m.b5(b,a,"Tulaytullah\u2019s Remembrance","14512"),m.b5(b,a,"Skyward Atlas","14501"),m.b5(b,a,"Lost Prayer to the Sacred Winds","14502"),m.b5(b,a,"The Widsith","14402"),m.b5(b,a,"Sacrificial Fragments","14403"),m.b5(b,a,"Wandering Evenstar","14416"),m.b5(b,a,"Everlasting Moonglow","14506"),m.b5(b,a,"Prototype Amber","14406"),m.b5(b,a,"Thrilling Tales of Dragon Slayers","14302"),m.b5(b,a,"Magic Guide","14301"),m.b5(b,a,"Jadefall's Splendor","14505"),m.b5(b,a,"Tome of the Eternal Flow","14514"),m.b5(b,a,"Ballad of the Boundless Blue","14426"),m.b5(b,a,"Sacrificial Jade","14424"),m.b5(b,a,"Flowing Purity","14425"),m.b5(b,a,q,"catalyst")],o))}return A.uK(r,n,p)},
+B.j.Y(n,A.a([m.b5(b,a,"Kagura's Verity","14509"),m.b5(b,a,"atfd","14511"),m.b5(b,a,"Memory of Dust","14504"),m.b5(b,a,"Tulaytullah\u2019s Remembrance","14512"),m.b5(b,a,"Skyward Atlas","14501"),m.b5(b,a,"Lost Prayer to the Sacred Winds","14502"),m.b5(b,a,"The Widsith","14402"),m.b5(b,a,"Sacrificial Fragments","14403"),m.b5(b,a,"Wandering Evenstar","14416"),m.b5(b,a,"Everlasting Moonglow","14506"),m.b5(b,a,"Prototype Amber","14406"),m.b5(b,a,"Thrilling Tales of Dragon Slayers","14302"),m.b5(b,a,"Magic Guide","14301"),m.b5(b,a,"Jadefall's Splendor","14505"),m.b5(b,a,"Tome of the Eternal Flow","14514"),m.b5(b,a,"Ballad of the Boundless Blue","14426"),m.b5(b,a,"Sacrificial Jade","14424"),m.b5(b,a,"Flowing Purity","14425"),m.b5(b,a,q,"catalyst")],o))}
+GIUpdate.weaponMenu(n,s.a,a,b,A.aD($.l).a.gdC())
+return A.uK(r,n,p)},
 $S:44}
 A.aOH.prototype={
 $0(){this.a.a0t(this.b)
@@ -114673,7 +114721,7 @@ $R:3,
 $S:29}
 A.aOD.prototype={
 $1(a){var s=this.a.d
-s.ch=B.b.H(a)
+s.ch=a<3?1:5*Math.round(a/5)
 s.V()},
 $S:4}
 A.aOE.prototype={
@@ -114889,7 +114937,7 @@ s=A.aD(b4)
 if(!s.b)A.tt(s).cp(0,new A.aWw(b3),t.H)
 r=this.d
 q=J.aG(b7)
-r.z=B.b.e9(A.hF(J.ad(J.ad(J.ad(J.ad(q.h(b7,a5),b5),"propMap"),"4001"),"val"),a6)/10)*10
+r.z=GIUpdate.levels[GIUpdate.levelIndex(A.hF(J.ad(J.ad(J.ad(J.ad(q.h(b7,a5),b5),"propMap"),"4001"),"val"),a6))]
 r.V()
 p=J.ad(J.ad(q.h(b7,a5),b5),"talentIdList")
 p=p==null?a6:J.c6(p)
@@ -114907,7 +114955,7 @@ r.V()}r.as=J.ad(J.ad(J.ad(q.h(b7,a5),b5),a7),n)
 r.V()
 r.at=J.ad(J.ad(J.ad(q.h(b7,a5),b5),a7),m)
 r.V()
-if(B.bj.h(0,r.y)!=null)if(J.n(B.bj.h(0,r.y).h(0,a8),1)){if(r.ax>2){r.as+=3
+if(!GIUpdate.importTalents(r)&&B.bj.h(0,r.y)!=null)if(J.n(B.bj.h(0,r.y).h(0,a8),1)){if(r.ax>2){r.as+=3
 r.V()}if(r.ax>4){r.at+=3
 r.V()}}else if(J.n(B.bj.h(0,r.y).h(0,a8),2)){if(r.ax>2){r.at+=3
 r.V()}if(r.ax>4){r.as+=3
@@ -114919,7 +114967,7 @@ p=J.aG(k)
 j=p.h(k,"itemId")
 if(j!=null){r.ay=B.f.i(j)
 r.V()
-r.ch=J.boZ(J.GM(J.ad(p.h(k,b0),"level"),5))*5
+r.ch=Math.max(1,Math.min(90,J.boZ(J.GM(J.ad(p.h(k,b0),"level"),5))*5))
 r.V()
 if(J.ad(p.h(k,b0),b1)!=null){i=J.ad(p.h(k,b0),b1)
 if(i==null)h=a6
@@ -114992,12 +115040,12 @@ s=new A.UB(new A.t9(q,q,q,q,q,q,q),B.Lj,s,s,"")
 r.r=s
 s.D3(0)
 r.xh()
-r.BX()
+if(!window.calculatorLocal)r.BX()
 A.tN(A.be(0,0,0,10),new A.aWT(),t.P)},
 u(){this.aY()},
 xh(){var s=0,r=A.O(t.H),q=this
 var $async$xh=A.P(function(a,b){if(a===1)return A.L(b,r)
-while(true)switch(s){case 0:q.x_()
+while(true)switch(s){case 0:if(!window.calculatorLocal)q.x_()
 q.Cf()
 q.KA()
 s=2
@@ -115009,7 +115057,7 @@ return A.N($async$xh,r)},
 L(a){var s=null,r=$.boJ()
 return A.k1(s,new A.K6(this.w,this.r,this.gajh(),r),B.R,!1,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,new A.aWM(a),s,s,s,s,s,s)},
 x_(){var s=0,r=A.O(t.H),q=this,p,o,n,m,l
-var $async$x_=A.P(function(a,b){if(a===1)return A.L(b,r)
+var $async$x_=A.P(function(a,b){if(a===1)return A.M(null,r)
 while(true)switch(s){case 0:s=2
 return A.Q(A.rQ(A.hC("https://strapi.kchlu.com/api/version",0,null),null),$async$x_)
 case 2:o=b
@@ -115033,7 +115081,7 @@ $.b4g=J.ad(J.ad(p.h(l,"data"),"attributes"),"historyjp")}q.U(new A.aWO())}else t
 return A.M(null,r)}})
 return A.N($async$x_,r)},
 BX(){var s=0,r=A.O(t.H),q
-var $async$BX=A.P(function(a,b){if(a===1)return A.L(b,r)
+var $async$BX=A.P(function(a,b){if(a===1)return A.M(null,r)
 while(true)switch(s){case 0:s=2
 return A.Q(A.rQ(A.hC("https://api.countapi.xyz/hit/genshincalc.yunlu18.net/webcounter",0,null),null),$async$BX)
 case 2:q=b
@@ -115671,7 +115719,7 @@ A.b2P.prototype={
 $1(a){var s,r=document.createElement("iframe")
 r.width="320"
 r.height="50"
-r.src="adview.html"
+if(!window.calculatorLocal)r.src="adview.html"
 s=r.style
 s.border="none"
 return r},
@@ -116354,7 +116402,7 @@ if(r.a.h(0,a)!=null)return A.dY(null,t.H)
 r=this.a++
 s.p(0,r,a)
 s=t.z
-return this.c.dI("loadBannerAd",A.aJ(["adId",r,"adUnitId",a.a,"request",a.f,"size",a.r],s,s),!1,t.H)},
+return this.c.dI("loadBannerAd",A.aJ(["adId",r,"adUnitId",a.a,"request",a.f,"size",a.r],s,s),!0,t.H)},
 aor(a){var s=this.b,r=s.b
 r===$&&A.h()
 r=r.a.h(0,a)
@@ -130557,7 +130605,7 @@ q.push(A.ar("Noto Sans Yi","https://fonts.gstatic.com/s/notosansyi/v18/sJoD3LFXj
 q.push(A.ar("Noto Sans Zanabazar Square","https://fonts.gstatic.com/s/notosanszanabazarsquare/v16/Cn-jJsuGWQxOjaGwMQ6fOicyxLBEMRfDtkzl4uagQtJxOCEgN0Gc.ttf","w|2m;4g|3;4l|;4n|4;4u|2;50|;52|2;56|1;5b|20;7e|9;7q|5;7y|5;86|1;8a|1;8e|5;8m|1;8p|5;8x|7;96|3;9c|b;9q|3;9w|1;a2|k;ew|3;fr|;jq|1;jt|;k8|5;lc|4;li|2;lm|2;lu|;me|2;60w|5;61q|;642|1;6c3|1;6c8|2;6cc|2;6ci|;6cm|;6d5|1;6gc|;6jm|;6qa|;7gs|;1jpc|1z;"))
 return q})
 r($,"bEx","TM",()=>{var q=t.S
-return new A.Zi(A.bf(q),A.bf(q),A.bsH(),A.a([],t.Pc),A.a(["Roboto"],t.s),A.bf(q))})
+return new A.Zi(A.bf(q),A.bf(q),A.bsH(),A.a([],t.Pc),A.a(["Roboto","CalculatorCJK"],t.s),A.bf(q))})
 r($,"bHZ","Ax",()=>B.j.qh($.Ay(),new A.b2q()))
 r($,"bI_","b5g",()=>B.j.qh($.Ay(),new A.b2r()))
 r($,"bHW","b5d",()=>B.j.qh($.Ay(),new A.b2n()))

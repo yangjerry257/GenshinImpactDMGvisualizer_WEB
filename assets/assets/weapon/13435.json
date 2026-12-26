@@ -1,0 +1,141 @@
+{
+    "id": "13435",
+    "ENname": "Frostbreath",
+    "CNname": "寒息",
+    "JAname": "氷の吐息",
+    "imageurl": "images/weapon/13435.webp",
+    "type": "pole",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "charge_efficiency": 0.1
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "charge_efficiency": 0.1162
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "charge_efficiency": 0.1363
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "charge_efficiency": 0.1565
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "charge_efficiency": 0.1767
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "charge_efficiency": 0.1969
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "charge_efficiency": 0.2171
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "charge_efficiency": 0.2373
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "charge_efficiency": 0.2575
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "charge_efficiency": 0.2777
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "charge_efficiency": 0.2979
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "charge_efficiency": 0.3181
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "charge_efficiency": 0.3383
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "charge_efficiency": 0.3585
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "charge_efficiency": 0.3786
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "charge_efficiency": 0.3988
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "charge_efficiency": 0.419
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "charge_efficiency": 0.4392
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "charge_efficiency": 0.4594
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "A Cast Real Far",
+            "upgrade": {
+                "0": "Triggering a Cryo or Hydro-related elemental reaction increases the equipping character's ATK by 20% for the next 15s, as well as regenerates 6 Elemental Energy for other members of their party. This effect can trigger once every 16s.",
+                "1": "Triggering a Cryo or Hydro-related elemental reaction increases the equipping character's ATK by 25% for the next 15s, as well as regenerates 7.5 Elemental Energy for other members of their party. This effect can trigger once every 16s.",
+                "2": "Triggering a Cryo or Hydro-related elemental reaction increases the equipping character's ATK by 30% for the next 15s, as well as regenerates 9 Elemental Energy for other members of their party. This effect can trigger once every 16s.",
+                "3": "Triggering a Cryo or Hydro-related elemental reaction increases the equipping character's ATK by 35% for the next 15s, as well as regenerates 10.5 Elemental Energy for other members of their party. This effect can trigger once every 16s.",
+                "4": "Triggering a Cryo or Hydro-related elemental reaction increases the equipping character's ATK by 40% for the next 15s, as well as regenerates 12 Elemental Energy for other members of their party. This effect can trigger once every 16s."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "万顷一掷",
+            "upgrade": {
+                "0": "触发冰元素或水元素相关反应后的15秒内，装备者的攻击力提升20%，并为队伍中自己的其他角色恢复6点元素能量。该效果每16秒至多触发一次。",
+                "1": "触发冰元素或水元素相关反应后的15秒内，装备者的攻击力提升25%，并为队伍中自己的其他角色恢复7.5点元素能量。该效果每16秒至多触发一次。",
+                "2": "触发冰元素或水元素相关反应后的15秒内，装备者的攻击力提升30%，并为队伍中自己的其他角色恢复9点元素能量。该效果每16秒至多触发一次。",
+                "3": "触发冰元素或水元素相关反应后的15秒内，装备者的攻击力提升35%，并为队伍中自己的其他角色恢复10.5点元素能量。该效果每16秒至多触发一次。",
+                "4": "触发冰元素或水元素相关反应后的15秒内，装备者的攻击力提升40%，并为队伍中自己的其他角色恢复12点元素能量。该效果每16秒至多触发一次。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "一擲万頃",
+            "upgrade": {
+                "0": "氷元素または水元素に関連する反応を起こした後の15秒間、装備者の攻撃力+20%、チーム内の自身の他のキャラクターの元素エネルギーを6ポイント回復する。この効果は16秒毎に1回のみ発動可能。",
+                "1": "氷元素または水元素に関連する反応を起こした後の15秒間、装備者の攻撃力+25%、チーム内の自身の他のキャラクターの元素エネルギーを7.5ポイント回復する。この効果は16秒毎に1回のみ発動可能。",
+                "2": "氷元素または水元素に関連する反応を起こした後の15秒間、装備者の攻撃力+30%、チーム内の自身の他のキャラクターの元素エネルギーを9ポイント回復する。この効果は16秒毎に1回のみ発動可能。",
+                "3": "氷元素または水元素に関連する反応を起こした後の15秒間、装備者の攻撃力+35%、チーム内の自身の他のキャラクターの元素エネルギーを10.5ポイント回復する。この効果は16秒毎に1回のみ発動可能。",
+                "4": "氷元素または水元素に関連する反応を起こした後の15秒間、装備者の攻撃力+40%、チーム内の自身の他のキャラクターの元素エネルギーを12ポイント回復する。この効果は16秒毎に1回のみ発動可能。"
+            }
+        }
+    }
+}

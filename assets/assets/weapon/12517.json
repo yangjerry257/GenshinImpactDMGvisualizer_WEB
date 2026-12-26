@@ -1,0 +1,141 @@
+{
+    "id": "12517",
+    "ENname": "Torrents of Spring",
+    "CNname": "春潮",
+    "JAname": "春の水",
+    "imageurl": "images/weapon/12517.webp",
+    "type": "claymore",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 49.1377,
+            "attack_percent": 0.036
+        },
+        {
+            "level": "5",
+            "base_attack": 68.3505407,
+            "attack_percent": 0.041832
+        },
+        {
+            "level": "10",
+            "base_attack": 93.1159415,
+            "attack_percent": 0.049068
+        },
+        {
+            "level": "15",
+            "base_attack": 118.6675455,
+            "attack_percent": 0.05634
+        },
+        {
+            "level": "20",
+            "base_attack": 144.9070773,
+            "attack_percent": 0.063612
+        },
+        {
+            "level": "25",
+            "base_attack": 202.7379861,
+            "attack_percent": 0.070884
+        },
+        {
+            "level": "30",
+            "base_attack": 230.0585473,
+            "attack_percent": 0.078156
+        },
+        {
+            "level": "35",
+            "base_attack": 257.7722101,
+            "attack_percent": 0.085428
+        },
+        {
+            "level": "40",
+            "base_attack": 285.9281122,
+            "attack_percent": 0.0927
+        },
+        {
+            "level": "45",
+            "base_attack": 345.5771159,
+            "attack_percent": 0.099972
+        },
+        {
+            "level": "50",
+            "base_attack": 374.4209458,
+            "attack_percent": 0.107244
+        },
+        {
+            "level": "55",
+            "base_attack": 434.8578773,
+            "attack_percent": 0.114516
+        },
+        {
+            "level": "60",
+            "base_attack": 464.389635,
+            "attack_percent": 0.121788
+        },
+        {
+            "level": "65",
+            "base_attack": 525.3162189,
+            "attack_percent": 0.12906
+        },
+        {
+            "level": "70",
+            "base_attack": 555.3884913,
+            "attack_percent": 0.136296
+        },
+        {
+            "level": "75",
+            "base_attack": 616.8555899,
+            "attack_percent": 0.143568
+        },
+        {
+            "level": "80",
+            "base_attack": 647.5175147,
+            "attack_percent": 0.15084
+        },
+        {
+            "level": "85",
+            "base_attack": 709.4759903,
+            "attack_percent": 0.158112
+        },
+        {
+            "level": "90",
+            "base_attack": 740.5801544,
+            "attack_percent": 0.165384
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Wavebreaking Thunder",
+            "upgrade": {
+                "0": "The equipping character's ATK is increased by 16%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 20%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 16% ATK and the active party member an additional 20% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+                "1": "The equipping character's ATK is increased by 20%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 25%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 20% ATK and the active party member an additional 25% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+                "2": "The equipping character's ATK is increased by 24%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 30%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 24% ATK and the active party member an additional 30% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+                "3": "The equipping character's ATK is increased by 28%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 35%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 28% ATK and the active party member an additional 35% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field.",
+                "4": "The equipping character's ATK is increased by 32%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by the active party member is increased by 40%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 32% ATK and the active party member an additional 40% Stellar-Conduct reaction DMG bonus. These effects can be triggered even when the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "破浪的雷响",
+            "upgrade": {
+                "0": "装备者的攻击力提升16%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升20%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升16%，且队伍中当前场上角色造成的星超导反应伤害进一步提升20%。装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "装备者的攻击力提升20%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升25%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升20%，且队伍中当前场上角色造成的星超导反应伤害进一步提升25%。装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "装备者的攻击力提升24%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升30%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升24%，且队伍中当前场上角色造成的星超导反应伤害进一步提升30%。装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "装备者的攻击力提升28%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升35%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升28%，且队伍中当前场上角色造成的星超导反应伤害进一步提升35%。装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "装备者的攻击力提升32%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升40%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升32%，且队伍中当前场上角色造成的星超导反应伤害进一步提升40%。装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "波砕く雷鳴",
+            "upgrade": {
+                "0": "装備者の攻撃力+16%。装備者の雷元素攻撃が敵に命中すると、「侍女の掟」効果を獲得し、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージ+20%、継続時間15秒。効果継続期間中、装備者が星電導反応を起こすか、星電導反応ダメージと見なされる攻撃を敵に命中させると、上記の効果が強化され、装備者の攻撃力がさらに+16%、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージがさらに+20%。装備者が待機中でも、上記の効果を発動できる。",
+                "1": "装備者の攻撃力+20%。装備者の雷元素攻撃が敵に命中すると、「侍女の掟」効果を獲得し、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージ+25%、継続時間15秒。効果継続期間中、装備者が星電導反応を起こすか、星電導反応ダメージと見なされる攻撃を敵に命中させると、上記の効果が強化され、装備者の攻撃力がさらに+20%、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージがさらに+25%。装備者が待機中でも、上記の効果を発動できる。",
+                "2": "装備者の攻撃力+24%。装備者の雷元素攻撃が敵に命中すると、「侍女の掟」効果を獲得し、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージ+30%、継続時間15秒。効果継続期間中、装備者が星電導反応を起こすか、星電導反応ダメージと見なされる攻撃を敵に命中させると、上記の効果が強化され、装備者の攻撃力がさらに+24%、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージがさらに+30%。装備者が待機中でも、上記の効果を発動できる。",
+                "3": "装備者の攻撃力+28%。装備者の雷元素攻撃が敵に命中すると、「侍女の掟」効果を獲得し、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージ+35%、継続時間15秒。効果継続期間中、装備者が星電導反応を起こすか、星電導反応ダメージと見なされる攻撃を敵に命中させると、上記の効果が強化され、装備者の攻撃力がさらに+28%、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージがさらに+35%。装備者が待機中でも、上記の効果を発動できる。",
+                "4": "装備者の攻撃力+32%。装備者の雷元素攻撃が敵に命中すると、「侍女の掟」効果を獲得し、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージ+40%、継続時間15秒。効果継続期間中、装備者が星電導反応を起こすか、星電導反応ダメージと見なされる攻撃を敵に命中させると、上記の効果が強化され、装備者の攻撃力がさらに+32%、フィールド上にいるチーム内キャラクターが与える星電導反応ダメージがさらに+40%。装備者が待機中でも、上記の効果を発動できる。"
+            }
+        }
+    }
+}

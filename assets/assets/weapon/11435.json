@@ -1,0 +1,141 @@
+{
+    "id": "11435",
+    "ENname": "Heretic's Molten Blade",
+    "CNname": "熔猎异端之刃",
+    "JAname": "異端を狩る熔刃",
+    "imageurl": "images/weapon/11435.webp",
+    "type": "sword",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "critical": 0.06
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "critical": 0.06972
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "critical": 0.08178
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "critical": 0.0939
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "critical": 0.10602
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "critical": 0.11814
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "critical": 0.13026
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "critical": 0.14238
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "critical": 0.1545
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "critical": 0.16662
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "critical": 0.17874
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "critical": 0.19086
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "critical": 0.20298
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "critical": 0.2151
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "critical": 0.22716
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "critical": 0.23928
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "critical": 0.2514
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "critical": 0.26352
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "critical": 0.27564
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Lone Light's Blessing",
+            "upgrade": {
+                "0": "After the equipping character uses their Elemental Skill, they gain \"Gleam of First Light.\" While active, Gleam of First Light tracks their distance traveled. Each second, the equipping character gains an ATK Bonus ranging from 18% to 36% based on the distance traveled during the previous second. Gleam of First Light lasts 14s, can be triggered once every 14s, and is removed when the equipping character leaves the field.",
+                "1": "After the equipping character uses their Elemental Skill, they gain \"Gleam of First Light.\" While active, Gleam of First Light tracks their distance traveled. Each second, the equipping character gains an ATK Bonus ranging from 22.5% to 45% based on the distance traveled during the previous second. Gleam of First Light lasts 14s, can be triggered once every 14s, and is removed when the equipping character leaves the field.",
+                "2": "After the equipping character uses their Elemental Skill, they gain \"Gleam of First Light.\" While active, Gleam of First Light tracks their distance traveled. Each second, the equipping character gains an ATK Bonus ranging from 27% to 54% based on the distance traveled during the previous second. Gleam of First Light lasts 14s, can be triggered once every 14s, and is removed when the equipping character leaves the field.",
+                "3": "After the equipping character uses their Elemental Skill, they gain \"Gleam of First Light.\" While active, Gleam of First Light tracks their distance traveled. Each second, the equipping character gains an ATK Bonus ranging from 31.5% to 63% based on the distance traveled during the previous second. Gleam of First Light lasts 14s, can be triggered once every 14s, and is removed when the equipping character leaves the field.",
+                "4": "After the equipping character uses their Elemental Skill, they gain \"Gleam of First Light.\" While active, Gleam of First Light tracks their distance traveled. Each second, the equipping character gains an ATK Bonus ranging from 36% to 72% based on the distance traveled during the previous second. Gleam of First Light lasts 14s, can be triggered once every 14s, and is removed when the equipping character leaves the field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "独光的赐坠",
+            "upgrade": {
+                "0": "装备者施放元素战技后，获得「映落瞳中的初光」：持续期间，将记录装备者的移动距离，每秒都将基于上一秒记录的移动距离，使装备者获得最低18%、最高36%的攻击力加成。该效果持续14秒，每14秒至多触发一次，并会在装备者退场时移除。",
+                "1": "装备者施放元素战技后，获得「映落瞳中的初光」：持续期间，将记录装备者的移动距离，每秒都将基于上一秒记录的移动距离，使装备者获得最低22.5%、最高45%的攻击力加成。该效果持续14秒，每14秒至多触发一次，并会在装备者退场时移除。",
+                "2": "装备者施放元素战技后，获得「映落瞳中的初光」：持续期间，将记录装备者的移动距离，每秒都将基于上一秒记录的移动距离，使装备者获得最低27%、最高54%的攻击力加成。该效果持续14秒，每14秒至多触发一次，并会在装备者退场时移除。",
+                "3": "装备者施放元素战技后，获得「映落瞳中的初光」：持续期间，将记录装备者的移动距离，每秒都将基于上一秒记录的移动距离，使装备者获得最低31.5%、最高63%的攻击力加成。该效果持续14秒，每14秒至多触发一次，并会在装备者退场时移除。",
+                "4": "装备者施放元素战技后，获得「映落瞳中的初光」：持续期间，将记录装备者的移动距离，每秒都将基于上一秒记录的移动距离，使装备者获得最低36%、最高72%的攻击力加成。该效果持续14秒，每14秒至多触发一次，并会在装备者退场时移除。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "孤光の賜り物",
+            "upgrade": {
+                "0": "装備者が元素スキルを発動した後、「瞳に映る初光」効果を獲得し、継続期間中、装備者の移動距離が記録される。1秒ごとに、直前の1秒間に記録された移動距離に基づき、装備者は少なくとも18%、最大で36%の攻撃力アップを獲得する。この効果は14秒間継続し、14秒ごとに最大1回のみ発動可能。装備者が退場する時にクリアされる。",
+                "1": "装備者が元素スキルを発動した後、「瞳に映る初光」効果を獲得し、継続期間中、装備者の移動距離が記録される。1秒ごとに、直前の1秒間に記録された移動距離に基づき、装備者は少なくとも22.5%、最大で45%の攻撃力アップを獲得する。この効果は14秒間継続し、14秒ごとに最大1回のみ発動可能。装備者が退場する時にクリアされる。",
+                "2": "装備者が元素スキルを発動した後、「瞳に映る初光」効果を獲得し、継続期間中、装備者の移動距離が記録される。1秒ごとに、直前の1秒間に記録された移動距離に基づき、装備者は少なくとも27%、最大で54%の攻撃力アップを獲得する。この効果は14秒間継続し、14秒ごとに最大1回のみ発動可能。装備者が退場する時にクリアされる。",
+                "3": "装備者が元素スキルを発動した後、「瞳に映る初光」効果を獲得し、継続期間中、装備者の移動距離が記録される。1秒ごとに、直前の1秒間に記録された移動距離に基づき、装備者は少なくとも31.5%、最大で63%の攻撃力アップを獲得する。この効果は14秒間継続し、14秒ごとに最大1回のみ発動可能。装備者が退場する時にクリアされる。",
+                "4": "装備者が元素スキルを発動した後、「瞳に映る初光」効果を獲得し、継続期間中、装備者の移動距離が記録される。1秒ごとに、直前の1秒間に記録された移動距離に基づき、装備者は少なくとも36%、最大で72%の攻撃力アップを獲得する。この効果は14秒間継続し、14秒ごとに最大1回のみ発動可能。装備者が退場する時にクリアされる。"
+            }
+        }
+    }
+}

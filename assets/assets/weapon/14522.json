@@ -1,0 +1,141 @@
+{
+    "id": "14522",
+    "ENname": "Nocturne's Curtain Call",
+    "CNname": "帷间夜曲",
+    "JAname": "帳の夜曲",
+    "imageurl": "images/weapon/14522.webp",
+    "type": "catalyst",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 44.3358,
+            "critical_hurt": 0.192
+        },
+        {
+            "level": "5",
+            "base_attack": 58.3902486,
+            "critical_hurt": 0.223104
+        },
+        {
+            "level": "10",
+            "base_attack": 75.7698822,
+            "critical_hurt": 0.261696
+        },
+        {
+            "level": "15",
+            "base_attack": 93.0165084,
+            "critical_hurt": 0.30048
+        },
+        {
+            "level": "20",
+            "base_attack": 110.174463,
+            "critical_hurt": 0.339264
+        },
+        {
+            "level": "25",
+            "base_attack": 158.3880818,
+            "critical_hurt": 0.378048
+        },
+        {
+            "level": "30",
+            "base_attack": 175.5017006,
+            "critical_hurt": 0.416832
+        },
+        {
+            "level": "35",
+            "base_attack": 192.6596552,
+            "critical_hurt": 0.455616
+        },
+        {
+            "level": "40",
+            "base_attack": 209.8176098,
+            "critical_hurt": 0.4944
+        },
+        {
+            "level": "45",
+            "base_attack": 258.1199002,
+            "critical_hurt": 0.533184
+        },
+        {
+            "level": "50",
+            "base_attack": 275.455198,
+            "critical_hurt": 0.571968
+        },
+        {
+            "level": "55",
+            "base_attack": 323.9904958,
+            "critical_hurt": 0.610752
+        },
+        {
+            "level": "60",
+            "base_attack": 341.458801,
+            "critical_hurt": 0.649536
+        },
+        {
+            "level": "65",
+            "base_attack": 390.1157778,
+            "critical_hurt": 0.68832
+        },
+        {
+            "level": "70",
+            "base_attack": 407.805762,
+            "critical_hurt": 0.726912
+        },
+        {
+            "level": "75",
+            "base_attack": 456.6844178,
+            "critical_hurt": 0.765696
+        },
+        {
+            "level": "80",
+            "base_attack": 474.5517452,
+            "critical_hurt": 0.80448
+        },
+        {
+            "level": "85",
+            "base_attack": 523.6964158,
+            "critical_hurt": 0.843264
+        },
+        {
+            "level": "90",
+            "base_attack": 541.829758,
+            "critical_hurt": 0.882048
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Ballad of the Crossroads",
+            "upgrade": {
+                "0": "Max HP increases by 10%. When triggering Lunar reactions or inflicting Lunar Reaction DMG on opponents, the equipping character will recover 14 Energy, and receive the Bountiful Sea's Sacred Wine effect for 12s: Max HP increases by an additional 14%, CRIT DMG from Lunar Reaction DMG increases by 60%. The Energy recovery effect can be triggered at most once every 18s, and can be triggered even when the equipping character is off-field.",
+                "1": "Max HP increases by 12%. When triggering Lunar reactions or inflicting Lunar Reaction DMG, the equipping character will recover 15 Energy, and receive the Bountiful Sea's Sacred Wine effect for 12s: Max HP increases by an additional 16%, CRIT DMG from Lunar Reaction DMG increases by 80%. The Energy recovery effect can be triggered at most once every 18s, and can be triggered even when the equipping character is off-field.",
+                "2": "Max HP increases by 14%. When triggering Lunar reactions or inflicting Lunar Reaction DMG, the equipping character will recover 16 Energy, and receive the Bountiful Sea's Sacred Wine effect for 12s: Max HP increases by an additional 18%, CRIT DMG from Lunar Reaction DMG increases by 100%. The Energy recovery effect can be triggered at most once every 18s, and can be triggered even when the equipping character is off-field.",
+                "3": "Max HP increases by 16%. When triggering Lunar reactions or inflicting Lunar Reaction DMG, the equipping character will recover 17 Energy, and receive the Bountiful Sea's Sacred Wine effect for 12s: Max HP increases by an additional 20%, CRIT DMG from Lunar Reaction DMG increases by 120%. The Energy recovery effect can be triggered at most once every 18s, and can be triggered even when the equipping character is off-field.",
+                "4": "Max HP increases by 18%. When triggering Lunar reactions or inflicting Lunar Reaction DMG, the equipping character will recover 18 Energy, and receive the Bountiful Sea's Sacred Wine effect for 12s: Max HP increases by an additional 22%, CRIT DMG from Lunar Reaction DMG increases by 140%. The Energy recovery effect can be triggered at most once every 18s, and can be triggered even when the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "十字路的旅歌",
+            "upgrade": {
+                "0": "生命值上限提高10%。装备者触发月曜反应或对敌人造成月曜反应伤害时，将为装备者恢复14点元素能量，并获得持续12秒的「丰饶海的神酒」效果：生命值上限进一步提高14%，月曜反应伤害的暴击伤害提升60%。恢复元素能量效果每18秒至多触发一次，装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "生命值上限提高12%。装备者触发月曜反应或对敌人造成月曜反应伤害时，将为装备者恢复15点元素能量，并获得持续12秒的「丰饶海的神酒」效果：生命值上限进一步提高16%，月曜反应伤害的暴击伤害提升80%。恢复元素能量效果每18秒至多触发一次，装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "生命值上限提高14%。装备者触发月曜反应或对敌人造成月曜反应伤害时，将为装备者恢复16点元素能量，并获得持续12秒的「丰饶海的神酒」效果：生命值上限进一步提高18%，月曜反应伤害的暴击伤害提升100%。恢复元素能量效果每18秒至多触发一次，装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "生命值上限提高16%。装备者触发月曜反应或对敌人造成月曜反应伤害时，将为装备者恢复17点元素能量，并获得持续12秒的「丰饶海的神酒」效果：生命值上限进一步提高20%，月曜反应伤害的暴击伤害提升120%。恢复元素能量效果每18秒至多触发一次，装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "生命值上限提高18%。装备者触发月曜反应或对敌人造成月曜反应伤害时，将为装备者恢复18点元素能量，并获得持续12秒的「丰饶海的神酒」效果：生命值上限进一步提高22%，月曜反应伤害的暴击伤害提升140%。恢复元素能量效果每18秒至多触发一次，装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "十字路のバラッド",
+            "upgrade": {
+                "0": "HP上限+10%。装備者が月反応を起こす、または敵に月反応ダメージを与えた時、装備者の元素エネルギーを14回復し、継続時間12秒の「豊饒の海の神酒」効果を獲得する。「豊饒の海の神酒」：HP上限がさらに+14%、月反応ダメージの会心ダメージ+60%。元素エネルギーの回復効果は18秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "1": "HP上限+12%。装備者が月反応を起こす、または敵に月反応ダメージを与えた時、装備者の元素エネルギーを15回復し、継続時間12秒の「豊饒の海の神酒」効果を獲得する。「豊饒の海の神酒」：HP上限がさらに+16%、月反応ダメージの会心ダメージ+80%。元素エネルギーの回復効果は18秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "2": "HP上限+14%。装備者が月反応を起こす、または敵に月反応ダメージを与えた時、装備者の元素エネルギーを16回復し、継続時間12秒の「豊饒の海の神酒」効果を獲得する。「豊饒の海の神酒」：HP上限がさらに+18%、月反応ダメージの会心ダメージ+100%。元素エネルギーの回復効果は18秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "3": "HP上限+16%。装備者が月反応を起こす、または敵に月反応ダメージを与えた時、装備者の元素エネルギーを17回復し、継続時間12秒の「豊饒の海の神酒」効果を獲得する。「豊饒の海の神酒」：HP上限がさらに+20%、月反応ダメージの会心ダメージ+120%。元素エネルギーの回復効果は18秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。",
+                "4": "HP上限+18%。装備者が月反応を起こす、または敵に月反応ダメージを与えた時、装備者の元素エネルギーを18回復し、継続時間12秒の「豊饒の海の神酒」効果を獲得する。「豊饒の海の神酒」：HP上限がさらに+22%、月反応ダメージの会心ダメージ+140%。元素エネルギーの回復効果は18秒毎に1回のみ発動可能。装備したキャラクターが待機している場合にも効果を発動できる。"
+            }
+        }
+    }
+}

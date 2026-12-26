@@ -1,0 +1,141 @@
+{
+    "id": "14523",
+    "ENname": "Angelos' Heptades",
+    "CNname": "尘光七谕",
+    "JAname": "塵と光の七つの誓約",
+    "imageurl": "images/weapon/14523.webp",
+    "type": "catalyst",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 49.1377,
+            "attack_percent": 0.036
+        },
+        {
+            "level": "5",
+            "base_attack": 68.3505407,
+            "attack_percent": 0.041832
+        },
+        {
+            "level": "10",
+            "base_attack": 93.1159415,
+            "attack_percent": 0.049068
+        },
+        {
+            "level": "15",
+            "base_attack": 118.6675455,
+            "attack_percent": 0.05634
+        },
+        {
+            "level": "20",
+            "base_attack": 144.9070773,
+            "attack_percent": 0.063612
+        },
+        {
+            "level": "25",
+            "base_attack": 202.7379861,
+            "attack_percent": 0.070884
+        },
+        {
+            "level": "30",
+            "base_attack": 230.0585473,
+            "attack_percent": 0.078156
+        },
+        {
+            "level": "35",
+            "base_attack": 257.7722101,
+            "attack_percent": 0.085428
+        },
+        {
+            "level": "40",
+            "base_attack": 285.9281122,
+            "attack_percent": 0.0927
+        },
+        {
+            "level": "45",
+            "base_attack": 345.5771159,
+            "attack_percent": 0.099972
+        },
+        {
+            "level": "50",
+            "base_attack": 374.4209458,
+            "attack_percent": 0.107244
+        },
+        {
+            "level": "55",
+            "base_attack": 434.8578773,
+            "attack_percent": 0.114516
+        },
+        {
+            "level": "60",
+            "base_attack": 464.389635,
+            "attack_percent": 0.121788
+        },
+        {
+            "level": "65",
+            "base_attack": 525.3162189,
+            "attack_percent": 0.12906
+        },
+        {
+            "level": "70",
+            "base_attack": 555.3884913,
+            "attack_percent": 0.136296
+        },
+        {
+            "level": "75",
+            "base_attack": 616.8555899,
+            "attack_percent": 0.143568
+        },
+        {
+            "level": "80",
+            "base_attack": 647.5175147,
+            "attack_percent": 0.15084
+        },
+        {
+            "level": "85",
+            "base_attack": 709.4759903,
+            "attack_percent": 0.158112
+        },
+        {
+            "level": "90",
+            "base_attack": 740.5801544,
+            "attack_percent": 0.165384
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Crown of the Final Scion",
+            "upgrade": {
+                "0": "ATK is increased by 12%. After the equipping character creates a Shield, they gain \"Pathfinder's Light\" for 20s: Increases your active party member's DMG by 10% for every 1,000 ATK the equipping character has, up to a maximum of 26%. Additionally, when the equipping character creates a Shield, they will also gain \"Guide's Contentment\": Restores 14 Elemental Energy to the equipping character. The aforementioned effect can trigger once every 14s, and can also be triggered when any type of chest is opened outside of combat. The equipping character may trigger this effect even when they are an off-field. Hexerei: Secret Rite: When your own Hexerei character is off-field in the party, they will also gain 50% of the DMG increase from Pathfinder's Light.",
+                "1": "ATK is increased by 15%. After the equipping character creates a Shield, they gain \"Pathfinder's Light\" for 20s: Increases your active party member's DMG by 13% for every 1,000 ATK the equipping character has, up to a maximum of 34%. Additionally, when the equipping character creates a Shield, they will also gain \"Guide's Contentment\": Restores 15 Elemental Energy to the equipping character. The aforementioned effect can trigger once every 14s, and can also be triggered when any type of chest is opened outside of combat. The equipping character may trigger this effect even when they are an off-field. Hexerei: Secret Rite: When your own Hexerei character is off-field in the party, they will also gain 50% of the DMG increase from Pathfinder's Light.",
+                "2": "ATK is increased by 18%. After the equipping character creates a Shield, they gain \"Pathfinder's Light\" for 20s: Increases your active party member's DMG by 16% for every 1,000 ATK the equipping character has, up to a maximum of 42%. Additionally, when the equipping character creates a Shield, they will also gain \"Guide's Contentment\": Restores 16 Elemental Energy to the equipping character. The aforementioned effect can trigger once every 14s, and can also be triggered when any type of chest is opened outside of combat. The equipping character may trigger this effect even when they are an off-field. Hexerei: Secret Rite: When your own Hexerei character is off-field in the party, they will also gain 50% of the DMG increase from Pathfinder's Light.",
+                "3": "ATK is increased by 21%. After the equipping character creates a Shield, they gain \"Pathfinder's Light\" for 20s: Increases your active party member's DMG by 19% for every 1,000 ATK the equipping character has, up to a maximum of 50%. Additionally, when the equipping character creates a Shield, they will also gain \"Guide's Contentment\": Restores 17 Elemental Energy to the equipping character. The aforementioned effect can trigger once every 14s, and can also be triggered when any type of chest is opened outside of combat. The equipping character may trigger this effect even when they are an off-field. Hexerei: Secret Rite: When your own Hexerei character is off-field in the party, they will also gain 50% of the DMG increase from Pathfinder's Light.",
+                "4": "ATK is increased by 24%. After the equipping character creates a Shield, they gain \"Pathfinder's Light\" for 20s: Increases your active party member's DMG by 22% for every 1,000 ATK the equipping character has, up to a maximum of 58%. Additionally, when the equipping character creates a Shield, they will also gain \"Guide's Contentment\": Restores 18 Elemental Energy to the equipping character. The aforementioned effect can trigger once every 14s, and can also be triggered when any type of chest is opened outside of combat. The equipping character may trigger this effect even when they are an off-field. Hexerei: Secret Rite: When your own Hexerei character is off-field in the party, they will also gain 50% of the DMG increase from Pathfinder's Light."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "末临者的华冠",
+            "upgrade": {
+                "0": "攻击力提升12%。装备者创造护盾后的20秒内，获得「先导之光」效果：依据装备者的攻击力，每1000点攻击力都会使队伍中自己的当前场上角色造成的伤害提升10%，至多提升26%。此外，装备者创造护盾时，还会获得「指引者的餍足」效果，使装备者恢复14点元素能量，该效果每14秒至多触发一次；在不处于战斗状态下开启各类宝箱时，也会获得该效果。装备者处于队伍后台时，依然能触发上述效果。 魔导·秘仪：队伍中自己的魔导角色位于队伍后台时，也能获得「先导之光」中50%的伤害提升效果。",
+                "1": "攻击力提升15%。装备者创造护盾后的20秒内，获得「先导之光」效果：依据装备者的攻击力，每1000点攻击力都会使队伍中自己的当前场上角色造成的伤害提升13%，至多提升34%。此外，装备者创造护盾时，还会获得「指引者的餍足」效果，使装备者恢复15点元素能量，该效果每14秒至多触发一次；在不处于战斗状态下开启各类宝箱时，也会获得该效果。装备者处于队伍后台时，依然能触发上述效果。 魔导·秘仪：队伍中自己的魔导角色位于队伍后台时，也能获得「先导之光」中50%的伤害提升效果。",
+                "2": "攻击力提升18%。装备者创造护盾后的20秒内，获得「先导之光」效果：依据装备者的攻击力，每1000点攻击力都会使队伍中自己的当前场上角色造成的伤害提升16%，至多提升42%。此外，装备者创造护盾时，还会获得「指引者的餍足」效果，使装备者恢复16点元素能量，该效果每14秒至多触发一次；在不处于战斗状态下开启各类宝箱时，也会获得该效果。装备者处于队伍后台时，依然能触发上述效果。 魔导·秘仪：队伍中自己的魔导角色位于队伍后台时，也能获得「先导之光」中50%的伤害提升效果。",
+                "3": "攻击力提升21%。装备者创造护盾后的20秒内，获得「先导之光」效果：依据装备者的攻击力，每1000点攻击力都会使队伍中自己的当前场上角色造成的伤害提升19%，至多提升50%。此外，装备者创造护盾时，还会获得「指引者的餍足」效果，使装备者恢复17点元素能量，该效果每14秒至多触发一次；在不处于战斗状态下开启各类宝箱时，也会获得该效果。装备者处于队伍后台时，依然能触发上述效果。 魔导·秘仪：队伍中自己的魔导角色位于队伍后台时，也能获得「先导之光」中50%的伤害提升效果。",
+                "4": "攻击力提升24%。装备者创造护盾后的20秒内，获得「先导之光」效果：依据装备者的攻击力，每1000点攻击力都会使队伍中自己的当前场上角色造成的伤害提升22%，至多提升58%。此外，装备者创造护盾时，还会获得「指引者的餍足」效果，使装备者恢复18点元素能量，该效果每14秒至多触发一次；在不处于战斗状态下开启各类宝箱时，也会获得该效果。装备者处于队伍后台时，依然能触发上述效果。 魔导·秘仪：队伍中自己的魔导角色位于队伍后台时，也能获得「先导之光」中50%的伤害提升效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "末臨者の華冠",
+            "upgrade": {
+                "0": "攻撃力+12%。装備者がシールドを生成した後の20秒間、「導きの光」効果を獲得し、装備者の攻撃力1000につき、チームにいる自身のフィールド上キャラクターの与えるダメージ+10%。この方法によるダメージアップ効果は最大26%まで。また、装備者がシールドを生成した時に「導き手の充足」効果を獲得し、装備者の元素エネルギーを14回復する。この効果は14秒毎に1回のみ発動可能。非戦闘状態で各種宝箱を開けた時も、この効果を獲得できる。装備者が待機中でも、上記効果を発動できる。 魔導秘儀：チームにいる自身の魔導キャラクターが待機中でも、「導きの光」によるダメージアップ効果の50%が適用される。",
+                "1": "攻撃力+15%。装備者がシールドを生成した後の20秒間、「導きの光」効果を獲得し、装備者の攻撃力1000につき、チームにいる自身のフィールド上キャラクターの与えるダメージ+13%。この方法によるダメージアップ効果は最大34%まで。また、装備者がシールドを生成した時に「導き手の充足」効果を獲得し、装備者の元素エネルギーを15回復する。この効果は14秒毎に1回のみ発動可能。非戦闘状態で各種宝箱を開けた時も、この効果を獲得できる。装備者が待機中でも、上記効果を発動できる。 魔導秘儀：チームにいる自身の魔導キャラクターが待機中でも、「導きの光」によるダメージアップ効果の50%が適用される。",
+                "2": "攻撃力+18%。装備者がシールドを生成した後の20秒間、「導きの光」効果を獲得し、装備者の攻撃力1000につき、チームにいる自身のフィールド上キャラクターの与えるダメージ+16%。この方法によるダメージアップ効果は最大42%まで。また、装備者がシールドを生成した時に「導き手の充足」効果を獲得し、装備者の元素エネルギーを16回復する。この効果は14秒毎に1回のみ発動可能。非戦闘状態で各種宝箱を開けた時も、この効果を獲得できる。装備者が待機中でも、上記効果を発動できる。 魔導秘儀：チームにいる自身の魔導キャラクターが待機中でも、「導きの光」によるダメージアップ効果の50%が適用される。",
+                "3": "攻撃力+21%。装備者がシールドを生成した後の20秒間、「導きの光」効果を獲得し、装備者の攻撃力1000につき、チームにいる自身のフィールド上キャラクターの与えるダメージ+19%。この方法によるダメージアップ効果は最大50%まで。また、装備者がシールドを生成した時に「導き手の充足」効果を獲得し、装備者の元素エネルギーを17回復する。この効果は14秒毎に1回のみ発動可能。非戦闘状態で各種宝箱を開けた時も、この効果を獲得できる。装備者が待機中でも、上記効果を発動できる。 魔導秘儀：チームにいる自身の魔導キャラクターが待機中でも、「導きの光」によるダメージアップ効果の50%が適用される。",
+                "4": "攻撃力+24%。装備者がシールドを生成した後の20秒間、「導きの光」効果を獲得し、装備者の攻撃力1000につき、チームにいる自身のフィールド上キャラクターの与えるダメージ+22%。この方法によるダメージアップ効果は最大58%まで。また、装備者がシールドを生成した時に「導き手の充足」効果を獲得し、装備者の元素エネルギーを18回復する。この効果は14秒毎に1回のみ発動可能。非戦闘状態で各種宝箱を開けた時も、この効果を獲得できる。装備者が待機中でも、上記効果を発動できる。 魔導秘儀：チームにいる自身の魔導キャラクターが待機中でも、「導きの光」によるダメージアップ効果の50%が適用される。"
+            }
+        }
+    }
+}

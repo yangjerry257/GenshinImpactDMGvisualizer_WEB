@@ -125,6 +125,20 @@
             "base_attack": 239.17838000000003,
             "base_defense": 768.5543700000001,
             "heal_add": 0.2215
+        },
+        {
+            "level": "95",
+            "base_hp": 15216.74988,
+            "base_attack": 266.08428,
+            "base_defense": 795.83685,
+            "heal_add": 0.2215
+        },
+        {
+            "level": "100",
+            "base_hp": 15739.550568,
+            "base_attack": 292.99018,
+            "base_defense": 823.17916,
+            "heal_add": 0.2215
         }
     ],
     "talentdata": [

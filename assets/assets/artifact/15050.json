@@ -1,0 +1,70 @@
+{
+    "id": "15050",
+    "ENname": "Empyrean Sojourn",
+    "CNname": "遥天奉翠华引",
+    "JAname": "遥天奉翠華引",
+    "imageurl": "images/artifact/15050.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "Energy Recharge +20%.",
+            "DescriptionCN": "元素充能效率提高20%。",
+            "DescriptionJP": "元素チャージ効率+20%。"
+        },
+        "4": {
+            "DescriptionEN": "Increases the equipping character's Elemental Skill and Elemental Burst DMG by 25%. This may gain completely new blessings once the Xiao Lanterns rise high in the sky once more...",
+            "DescriptionCN": "装备者的元素战技与元素爆发造成的伤害提升25%。 霄灯再度升起时，或许还会得到全新的加护…",
+            "DescriptionJP": "装備者の元素スキルと元素爆発のダメージ+25%。 霄灯が再び空に昇る時、新たな加護を得られるかもしれない…"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Blossom of the Ephemeral Dawn",
+            "CNname": "尘露一捻",
+            "JAname": "露滴る塵の花",
+            "DescriptionEN": "A delicate flower carved from jade, once gifted by a certain musician to a dear friend as a keepsake.",
+            "DescriptionCN": "翠玉仿刻的花卉，曾是某位乐师赠予友人的信物。",
+            "DescriptionJP": "翠玉で作られた精巧な花。かつてある楽師が友人に友情のしるしとして贈った。",
+            "imageurl": "images/artifact/15050-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Plume of the Crystal Rill",
+            "CNname": "清溪拾羽",
+            "JAname": "清流の拾い羽",
+            "DescriptionEN": "A feather embellished with jade, once kept beside the tuning pegs of a certain musician's instrument.",
+            "DescriptionCN": "翠玉装饰的鸟羽，曾被某位乐师置于琴轸。",
+            "DescriptionJP": "翠玉があしらわれた鳥の羽根。かつてある楽師が瑶琴の琴柱に載せていた。",
+            "imageurl": "images/artifact/15050-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "Sundial of the Lingering Hours",
+            "CNname": "玉漏眠迟",
+            "JAname": "宵張の玉時計",
+            "DescriptionEN": "A jade sundial, whose shadow can tell no time once the sun has slipped beyond the horizon.",
+            "DescriptionCN": "翠玉打制的日晷，在夜中当然没办法计时。",
+            "DescriptionJP": "翠玉で作られた日時計。夜は当然、時間を計ることができない。",
+            "imageurl": "images/artifact/15050-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Goblet of Vernal Splendor",
+            "CNname": "韶景倾杯",
+            "JAname": "春景に交す杯",
+            "DescriptionEN": "A jade goblet, once placed beside a certain musician's instrument.",
+            "DescriptionCN": "翠玉锻造的杯盏，曾被某位乐师置于琴边。",
+            "DescriptionJP": "翠玉で作られた杯。かつてある楽師が瑶琴の傍らに置いていた。",
+            "imageurl": "images/artifact/15050-ring.webp"
+        },
+        "dress": {
+            "ENname": "Circlet of the Sunlit Firmament",
+            "CNname": "晴云选冠",
+            "JAname": "晴き雲の宝冠",
+            "DescriptionEN": "A finely wrought jade hairpiece, once held dear by a certain musician, who kept it carefully tucked away in a dressing case.",
+            "DescriptionCN": "翠玉雕琢的步摇，曾被某位乐师珍重地收于妆匣。",
+            "DescriptionJP": "翠玉から彫り出された髪飾り。かつてある楽師が化粧箱の中で大切に保管していた。",
+            "imageurl": "images/artifact/15050-dress.webp"
+        }
+    }
+}

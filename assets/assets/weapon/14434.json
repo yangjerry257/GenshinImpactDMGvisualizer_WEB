@@ -1,0 +1,141 @@
+{
+    "id": "14434",
+    "ENname": "Dawning Frost",
+    "CNname": "霜辰",
+    "JAname": "霜辰",
+    "imageurl": "images/weapon/14434.webp",
+    "type": "catalyst",
+    "rarity": 4,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 42.401,
+            "critical_hurt": 0.12
+        },
+        {
+            "level": "5",
+            "base_attack": 56.39333,
+            "critical_hurt": 0.13944
+        },
+        {
+            "level": "10",
+            "base_attack": 73.904943,
+            "critical_hurt": 0.16356
+        },
+        {
+            "level": "15",
+            "base_attack": 91.416556,
+            "critical_hurt": 0.1878
+        },
+        {
+            "level": "20",
+            "base_attack": 108.928169,
+            "critical_hurt": 0.21204
+        },
+        {
+            "level": "25",
+            "base_attack": 152.339782,
+            "critical_hurt": 0.23628
+        },
+        {
+            "level": "30",
+            "base_attack": 169.808994,
+            "critical_hurt": 0.26052
+        },
+        {
+            "level": "35",
+            "base_attack": 187.320607,
+            "critical_hurt": 0.28476
+        },
+        {
+            "level": "40",
+            "base_attack": 204.83222,
+            "critical_hurt": 0.309
+        },
+        {
+            "level": "45",
+            "base_attack": 248.343833,
+            "critical_hurt": 0.33324
+        },
+        {
+            "level": "50",
+            "base_attack": 265.855446,
+            "critical_hurt": 0.35748
+        },
+        {
+            "level": "55",
+            "base_attack": 309.267059,
+            "critical_hurt": 0.38172
+        },
+        {
+            "level": "60",
+            "base_attack": 326.778672,
+            "critical_hurt": 0.40596
+        },
+        {
+            "level": "65",
+            "base_attack": 370.147884,
+            "critical_hurt": 0.4302
+        },
+        {
+            "level": "70",
+            "base_attack": 387.659497,
+            "critical_hurt": 0.45432
+        },
+        {
+            "level": "75",
+            "base_attack": 431.17111,
+            "critical_hurt": 0.47856
+        },
+        {
+            "level": "80",
+            "base_attack": 448.682723,
+            "critical_hurt": 0.5028
+        },
+        {
+            "level": "85",
+            "base_attack": 492.094336,
+            "critical_hurt": 0.52704
+        },
+        {
+            "level": "90",
+            "base_attack": 509.605949,
+            "critical_hurt": 0.55128
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Nocturnal Dreams",
+            "upgrade": {
+                "0": "For 10s after a Charged Attack hits an opponent, Elemental Mastery is increased by 72. For 10s after an Elemental Skill hits an opponent, Elemental Mastery is increased by 48.",
+                "1": "For 10s after a Charged Attack hits an opponent, Elemental Mastery is increased by 90. For 10s after an Elemental Skill hits an opponent, Elemental Mastery is increased by 60.",
+                "2": "For 10s after a Charged Attack hits an opponent, Elemental Mastery is increased by 108. For 10s after an Elemental Skill hits an opponent, Elemental Mastery is increased by 72.",
+                "3": "For 10s after a Charged Attack hits an opponent, Elemental Mastery is increased by 126. For 10s after an Elemental Skill hits an opponent, Elemental Mastery is increased by 84.",
+                "4": "For 10s after a Charged Attack hits an opponent, Elemental Mastery is increased by 144. For 10s after an Elemental Skill hits an opponent, Elemental Mastery is increased by 96."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "深宵的胎梦",
+            "upgrade": {
+                "0": "重击命中敌人后的10秒内，元素精通提升72点；元素战技命中敌人后的10秒内，元素精通提升48点。",
+                "1": "重击命中敌人后的10秒内，元素精通提升90点；元素战技命中敌人后的10秒内，元素精通提升60点。",
+                "2": "重击命中敌人后的10秒内，元素精通提升108点；元素战技命中敌人后的10秒内，元素精通提升72点。",
+                "3": "重击命中敌人后的10秒内，元素精通提升126点；元素战技命中敌人后的10秒内，元素精通提升84点。",
+                "4": "重击命中敌人后的10秒内，元素精通提升144点；元素战技命中敌人后的10秒内，元素精通提升96点。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "胎動の夢",
+            "upgrade": {
+                "0": "重撃が敵に命中した後の10秒間、元素熟知+72。元素スキルが敵に命中した後の10秒間、元素熟知+48。",
+                "1": "重撃が敵に命中した後の10秒間、元素熟知+90。元素スキルが敵に命中した後の10秒間、元素熟知+60。",
+                "2": "重撃が敵に命中した後の10秒間、元素熟知+108。元素スキルが敵に命中した後の10秒間、元素熟知+72。",
+                "3": "重撃が敵に命中した後の10秒間、元素熟知+126。元素スキルが敵に命中した後の10秒間、元素熟知+84。",
+                "4": "重撃が敵に命中した後の10秒間、元素熟知+144。元素スキルが敵に命中した後の10秒間、元素熟知+96。"
+            }
+        }
+    }
+}

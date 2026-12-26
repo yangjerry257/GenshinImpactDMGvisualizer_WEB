@@ -1,0 +1,70 @@
+{
+    "id": "15044",
+    "ENname": "A Day Carved From Rising Winds",
+    "CNname": "风起之日",
+    "JAname": "風立ちの日",
+    "imageurl": "images/artifact/15044.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "ATK +18%.",
+            "DescriptionCN": "攻击力提高18%。",
+            "DescriptionJP": "攻撃力+18%。"
+        },
+        "4": {
+            "DescriptionEN": "After a Normal Attack, Charged Attack, Elemental Skill, or Elemental Burst hits an opponent, gain the Blessing of Pastoral Winds effect for 6s: ATK is increased by 25%. If the equipping character has completed Witch's Homework, Blessing of Pastoral Winds will be upgraded to Resolve of Pastoral Winds, which additionally increases the CRIT Rate of the equipping character by 20%. This effect can be triggered even when the character is off-field.",
+            "DescriptionCN": "普通攻击、重击、元素战技或元素爆发命中敌人后，将获得持续6秒的「风与牧歌的眷怜」：攻击力提高25%。若装备者已经完成了「魔女的课业」，则「风与牧歌的眷怜」将会升级为「风与牧歌的决意」，额外使通过考验的装备者的暴击率提升20%。装备者处于队伍后台时，也能触发上述效果。",
+            "DescriptionJP": "通常攻撃、重撃、元素スキル、または元素爆発が敵に命中すると、継続時間6秒の「風と牧歌の寵愛」を獲得する。「風と牧歌の寵愛」：攻撃力+25%。装備者が「魔女の課題」をクリアしている場合、「風と牧歌の寵愛」は「風と牧歌の決意」に強化され、「魔女の課題」をクリアした装備者の会心率+20%。装備したキャラクターが待機している場合にも効果を発動できる。"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Windborne Flower's Spruchdichtung",
+            "CNname": "风花的箴铭",
+            "JAname": "風花の箴言",
+            "DescriptionEN": "An azure crystal bloom that never withers, said to have once belonged, in ages past, to a wandering girl who invoked the thousand winds and countless flowers.",
+            "DescriptionCN": "永不凋落的苍色晶花，据说在遥远的过去曾属于某位祈唤千风与繁花的流民少女。",
+            "DescriptionJP": "永遠に散ることのない青い花。遥か昔、千の風と花を呼ぶ流浪の少女のものだったと言われている。",
+            "imageurl": "images/artifact/15044-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Dawn's Brilliant Oath",
+            "CNname": "晨光的明誓",
+            "JAname": "朝日の誓約",
+            "DescriptionEN": "A feather accessory of azure, clear as the dawn, said to have once belonged to a guard who cast aside his name in ages past.",
+            "DescriptionCN": "如晨曦般明净的苍色羽饰，据说在遥远的过去曾属于某位抛弃了姓名的侍卫。",
+            "DescriptionJP": "夜明けのように純粋な青色をした羽根飾り。遥か昔、名を捨てた侍従のものだったと伝えられる。",
+            "imageurl": "images/artifact/15044-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "A Note in Spring's Leich",
+            "CNname": "春律的片刻",
+            "JAname": "春奏の一時",
+            "DescriptionEN": "An hourglass filled with azure sand. For reasons unknown, no matter how it is turned, the grains within it refuse to stir.",
+            "DescriptionCN": "装着苍色细砂的沙漏，不知为何，无论怎样颠倒，也无法让其中的砂砾流动分毫。",
+            "DescriptionJP": "青い砂が入った砂時計。しかし、逆さまにしても、中の砂は全く動かない。",
+            "imageurl": "images/artifact/15044-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Heldenepos's Unspoken Tale",
+            "CNname": "未言的宴话",
+            "JAname": "無言の酒宴",
+            "DescriptionEN": "An ancient goblet, its azure surface weathered by time. It is rumored to have belonged to an unnamed bard in ages past.",
+            "DescriptionCN": "形制古老的苍色酒杯，据说在遥远的过去曾属于某位无名的吟游诗人。",
+            "DescriptionJP": "古の青い酒杯。遥か昔、とある無名の吟遊詩人のものであったと言われている。",
+            "imageurl": "images/artifact/15044-ring.webp"
+        },
+        "dress": {
+            "ENname": "Minnesang of Love and Lament",
+            "CNname": "哀慕的恋歌",
+            "JAname": "愛慕の恋歌",
+            "DescriptionEN": "A luxurious hair accessory adorned with jade and azure crystals, said to have once been a token bestowed by the Lord of Storm upon a favored recipient in ages past.",
+            "DescriptionCN": "点缀着青玉与苍水晶的华贵发饰，据说在遥远的过去曾是烈风之主赐予眷宠之人的信物。",
+            "DescriptionJP": "青玉と青い水晶があしらわれた華麗な髪飾り。遥か昔、烈風の王が寵愛していた者に贈ったのものだと言われている。",
+            "imageurl": "images/artifact/15044-dress.webp"
+        }
+    }
+}

@@ -1,0 +1,70 @@
+{
+    "id": "15046",
+    "ENname": "Disenchantment in Deep Shadow",
+    "CNname": "影中沉凝的幻灭",
+    "JAname": "影に沈む幻",
+    "imageurl": "images/artifact/15046.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "ATK +18%.",
+            "DescriptionCN": "攻击力提高18%。",
+            "DescriptionJP": "攻撃力+18%。"
+        },
+        "4": {
+            "DescriptionEN": "Increases Superconduct Reaction DMG by 80% and Stellar-Conduct Reaction DMG by 40%. When the wielder attacks opponents affected by Superconduct or Stellar-Conduct, this attack's CRIT Rate is increased by 16%.",
+            "DescriptionCN": "超导反应造成的伤害提升80%，星超导反应造成的伤害提升40%；装备者攻击受到超导或星超导反应影响的敌人时，本次攻击的暴击率提高16%。",
+            "DescriptionJP": "超電導反応によるダメージ+80%、星電導反応によるダメージ+40%。装備者が超電導または星電導反応の影響を受けた敵を攻撃する時、その攻撃の会心率+16%。"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Iridescence That Ceased Amidst Glory",
+            "CNname": "止于荣礼的缎彩",
+            "JAname": "栄光の儀に留まる色彩",
+            "DescriptionEN": "It was a flower made of silk, gifted to her by a friend whose hands were as cold as ice.",
+            "DescriptionCN": "那是她从有着冰冷双手的友人手中取得，作为礼物的缎带之花。",
+            "DescriptionJP": "それは彼女が氷のように冷たい手を持つ友人から贈られた、フラワーリボンである。",
+            "imageurl": "images/artifact/15046-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Sharpness That Ceased Upon Wondrous Creation",
+            "CNname": "止于妙想成型的锋毫",
+            "JAname": "創造に留まる鋒鋩",
+            "DescriptionEN": "It was a feathered quill given to her followers, once used to pen the most absurd of dreams.",
+            "DescriptionCN": "那是她赠予跟随自己者，一度书写荒诞之梦的羽笔。",
+            "DescriptionJP": "それは彼女が自身の随行者に贈った、かつて荒唐無稽な夢を綴った羽根ペンである。",
+            "imageurl": "images/artifact/15046-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "Moment That Ceased Upon Waking From Grand Dreams",
+            "CNname": "止于宏伟梦醒的时刻",
+            "JAname": "偉大なる夢の目醒めに留まる刻",
+            "DescriptionEN": "It was a fleeting moment she gave a certain silent alchemist to remind him of every item on his schedule.",
+            "DescriptionCN": "那是她赠予那缄默的炼金术士，提醒一切日程的时刻。",
+            "DescriptionJP": "それは彼女が寡黙な錬金術師に贈った、あらゆる予定を知らせる時計である。",
+            "imageurl": "images/artifact/15046-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Ovations That Ceased Upon Festivity",
+            "CNname": "止于祝庆的喝礼",
+            "JAname": "祝典に留まる喝采",
+            "DescriptionEN": "It was a goblet of wine she had accepted in celebration from the hands of a colleague.",
+            "DescriptionCN": "那是她从自己的同僚手中取得，作为庆礼的漫酒之杯。",
+            "DescriptionJP": "それは彼女が自身の同僚から贈られた、祝いの品としての酒杯である。",
+            "imageurl": "images/artifact/15046-ring.webp"
+        },
+        "dress": {
+            "ENname": "Pendulum That Ceased Amidst a Great Fall",
+            "CNname": "止于阔步跌坠的灵摆",
+            "JAname": "墜落に留まる振り子",
+            "DescriptionEN": "It was a delicate trinket awarded to her in praise by the hand of her only master.",
+            "DescriptionCN": "那是她从自己唯一的主人那里取得，作为嘉奖的饰品。",
+            "DescriptionJP": "それは彼女が自身の唯一の主から授かった、褒美としての装飾品である。",
+            "imageurl": "images/artifact/15046-dress.webp"
+        }
+    }
+}

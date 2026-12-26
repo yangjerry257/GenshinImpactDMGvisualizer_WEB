@@ -1,5 +1,7 @@
 # GenshinImpactDMGvisualizer_WEB
 
+[本地更新说明、完整新增清单和运行方法](UPDATE.md) · `python run_local.py --open`
+
 ![](https://yunlu18.net/wp-content/uploads/2021/05/captureganyu0.9-2000x766.png)
 
 Genshin Damage Calculator & Visualizer

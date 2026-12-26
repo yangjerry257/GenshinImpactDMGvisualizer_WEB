@@ -125,6 +125,20 @@
             "base_attack": 251.137289,
             "base_defense": 737.8121852,
             "rock_add_hurt": 0.288
+        },
+        {
+            "level": "95",
+            "base_hp": 15216.74988,
+            "base_attack": 279.388484,
+            "base_defense": 764.003376,
+            "rock_add_hurt": 0.288
+        },
+        {
+            "level": "100",
+            "base_hp": 15739.550568,
+            "base_attack": 307.639679,
+            "base_defense": 790.2519936,
+            "rock_add_hurt": 0.288
         }
     ],
     "talentdata": [

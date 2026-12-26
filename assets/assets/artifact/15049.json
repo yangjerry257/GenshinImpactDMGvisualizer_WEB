@@ -1,0 +1,70 @@
+{
+    "id": "15049",
+    "ENname": "Epochal Advent",
+    "CNname": "肇史之遗",
+    "JAname": "創始の遺物",
+    "imageurl": "images/artifact/15049.webp",
+    "level": [
+        4,
+        5
+    ],
+    "skill": {
+        "2": {
+            "DescriptionEN": "ATK +18%.",
+            "DescriptionCN": "攻击力提高18%。",
+            "DescriptionJP": "攻撃力+18%。"
+        },
+        "4": {
+            "DescriptionEN": "The equipping character gains 1 Starspark when they use an Elemental Skill, Elemental Burst, or perform a Normal Attack. Up to 2 Starsparks can be held at once. The equipping character gains Undying Radiance while holding at least 1 Starspark. This effect increases the CRIT Rate of their Cryo DMG by 20%, with an additional 20% CRIT Rate if that DMG is Stellar Glimmer reaction DMG. The equipping character loses 1 Starspark every 3s while on the field. Undying Radiance ends when all Starsparks are extinguished.",
+            "DescriptionCN": "装备者施放元素战技、元素爆发或进行普通攻击时，将获得一枚「星火」，至多持有两枚。持有「星火」时，装备者获得「不灭明光」：造成的冰元素伤害的暴击率提升20%，若该伤害为星烁反应伤害，则暴击率额外提升20%。装备者处于场上时，每3秒将会移除一枚「星火」；「星火」全部熄灭后，将移除「不灭明光」。",
+            "DescriptionJP": "装備者が元素スキル、元素爆発を発動した時、または通常攻撃を行った時、「星火」を1点獲得する。これは最大2点まで所持できる。「星火」を所持している時、装備者は「不滅の光」を獲得し、与える氷元素ダメージの会心率+20%。このダメージが星反応ダメージであった場合、会心率が追加で+20%。装備者がフィールド上にいる時、3秒ごとに「星火」は1点クリアされる。「星火」がすべて消えると、「不滅の光」もクリアされる。"
+        }
+    },
+    "suit": {
+        "bracer": {
+            "ENname": "Blossom of Grace",
+            "CNname": "恩典之华",
+            "JAname": "恩寵の華",
+            "DescriptionEN": "The flower that ever blooms signifies prosperity assured, proof of the unreserved love that the heavens hold for the earth.",
+            "DescriptionCN": "永不凋谢的花朵象征着既定的繁荣，也证明了高天对大地毫无保留的爱。",
+            "DescriptionJP": "永遠に枯れることのない花は約束された繁栄を象徴し、高天が大地に注ぐ惜しみない愛の証でもある。",
+            "imageurl": "images/artifact/15049-bracer.webp"
+        },
+        "necklace": {
+            "ENname": "Pinion of Ordained Duty",
+            "CNname": "承命之翎",
+            "JAname": "承命の羽",
+            "DescriptionEN": "This never-fading feather represents fealty to the heavens — the greatest reward for loyalty is loyalty itself.",
+            "DescriptionCN": "永不褪色的翎羽象征着对高天的忠诚，而对忠诚最好的回报便是忠诚本身。",
+            "DescriptionJP": "色褪せることのない羽は高天への忠誠を象徴する。そして忠誠に対する最良の報いとは、忠誠そのものである。",
+            "imageurl": "images/artifact/15049-necklace.webp"
+        },
+        "shoes": {
+            "ENname": "Sundial of the Everfaithful",
+            "CNname": "含信之晷",
+            "JAname": "信仰の日時計",
+            "DescriptionEN": "The unceasing timepiece is the emblem of unwavering faith. There is no price too high for \"eternity\" to be preserved.",
+            "DescriptionCN": "永不停滞的时晷象征着坚定的信仰，为了守护「永恒」可以付出任何代价。",
+            "DescriptionJP": "決して止まることのない日時計は揺るぎない信仰の象徴であり、「永遠」を守るためならば、いかなる代償も厭わない。",
+            "imageurl": "images/artifact/15049-shoes.webp"
+        },
+        "ring": {
+            "ENname": "Chalice of Steadfastness",
+            "CNname": "坚贞之盏",
+            "JAname": "貞節の杯",
+            "DescriptionEN": "A chalice brimming with tears, each a testament to steadfastness, symbolizing undying allegiance. You must love all more than you love any one person.",
+            "DescriptionCN": "盛满坚忍泪滴的杯盏象征着不渝的忠贞，你必要爱所有人超过任何一人。",
+            "DescriptionJP": "堅忍の涙をなみなみと湛えた杯は揺るがぬ忠誠の証。誰か一人ではなく、すべての人を愛さねばならない。",
+            "imageurl": "images/artifact/15049-ring.webp"
+        },
+        "dress": {
+            "ENname": "Crown of Righteousness",
+            "CNname": "公义之冕",
+            "JAname": "正義の冠",
+            "DescriptionEN": "This immortal crown stands for righteousness eternal. Before righteousness, yours is to obey, not to understand.",
+            "DescriptionCN": "永不朽坏的冠冕象征着永恒的公义，在公义面前需要的是服从而非理解。",
+            "DescriptionJP": "決して朽ちぬ不滅の冠は、永遠の正義を象徴する。正義の前に求められるのは、理解ではなく服従である。",
+            "imageurl": "images/artifact/15049-dress.webp"
+        }
+    }
+}

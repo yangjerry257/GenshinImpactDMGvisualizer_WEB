@@ -1,0 +1,141 @@
+{
+    "id": "14525",
+    "ENname": "Starsealed Edict",
+    "CNname": "秘星典谕",
+    "JAname": "秘星の聖典",
+    "imageurl": "images/weapon/14525.webp",
+    "type": "catalyst",
+    "rarity": 5,
+    "leveldata": [
+        {
+            "level": "1",
+            "base_attack": 44.3358,
+            "critical_hurt": 0.192
+        },
+        {
+            "level": "5",
+            "base_attack": 58.3902486,
+            "critical_hurt": 0.223104
+        },
+        {
+            "level": "10",
+            "base_attack": 75.7698822,
+            "critical_hurt": 0.261696
+        },
+        {
+            "level": "15",
+            "base_attack": 93.0165084,
+            "critical_hurt": 0.30048
+        },
+        {
+            "level": "20",
+            "base_attack": 110.174463,
+            "critical_hurt": 0.339264
+        },
+        {
+            "level": "25",
+            "base_attack": 158.3880818,
+            "critical_hurt": 0.378048
+        },
+        {
+            "level": "30",
+            "base_attack": 175.5017006,
+            "critical_hurt": 0.416832
+        },
+        {
+            "level": "35",
+            "base_attack": 192.6596552,
+            "critical_hurt": 0.455616
+        },
+        {
+            "level": "40",
+            "base_attack": 209.8176098,
+            "critical_hurt": 0.4944
+        },
+        {
+            "level": "45",
+            "base_attack": 258.1199002,
+            "critical_hurt": 0.533184
+        },
+        {
+            "level": "50",
+            "base_attack": 275.455198,
+            "critical_hurt": 0.571968
+        },
+        {
+            "level": "55",
+            "base_attack": 323.9904958,
+            "critical_hurt": 0.610752
+        },
+        {
+            "level": "60",
+            "base_attack": 341.458801,
+            "critical_hurt": 0.649536
+        },
+        {
+            "level": "65",
+            "base_attack": 390.1157778,
+            "critical_hurt": 0.68832
+        },
+        {
+            "level": "70",
+            "base_attack": 407.805762,
+            "critical_hurt": 0.726912
+        },
+        {
+            "level": "75",
+            "base_attack": 456.6844178,
+            "critical_hurt": 0.765696
+        },
+        {
+            "level": "80",
+            "base_attack": 474.5517452,
+            "critical_hurt": 0.80448
+        },
+        {
+            "level": "85",
+            "base_attack": 523.6964158,
+            "critical_hurt": 0.843264
+        },
+        {
+            "level": "90",
+            "base_attack": 541.829758,
+            "critical_hurt": 0.882048
+        }
+    ],
+    "refinement": {
+        "en": {
+            "id": 0,
+            "name": "Dawnstar's Flowing Trail",
+            "upgrade": {
+                "0": "Increases CRIT DMG by 24%. The equipping character gains the Crystal Compounding effect when they use their Elemental Skill, increasing Elemental Mastery by 48 for 20s. During this time, the equipping character gains a Law of Combustion stack when a nearby party member triggers an Elemental Reaction. Each stack increases Elemental Mastery by an additional 24. Max 3 stacks. These stacks last until Crystal Compounding ends or the equipping character uses their Elemental Skill again. Radiance: Stellar-Conduct: Each Law of Combustion stack also increases the equipping character's Stellar-Conduct CRIT DMG by 12%. These effects can be triggered even when the equipping character is off-field.",
+                "1": "Increases CRIT DMG by 30%. The equipping character gains the Crystal Compounding effect when they use their Elemental Skill, increasing Elemental Mastery by 60 for 20s. During this time, the equipping character gains a Law of Combustion stack when a nearby party member triggers an Elemental Reaction. Each stack increases Elemental Mastery by an additional 30. Max 3 stacks. These stacks last until Crystal Compounding ends or the equipping character uses their Elemental Skill again. Radiance: Stellar-Conduct: Each Law of Combustion stack also increases the equipping character's Stellar-Conduct CRIT DMG by 15%. These effects can be triggered even when the equipping character is off-field.",
+                "2": "Increases CRIT DMG by 36%. The equipping character gains the Crystal Compounding effect when they use their Elemental Skill, increasing Elemental Mastery by 72 for 20s. During this time, the equipping character gains a Law of Combustion stack when a nearby party member triggers an Elemental Reaction. Each stack increases Elemental Mastery by an additional 36. Max 3 stacks. These stacks last until Crystal Compounding ends or the equipping character uses their Elemental Skill again. Radiance: Stellar-Conduct: Each Law of Combustion stack also increases the equipping character's Stellar-Conduct CRIT DMG by 18%. These effects can be triggered even when the equipping character is off-field.",
+                "3": "Increases CRIT DMG by 42%. The equipping character gains the Crystal Compounding effect when they use their Elemental Skill, increasing Elemental Mastery by 84 for 20s. During this time, the equipping character gains a Law of Combustion stack when a nearby party member triggers an Elemental Reaction. Each stack increases Elemental Mastery by an additional 42. Max 3 stacks. These stacks last until Crystal Compounding ends or the equipping character uses their Elemental Skill again. Radiance: Stellar-Conduct: Each Law of Combustion stack also increases the equipping character's Stellar-Conduct CRIT DMG by 21%. These effects can be triggered even when the equipping character is off-field.",
+                "4": "Increases CRIT DMG by 48%. The equipping character gains the Crystal Compounding effect when they use their Elemental Skill, increasing Elemental Mastery by 96 for 20s. During this time, the equipping character gains a Law of Combustion stack when a nearby party member triggers an Elemental Reaction. Each stack increases Elemental Mastery by an additional 48. Max 3 stacks. These stacks last until Crystal Compounding ends or the equipping character uses their Elemental Skill again. Radiance: Stellar-Conduct: Each Law of Combustion stack also increases the equipping character's Stellar-Conduct CRIT DMG by 24%. These effects can be triggered even when the equipping character is off-field."
+            }
+        },
+        "chs": {
+            "id": 0,
+            "name": "辰星的流迹",
+            "upgrade": {
+                "0": "暴击伤害提升24%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升48点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升24点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。 辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升12%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "1": "暴击伤害提升30%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升60点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升30点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。 辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升15%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "2": "暴击伤害提升36%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升72点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升36点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。 辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升18%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "3": "暴击伤害提升42%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升84点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升42点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。 辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升21%。 装备者处于队伍后台时，依然能触发上述效果。",
+                "4": "暴击伤害提升48%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升96点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升48点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。 辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升24%。 装备者处于队伍后台时，依然能触发上述效果。"
+            }
+        },
+        "jp": {
+            "id": 0,
+            "name": "星々の軌跡",
+            "upgrade": {
+                "0": "会心ダメージ+24%。元素スキルを発動した時、装備者は「晶質調合」効果を獲得し、元素熟知+48、継続時間20秒。継続期間中、付近にいるチーム内キャラクターが元素反応を起こした時、装備者はさらに「炉中の法則」効果を1層獲得し、追加で元素熟知+24。この効果は最大3層まで重ね掛け可能で、「晶質調合」効果が終了するか、元素スキルを再び発動するまで継続する。 輝映・星電導：「炉中の法則」1層につき、装備者が与える星電導反応ダメージの会心ダメージが追加で+12%。 装備者が待機中でも、上記の効果を発動できる。",
+                "1": "会心ダメージ+30%。元素スキルを発動した時、装備者は「晶質調合」効果を獲得し、元素熟知+60、継続時間20秒。継続期間中、付近にいるチーム内キャラクターが元素反応を起こした時、装備者はさらに「炉中の法則」効果を1層獲得し、追加で元素熟知+30。この効果は最大3層まで重ね掛け可能で、「晶質調合」効果が終了するか、元素スキルを再び発動するまで継続する。 輝映・星電導：「炉中の法則」1層につき、装備者が与える星電導反応ダメージの会心ダメージが追加で+15%。 装備者が待機中でも、上記の効果を発動できる。",
+                "2": "会心ダメージ+36%。元素スキルを発動した時、装備者は「晶質調合」効果を獲得し、元素熟知+72、継続時間20秒。継続期間中、付近にいるチーム内キャラクターが元素反応を起こした時、装備者はさらに「炉中の法則」効果を1層獲得し、追加で元素熟知+36。この効果は最大3層まで重ね掛け可能で、「晶質調合」効果が終了するか、元素スキルを再び発動するまで継続する。 輝映・星電導：「炉中の法則」1層につき、装備者が与える星電導反応ダメージの会心ダメージが追加で+18%。 装備者が待機中でも、上記の効果を発動できる。",
+                "3": "会心ダメージ+42%。元素スキルを発動した時、装備者は「晶質調合」効果を獲得し、元素熟知+84、継続時間20秒。継続期間中、付近にいるチーム内キャラクターが元素反応を起こした時、装備者はさらに「炉中の法則」効果を1層獲得し、追加で元素熟知+42。この効果は最大3層まで重ね掛け可能で、「晶質調合」効果が終了するか、元素スキルを再び発動するまで継続する。 輝映・星電導：「炉中の法則」1層につき、装備者が与える星電導反応ダメージの会心ダメージが追加で+21%。 装備者が待機中でも、上記の効果を発動できる。",
+                "4": "会心ダメージ+48%。元素スキルを発動した時、装備者は「晶質調合」効果を獲得し、元素熟知+96、継続時間20秒。継続期間中、付近にいるチーム内キャラクターが元素反応を起こした時、装備者はさらに「炉中の法則」効果を1層獲得し、追加で元素熟知+48。この効果は最大3層まで重ね掛け可能で、「晶質調合」効果が終了するか、元素スキルを再び発動するまで継続する。 輝映・星電導：「炉中の法則」1層につき、装備者が与える星電導反応ダメージの会心ダメージが追加で+24%。 装備者が待機中でも、上記の効果を発動できる。"
+            }
+        }
+    }
+}
