@@ -494,3 +494,45 @@ function nativeReactions($){
   assert.equal(fs.readFileSync('update/bridge.js','utf8').split('active=stats;').length,2);
   console.log('11 native and bridge Bloom 1/1.15/1.20/1.35, Burning 1/1.20, Lunar isolation OK');
 }
+
+{
+  const key='月兆·初辉 / 满辉';
+  // 150 has no Moonsign. These are independent team-level inputs, not an
+  // inference from the artificial Nefer + Lauma "Nascent" script case.
+  for(const [id,field,gain] of [[119,'lunarBloomElevation',25],[130,'crystallizeElevation',25],[122,'lunarBloomElevation',15]]){
+    for(const moon of [1,2,1]){
+      const expected=moon===2?gain:0;
+      const own={'命座6':1,[key]:moon,'命座1·历览编录':2,'露米 / 露米满辉':moon===1?2:0};
+      const self=build(id,own);
+      near(self.v[field]||0,expected,'12 self '+id);
+      if(id===130)assert.equal(self.v.state.catalog,2);
+      else assert.equal(self.hits(1).filter(r=>r.name==='C6').length,1);
+      const saved=U.serialize();
+      U.restore(saved); near(self.recalc().v[field]||0,expected);
+      near(build(id,{...own,'命座6':0}).v[field]||0,0);
+      const teammate=build(150,{},ally(id,{'6命':1,'月兆':moon,'天赋1':moon===1?2:0,'1命':1,'队友防御力':2000}));
+      near(teammate.v[field]||0,id===122?0:expected,'12 ally '+id);
+      if(id===130)near(teammate.v.crystallizeFlat,2250);
+    }
+  }
+  for(const id of [122,130]){
+    let x=build(id,{'命座6':1});
+    const field=id===122?'lunarBloomElevation':'crystallizeElevation';
+    for(const m of [2,1,2]){
+      const ui=controls(x,'character');
+      assert.ok(ui.texts.some(t=>t.includes('队伍月兆等级')));
+      const menu=ui.menus.find(d=>d.items.some(o=>o.label==='满辉'));
+      menu.cb.$1(m);x=x.recalc();
+      near(x.v[field]||0,m===2?(id===122?15:25):0);
+    }
+  }
+  const pair=build(122,{'命座6':1,[key]:2},ally(119,{'月兆':2,'6命':1}));
+  near(pair.v.lunarBloomElevation,40);
+  assert.equal(pair.v.state.bloomCrit,undefined);
+  near(pair.v.lunarBloomCR,10);
+  near(pair.v.lunarBloomCD,20);
+  const pair2=build(119,{'命座6':1,[key]:2},ally(130,{'月兆':2,'6命':1}));
+  near(pair2.v.lunarBloomElevation,25);
+  near(pair2.v.crystallizeElevation,25);
+  console.log('12 Nascent/Ascendant, Lumi independence and two-source teams OK');
+}

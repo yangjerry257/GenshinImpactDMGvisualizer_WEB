@@ -837,6 +837,9 @@ const GIUpdate = (() => {
           panel.push(A.e(null,10,null));
         };
         const isTal=section==='character';
+        if(isTal&&(code===122||code===130))
+          addDrop(byName('月兆·初辉 / 满辉'),GICombat.translate('队伍月兆等级',lang),
+            [[1,GICombat.translate('初辉',lang)],[2,GICombat.translate('满辉',lang)]],100);
         switch(code){
           case 101: // Kinich
             if(isTal){
@@ -1014,7 +1017,7 @@ const GIUpdate = (() => {
               const mTxt=oMoon?.value===1?pick('初辉 (绽放可暴击)','Nascent (Bloom CRIT)','初照 (開花会心可)'):
                 oMoon?.value===2?pick('满辉 (月绽放暴率+10%/暴伤+20%)','Ascendant (LB CR+10%/CD+20%)','満照 (月開花会心+10%/+20%)'):
                 pick('未激活','Inactive','未発動');
-              addModes(oMoon,pick('奉向霜夜的明光: '+mTxt,'Light for the Frosty Night: '+mTxt,'霜夜に捧ぐ光: '+mTxt),
+              addModes(oMoon,pick('奉向霜夜的明光·队伍月兆: '+mTxt,'Light for the Frosty Night · Team Moonsign: '+mTxt,'霜夜に捧ぐ光・チームの月兆: '+mTxt),
                 [[1,pick('初辉','Nascent','初照')],[2,pick('满辉','Ascendant','満照')]],2);
             }else{
               addToggle(byName('命座2'),pick('命座2: 苍色祷歌加强 & 满辉月绽放 +40%','C2: Pale Hymn enhanced & Ascendant LB +40%','2凸: 蒼の祈り強化 & 満照月開花 +40%'));
@@ -1194,7 +1197,7 @@ const GIUpdate = (() => {
               const o4=byName('命座4');
               addModes(o4,pick('命座4: 防御力 +'+((o4?.value||0)*25)+'%','C4: DEF +'+((o4?.value||0)*25)+'%','4凸: 防御力 +'+((o4?.value||0)*25)+'%'),
                 [[1,pick('月笼谐奏','Moondrift','月籠共鳴')],[2,pick('前台叠加','On-field','出場中')]],2);
-              addToggle(byName('命座6'),pick('命座6: 历览编录强化至150% & 月结晶擢升 +25%','C6: Catalog ×150% & Lunar-Crystallize elevation +25%','6凸: 記録150%化 & 月結晶引き上げ +25%'));
+              addToggle(byName('命座6'),pick('命座6: 历览编录强化至150% & 满辉月结晶擢升 +25%','C6: Catalog ×150% & Ascendant Lunar-Crystallize elevation +25%','6凸: 記録150%化 & 満照時に月結晶引き上げ +25%'));
             }
             break;
           case 131: // Nicole

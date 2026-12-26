@@ -238,7 +238,8 @@ const GICombat = (() => {
         if(a1&&s.veils>=(s.c2?5:3))add('em',s.c2?200:100);
         if(on('命座4'))add('dendroShred',20);
         s.c6=on('命座6');
-        if(s.c6)add('lunarBloomElevation',15);
+        s.moon=choose('月兆·初辉 / 满辉',2,1,1);
+        if(s.c6&&s.moon===2)add('lunarBloomElevation',15);
         break;
       case 123:
         s.hex=on('魔导·秘仪');
@@ -330,7 +331,8 @@ const GICombat = (() => {
         s.c2=on('命座2');
         if(s.c2)add('cd',40);
         add('def',25*choose('命座4',2));
-        if(s.c6)add('crystallizeElevation',25);
+        s.moon=choose('月兆·初辉 / 满辉',2,1,1);
+        if(s.c6&&s.moon===2)add('crystallizeElevation',25);
         break;
       case 131:
         s.gift=choose('虚己之赐 / 圣祝之引',a4?2:1);

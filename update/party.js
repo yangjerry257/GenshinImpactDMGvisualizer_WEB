@@ -283,7 +283,7 @@ const GIParty = (() => {
           if(tQ){add('bloomFlat',n*5);add('lunarBloomFlat',n*4);}
           if(moon===2)add('lunarBloom',40);
         }
-        if(c6)add('lunarBloomElevation',25);
+        if(c6&&moon===2)add('lunarBloomElevation',25);
         break;
       }
       case 120:
@@ -371,7 +371,7 @@ const GIParty = (() => {
         }
         if(c2&&(el==='geo'||el==='hydro'))add('cd',40);
         if(c4)add('def',25);
-        if(c6)add('crystallizeElevation',25);
+        if(c6&&choose('月兆',2,1,1)===2)add('crystallizeElevation',25);
         break;
       }
       case 131:{
@@ -586,12 +586,12 @@ const GIParty = (() => {
       {key:'战技',tag:'战技'},
       lvDrop('队友战技等级','战技等级'),
       {key:'天赋',tag:'天赋'},
-      {key:'月兆',mode:1,tag:'天赋·初辉',extra:'绽放可暴击'},
-      {key:'月兆',mode:2,tag:'天赋·满辉'},
+      {key:'月兆',mode:1,tag:'队伍月兆·初辉',extra:'绽放可暴击'},
+      {key:'月兆',mode:2,tag:'队伍月兆·满辉'},
       {key:'爆发',tag:'爆发'},
       lvDrop('队友爆发等级','爆发等级'),
       {key:'2命',tag:'2命',probeWith:{'爆发':1,'月兆':2}},
-      {key:'6命',tag:'6命'}
+      {key:'6命',tag:'6命',fallback:'满辉时月绽放擢升 +25%'}
     ],sliders:[emSlider(1000,anyOn('天赋','爆发','2命'))]},
     120:{controls:[
       {key:'天赋',tag:'天赋'},
@@ -659,7 +659,8 @@ const GIParty = (() => {
       {drop:'层数',label:'消耗层数',items:[[0,'0'],[2,'2']],init:2,width:48,showWhen:s=>s['1命']&&s['6命']},
       {key:'2命',tag:'2命',fallback:'岩/水暴伤 +40%'},
       {key:'4命',tag:'4命'},
-      {key:'6命',tag:'6命'}
+      {key:'6命',tag:'6命',fallback:'满辉时月结晶擢升 +25%'},
+      {drop:'月兆',label:'队伍月兆等级',items:[[1,'初辉'],[2,'满辉']],init:1,width:100,showWhen:anyOn('6命')}
     ],sliders:[defSlider(2000,anyOn('天赋2','天赋3','1命'))]},
     131:{controls:[
       {key:'战技',mode:1,tag:'战技·虚己之赐'},
