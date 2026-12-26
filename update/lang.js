@@ -1,6 +1,14 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '本人触发冰反应':['Receiver triggers Cryo reaction','受け手が氷反応を発動'],
+  '本人触发冰反应·8秒':['Receiver triggers Cryo reaction · 8s','受け手の氷反応・8秒'],
+  '触发冰反应后加攻':['ATK after Cryo reaction','氷反応後に攻撃力アップ'],
+  '需要奇谋状态':['Requires Stratagem','奇謀状態が必要'],
+  '破邪之刃追加攻击':['Evilbane Blade follow-up','破邪の刃の追加攻撃'],
+  '破邪之刃追加攻击·8秒':['Evilbane Blade follow-up · 8s','破邪の刃の追加攻撃・8秒'],
+  '追加攻击后加精通':['EM after follow-up','追加攻撃後に熟知アップ'],
+  '需要2命':['Requires C2','2凸が必要'],
   '栗烈寒星存在':['Frost Star present','栗烈寒星あり'],
   '凝冰之刃':['Ice blades','凝氷の刃'],
   '冰凝冷却中':['Frostbound on cooldown','氷凝クールタイム中'],

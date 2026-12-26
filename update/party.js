@@ -11,7 +11,7 @@ const GIParty = (() => {
       'polestar','moonsign',
       95,97,99,100,101,103,105,106,107,
       -1,-2,108,109,110,112,113,
-      116,119,120,121,122,123,124,125,126,127,128,130,131,132,
+      116,119,120,121,122,123,124,125,126,127,128,129,130,131,132,
       133,136,137,140,143,147,148,149,150
     ]],
     ['weapon',[11516,11518,12517,13514,13515,14517,14520,14523,14524,15437,15516]]
@@ -50,6 +50,7 @@ const GIParty = (() => {
     126:['天赋/2命','月结晶','Talent/C2','Lunar-Crystallize','天賦/2凸','月結晶'],
     127:['爆发/命座','岩伤/月结晶','Burst/Cons','Geo/Lunar-Crystallize','爆発/命ノ星座','岩/月結晶'],
     128:['4命','风伤/扩散元素','C4','Anemo/Swirl El','4凸','風/拡散元素'],
+    129:['天赋/2命','攻击力/精通','Talent/C2','ATK/EM','天賦/2凸','攻撃力/熟知'],
     130:['天赋/命座','岩抗性/月结晶','Talent/Cons','Geo RES/Lunar-Crystallize','天賦/命ノ星座','岩耐性低下/月結晶'],
     131:['战技/爆发','攻击力/投影/抗性','Skill/Burst','ATK/Projection/RES','スキル/爆発','攻撃力/投影/耐性低下'],
     132:['天赋/6命','增伤/攻击力','Talent/C6','DMG/ATK','天賦/6凸','ダメージ/攻撃力'],
@@ -69,7 +70,7 @@ const GIParty = (() => {
     '-1':'pyro','-2':'cryo',95:'hydro',97:'electro',99:'dendro',100:'geo',101:'dendro',
     103:'geo',105:'electro',106:'pyro',107:'cryo',108:'anemo',109:'anemo',110:'electro',
     112:'cryo',113:'anemo',116:'electro',119:'dendro',120:'electro',121:'hydro',122:'dendro',
-    123:'pyro',124:'anemo',125:'hydro',126:'geo',127:'geo',128:'anemo',130:'geo',131:'pyro',
+    123:'pyro',124:'anemo',125:'hydro',126:'geo',127:'geo',128:'anemo',129:'cryo',130:'geo',131:'pyro',
     132:'anemo',133:'cryo',136:'electro',137:'electro',140:'hydro',143:'anemo',147:'electro',
     148:'pyro',149:'cryo',150:'cryo'
   };
@@ -397,6 +398,13 @@ const GIParty = (() => {
           if(el2)add(el2,20);
         }
         break;
+      case 129:{
+        const stratagem=on('奇谋状态'), cryo=on('本人触发冰反应');
+        const c2=on('2命'), blade=on('破邪之刃追加攻击');
+        if(stratagem&&cryo)add('atk',15);
+        if(c2&&blade)add('em',200);
+        break;
+      }
       case 130:{
         const t1=choose('天赋1',2), t2=on('天赋2'), t3=on('天赋3'), c1=on('1命'), c2=on('2命'), c4=on('4命'), c6=on('6命');
         if(t2||t3||c1)n=def(2000);
@@ -709,6 +717,12 @@ const GIParty = (() => {
       {key:'4命',tag:'4命'},
       {drop:'扩散元素 1火 2水 3雷 4冰',label:'扩散元素',init:0,width:76,
         items:[[0,'无'],[1,'火'],[2,'水'],[3,'雷'],[4,'冰']]}
+    ]},
+    129:{controls:[
+      {key:'奇谋状态',tag:'奇谋状态',fallback:'触发冰反应后加攻'},
+      {key:'本人触发冰反应',tag:'本人触发冰反应·8秒',fallback:'需要奇谋状态'},
+      {key:'2命',tag:'2命',fallback:'追加攻击后加精通'},
+      {key:'破邪之刃追加攻击',tag:'破邪之刃追加攻击·8秒',fallback:'需要2命'}
     ]},
     130:{controls:[
       {key:'天赋1',mode:1,tag:'天赋1'},

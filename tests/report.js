@@ -858,3 +858,36 @@ function switchTo(x,code,element){
   }
   console.log('17 Travelers: 250.5 + 260.02/282.8, no double infusion, 2 Chill per pair and three totals OK');
 }
+
+{
+  const cfg={'奇谋状态':1,'本人触发冰反应':1,'2命':1,'破邪之刃追加攻击':1};
+  const party=opt=>build(143,{},ally(129,opt));
+  const both=party(cfg);
+  near(both.v.atk,15,'18 Lohen trigger');near(both.v.em,200);
+  for(const stance of [0,1])for(const cryo of [0,1])for(const c2 of [0,1])for(const follow of [0,1]){
+    const opts={'奇谋状态':stance,'本人触发冰反应':cryo,'2命':c2,'破邪之刃追加攻击':follow};
+    const x=party(opts);
+    near(x.v.atk,stance&&cryo?15:0);
+    near(x.v.em,c2&&follow?200:0);
+    const self=build(129,{'奇谋状态':stance,'队友触发冰反应':cryo,'命座2':c2},ally(129,cfg));
+    near(self.v.atk,stance&&cryo?15:0);
+    near(self.v.em,0);
+    assert.ok(!controls(self,'party').buttons.some(b=>b.label.startsWith('洛恩(')));
+  }
+  const combo=build(143,{},{...ally(129,cfg),...ally(108,{'4命':1})});
+  near(combo.v.em,260);
+  let x=party(cfg);
+  const save=U.serialize(); U.restore(save);
+  x=x.recalc();near(x.v.em,200);near(x.v.atk,15);
+  for(const [lang,key] of [['zh',/洛恩/],['en',/Lohen/],['ja',/破邪/]]){
+    assert.ok(controls(x,'party',lang).buttons.some(b=>key.test(b.label)&&b.label.includes('8')));
+  }
+  x=controls(x,'party').get(/洛恩.*本人触发冰反应/).tap();
+  near(x.v.atk,0);near(x.v.em,200);
+  x=controls(x,'party').get(/洛恩.*破邪之刃追加攻击/).tap();
+  near(x.v.em,0);
+  x=party(cfg);
+  near(switchTo(x,129,'cryo').em,0);
+  near(switchTo(x,143,'anemo').em,0);
+  console.log('18 Lohen 16 combinations, trigger recipient +15%, independent C2 +200 and self exclusion OK');
+}

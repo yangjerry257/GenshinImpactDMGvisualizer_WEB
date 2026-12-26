@@ -75,7 +75,7 @@ const GIUpdate = (() => {
   // Simulated triggers belong to the current build. Explicit restores below
   // are authoritative, even when the save selects another character.
   const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
-    '10000005-2','10000007-2']);
+    '10000005-2','10000007-2','party:10000129']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -1217,7 +1217,10 @@ const GIUpdate = (() => {
               const rMax=active.state.rivalryCap;
               addSlider(oR,pick('奇兵诡出: 争胜 '+Math.min(oR?.value||0,rMax)+' / '+rMax,'Unforeseen Strike: Rivalry '+Math.min(oR?.value||0,rMax)+' / '+rMax,'奇兵詭出: 争勝 '+Math.min(oR?.value||0,rMax)+' / '+rMax),
                 pick('争胜','Rivalry','争勝'),(oR?.value||0)>0,rMax);
-              addToggle(byName('队友触发冰反应'),pick('戏言的杰作: 攻击力 +15%','Flippant Masterpiece: ATK +15%','秀逸なる戯言: 攻撃力 +15%'));
+              addToggle(byName('奇谋状态'),GICombat.translate('奇谋状态',lang));
+              addToggle(byName('队友触发冰反应'),pick('戏言的杰作: 奇谋中队友触发冰反应，攻击力 +15%（8秒）',
+                'Ally Cryo reaction during Stratagem: ATK +15% (8s)',
+                '奇謀中に味方が氷反応: 攻撃力 +15%（8秒）'));
               addToggle(byName('魔导·秘仪'),pick('魔导·秘仪: 镂骨彻心命中或施放爆发时争胜≥'+rMax/2+'，普攻/重击 +40% (6秒)',
                 'Hexerei: Special Skill hit or Burst cast at ≥'+rMax/2+' Rivalry, NA/CA +40% (6s)',
                 '魔導: 特殊戦技命中・爆発発動時の争勝≥'+rMax/2+'、通常/重撃 +40% (6秒)'));
@@ -1225,7 +1228,6 @@ const GIUpdate = (() => {
               addToggle(byName('命座1'),pick('命座1: 争胜上限提升至 300','C1: Rivalry cap raised to 300','1凸: 争勝上限 300'));
               addToggle(byName('命座2'),pick('命座2: 破邪之刃 500%攻击力冰元素伤害','C2: Evilbane Blade 500% ATK Cryo DMG','2凸: 破邪の刃 500%攻撃力氷ダメージ'));
               addToggle(byName('命座4'),pick('命座4: 奇谋中爆发按争胜满额计算','C4: Burst at full Rivalry during Stratagem','4凸: 奇謀中の爆発は争勝最大で計算')+' ('+active.state.rivalryCap+')');
-              addToggle(byName('奇谋状态'),pick('命座4: 奇谋状态','C4: Stratagem active','4凸: 奇謀状態'));
               addToggle(byName('命座6'),pick('命座6: 镂骨彻心&爆发 暴击伤害 +175%','C6: Special Skill & Burst CRIT DMG +175%','6凸: 特殊戦技&爆発 会心ダメージ +175%'));
             }
             break;

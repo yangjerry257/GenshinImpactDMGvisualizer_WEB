@@ -326,8 +326,9 @@ const GICombat = (() => {
         s.c6=on('命座6');
         s.rivalryCap=s.c1?300:100;
         s.rivalry=choose('争胜',s.rivalryCap);
-        s.fullBurst=s.c4&&choose('奇谋状态',1,1);
-        if(a4)add('atk',15*on('队友触发冰反应'));
+        s.stratagem=choose('奇谋状态',1,1);
+        s.fullBurst=s.c4&&s.stratagem;
+        if(a4&&on('队友触发冰反应')&&s.stratagem)add('atk',15);
         if(on('魔导·秘仪')&&s.rivalry>=s.rivalryCap/2)add('normal charged',40);
         break;
       case 130:
