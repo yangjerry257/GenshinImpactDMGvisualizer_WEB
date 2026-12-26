@@ -1,6 +1,15 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '振铃鼓舞':['Bell buff','振鈴の鼓舞'],
+  '根据攻击力提供增伤':['DMG based on ATK','攻撃力に応じてダメージアップ'],
+  '魔导·秘仪·5秒':['Hexerei · 5s','魔導・秘儀・5秒'],
+  '受益者为魔导角色':['Recipient is Hexerei','対象は魔導キャラ'],
+  '仅魔导角色生效':['Hexerei characters only','魔導キャラのみ有効'],
+  '振铃期间的反应':['Reaction during bell buff','鼓舞中の反応'],
+  '其他反应':['Other reaction','その他の反応'],
+  '振铃中魔导角色扩散或星扩散后攻击力 +30%':['Bell + Hexerei: Swirl or Stellar Swirl grants +30% ATK','鼓舞中の魔導キャラは拡散か星拡散後に攻撃力 +30%'],
+  '振铃鼓舞下魔导队友触发反应':['Buffed Hexerei ally triggers a reaction','鼓舞中の魔導の味方が反応を発動'],
   '猎者之准·一层':['Hunter buff · 1 stack','狩人の強化・1層'],
   '仅前台生效':['On-field only','出場中のみ有効'],
   '保留层数，仅前台生效':['Keep stacks, active on-field only','層数を保持、出場中のみ有効'],

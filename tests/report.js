@@ -967,3 +967,35 @@ function switchTo(x,code,element){
   near(switchTo(stack,133,'cryo').atk,0);
   console.log('20 Alyosha 21.2/42.4 ATK, 0/100 EM, 20/40 Stellarconduct while on-field, Electro palette OK');
 }
+
+{
+  const src=(rx,bell=1,rite=1,hex=1)=>ally(132,{'天赋':bell,'魔导·秘仪':rite,
+    '受益者为魔导角色':hex,'振铃期间的反应':rx,'队友攻击力':2500});
+  for(const rx of [2,3,0,1])for(const bell of [1,0])for(const rite of [1,0])for(const hex of [1,0]){
+    const x=build(hex?128:143,{},src(rx,bell,rite,hex));
+    const valid=rx>=2&&bell&&rite&&hex;
+    near(x.v.atk,valid?30:0,'21 recipient');
+    for(const k of ['normal','charged','plunge','skill','burst'])near(x.v[k]||0,bell?12.5:0);
+    const saved=U.serialize();U.restore(saved);near(x.recalc().v.atk,x.v.atk);
+  }
+  near(build(143,{},ally(132,{'天赋':1,'魔导·秘仪':1,'振铃期间的反应':2})).v.atk,0);
+  near(build(128,{},ally(132,{'天赋':1,'6命':1})).v.flatAtk,350);
+  near(build(128,{},{...src(3),...ally(129,{'奇谋状态':1,'本人触发冰反应':1})}).v.atk,45);
+  let x=build(128,{},src(2));
+  for(const [lang,rx] of [['zh',/布伦妮.*魔导·秘仪/],['en',/Prune.*Hexerei.*5s/],['ja',/プルーネ.*魔導・秘儀/]])
+    assert.match(controls(x,'party',lang).get(rx).label,/30%/);
+  x=controls(x,'party').get(/布伦妮.*受益者/).tap();
+  near(x.v.atk,0);near(x.v.normal,12.5);
+  x=controls(x,'party').get(/布伦妮.*受益者/).tap();
+  near(x.v.atk,30);
+  near(switchTo(x,132,'anemo').atk,0);
+  near(switchTo(x,128,'anemo').atk,0);
+  const ch=JSON.parse(fs.readFileSync('assets/assets/character/10000132.json','utf8'));
+  for(const active of [0,1]){
+    const s={level:90,levels:[10,10,10],cons:0}, gains={};
+    C.configure(ch,s,(k,max,init=0)=>({'魔导·秘仪':1,'振铃鼓舞下魔导队友触发反应':active})[k]??init,
+      (k,n)=>gains[k]=(gains[k]||0)+n);
+    near(gains.atk||0,60*active,'21 owner only');
+  }
+  console.log('21 Prune 32 combinations, eligible Swirl/Stellar Swirl +30%, owner +60%, previous bell and C6 OK');
+}

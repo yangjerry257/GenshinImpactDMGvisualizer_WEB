@@ -357,6 +357,8 @@ const GICombat = (() => {
         break;
       case 132:
         if(a1)s.convert=conversion();
+        // The owner receives the separate 60% effect, never the ally's 30%.
+        if(on('魔导·秘仪')&&on('振铃鼓舞下魔导队友触发反应'))add('atk',60);
         if(cons>=2&&on('寻猎魔女'))add('atk',10+5*choose('寻猎命中',6));
         if(cons>=6)add('flatAtk',350*on('命座6·触发反应'));
         break;

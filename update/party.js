@@ -451,10 +451,14 @@ const GIParty = (() => {
         if(c6&&mode===2)add('ignoreDef',40);
         break;
       }
-      case 132:
-        if(on('天赋'))add('normal charged plunge skill burst',Math.min(50,Math.max(0,atk(2500)-2000)*.025));
+      case 132:{
+        const bell=on('天赋'), rite=on('魔导·秘仪'), hex=on('受益者为魔导角色');
+        const reaction=choose('振铃期间的反应',3);
+        if(bell)add('normal charged plunge skill burst',Math.min(50,Math.max(0,atk(2500)-2000)*.025));
+        if(bell&&rite&&hex&&(reaction===2||reaction===3))add('atk',30);
         if(on('6命'))add('flatAtk',350);
         break;
+      }
       case 133:
         if(on('天赋'))add('stellarBase',Math.min(14,atk(2000)*.007));
         if(on('1命'))add('stellar',30);
@@ -762,7 +766,11 @@ const GIParty = (() => {
       {key:'6命·全队升变',tag:'6命·全队升变',autoOn:'6命',detail:'将虚己之赐升为圣祝之引'}
     ],sliders:[atkSlider(2500,anyOn('战技','魔导·秘仪','4命'))]},
     132:{controls:[
-      {key:'天赋',tag:'天赋'},
+      {key:'天赋',tag:'振铃鼓舞',fallback:'根据攻击力提供增伤'},
+      {key:'魔导·秘仪',tag:'魔导·秘仪·5秒',fallback:'振铃中魔导角色扩散或星扩散后攻击力 +30%'},
+      {key:'受益者为魔导角色',tag:'受益者为魔导角色',fallback:'仅魔导角色生效'},
+      {drop:'振铃期间的反应',label:'振铃期间的反应',init:0,width:130,
+        items:[[0,'无'],[1,'其他反应'],[2,'扩散'],[3,'星扩散']]},
       {key:'6命',tag:'6命'}
     ],sliders:[atkSlider(2500,anyOn('天赋'))]},
     133:{controls:[
