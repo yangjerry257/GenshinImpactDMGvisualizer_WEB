@@ -125,3 +125,37 @@ const delta=(row,a,b)=>a.damage(row)[0]-b.damage(row)[0];
   }
   console.log('03 consumed stacks, caps, ordinary/hammer, old and new saves OK');
 }
+
+{
+  for(const self of [true,false]){
+    const make=ranks=>{
+      const keys=Object.fromEntries(ranks.map(i=>[self?'命座'+i:i+'命',1]));
+      return self?build(125,keys):build(126,{},ally(125,keys));
+    };
+    for(const [i,expected] of [0,1.5,8.5,10,11.5,13,20].entries()){
+      const x=make(Array.from({length:i},(_,n)=>n+1));
+      near(x.v.lunarElevation||0,expected,'04 C'+i);
+      assert.deepEqual(x.v.state.levels,[10,10,10]);
+      for(const row of [parts[0],parts[1],direct('lunarBloom','dendro')]){
+        const base=C.reaction(row,{...x.v,lunarElevation:0},x.$);
+        x.damage(row).forEach((a,k)=>near(a,base[k]*(1+expected/100)));
+      }
+      const saved=U.serialize();
+      U.restore(saved);
+      near(x.recalc().v.lunarElevation||0,expected);
+    }
+    for(const rank of [3,5]){
+      near(make([rank]).v.lunarElevation,1.5);
+      near(make([]).v.lunarElevation||0,0);
+      near(make([rank]).v.lunarElevation,1.5);
+    }
+  }
+  const x=build(125,{'命座3':1,'命座5':1},ally(125,{'3命':1,'5命':1}),{},{},6);
+  near(x.v.lunarElevation,3);
+  x.m.q=()=>{};
+  assert.equal(U.importTalents(x.m),true);
+  assert.deepEqual(x.recalc().v.state.levels,[10,13,13]);
+  assert.deepEqual(x.recalc().v.state.levels,[10,13,13]);
+  near(x.recalc().v.lunarElevation,3);
+  console.log('04 elevations C0-C6, split toggles and imported talents OK');
+}

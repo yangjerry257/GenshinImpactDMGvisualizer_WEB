@@ -269,8 +269,10 @@ const GICombat = (() => {
         const mb=choose('命座2·月曜类型',3);
         s.moonBuff=s.gleam?mb:0;
         if(s.gleam){add('hp',40);add('lunarElevation',7);}
+        if(on('命座3'))add('lunarElevation',1.5);
         s.interference=on('命座4');
         if(s.interference)add('lunarElevation',1.5);
+        if(on('命座5'))add('lunarElevation',1.5);
         const c6=choose('命座6',3);
         if(c6){
           add('lunarElevation',7);

@@ -1089,7 +1089,9 @@ const GIUpdate = (() => {
               ),t.p),B.aK,10,10);
               panel.push(A.u(A.a([c2Chip,A.e(null,10,null),mbRow],t.p),B.e,B.h,B.d));
               panel.push(A.e(null,10,null));
+              addToggle(byName('命座3'),pick('命座3: 月曜擢升 +1.5%','C3: Lunar elevation +1.5%','3凸: 月反応引き上げ +1.5%'));
               addToggle(byName('命座4'),pick('命座4: 引力干涉强化 & 月曜擢升 +1.5%','C4: Interference bonus & Lunar elevation +1.5%','4凸: 引力干渉強化 & 月反応引き上げ +1.5%'));
+              addToggle(byName('命座5'),pick('命座5: 月曜擢升 +1.5%','C5: Lunar elevation +1.5%','5凸: 月反応引き上げ +1.5%'));
               const o6=byName('命座6');
               const c6Lbl=['','水&雷暴伤+80%','水&草暴伤+80%','水&岩暴伤+80%'][o6?.value||0]||'';
               const c6En=['','Hydro/Electro CD+80%','Hydro/Dendro CD+80%','Hydro/Geo CD+80%'][o6?.value||0]||'';

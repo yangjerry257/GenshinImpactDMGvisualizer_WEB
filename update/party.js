@@ -325,7 +325,9 @@ const GIParty = (() => {
         let elev=0;
         if(c1)elev+=1.5;
         if(c2)elev+=7;
+        if(on('3命'))elev+=1.5;
         if(c4)elev+=1.5;
+        if(on('5命'))elev+=1.5;
         if(c6)elev+=7;
         if(elev)add('lunarElevation',elev);
         if(c2||c6)k=choose('月曜类型',3,1,1);
@@ -620,7 +622,9 @@ const GIParty = (() => {
       {key:'2命',tag:'2命'},
       {drop:'月曜类型',label:'月曜类型',init:1,width:92,
         items:[[1,'月感电'],[2,'月绽放'],[3,'月结晶']]},
+      {key:'3命',tag:'3命'},
       {key:'4命',tag:'4命'},
+      {key:'5命',tag:'5命'},
       {key:'6命',tag:'6命'}
     ],sliders:[hpSlider(500,anyOn('天赋','2命'))]},
     126:{controls:[
