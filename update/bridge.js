@@ -75,7 +75,8 @@ const GIUpdate = (() => {
   // Simulated triggers belong to the current build. Explicit restores below
   // are authoritative, even when the save selects another character.
   const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
-    '10000005-2','10000007-2','party:10000129','party:10000120','party:10000148','party:10000132']);
+    '10000005-2','10000007-2','party:10000129','party:10000120','party:10000148','party:10000132',
+    'party:10000127','party:10000137','party:10000140','10000140']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -227,7 +228,10 @@ const GIUpdate = (() => {
       $.ap+=em; $.bj3+=em;
       gain('em',em);
     }
-    if(s.command)v.electroFlat=(v.electroFlat||0)+s.command*$.bo;
+    if(s.command){
+      const n=s.command*$.bo;
+      v.electroFlat=(v.electroFlat||0)+n;gain('electroFlat',n);
+    }
     if(s.commandStarSuper){
       const n=s.commandStarSuper*$.bo;
       v.starSuperElectroFlat=(v.starSuperElectroFlat||0)+n;
@@ -251,7 +255,19 @@ const GIUpdate = (() => {
         gain(k,n);
       }
     }
-    if(s.songGeo)v.geoFlat=(v.geoFlat||0)+s.songGeo*$.ap;
+    if(s.songGeo){
+      const n=s.songGeo*$.ap;
+      v.geoFlat=(v.geoFlat||0)+n;gain('geoFlat',n);
+    }
+    // Only now are both precomputed ally grants and panel-based owner grants
+    // available. Keep the raw totals for the panel and classify by origin.
+    v.taggedFlat={};
+    for(const {source,gains} of groups){
+      const id=source.replace(/^party:/,'');
+      const keys=id==='10000140'?['hydro','cryo']:id==='10000127'?['geo']:id==='10000137'?['electro']:[];
+      for(const el of keys)if(gains[el+'Flat'])
+        v.taggedFlat[el]=(v.taggedFlat[el]||0)+gains[el+'Flat'];
+    }
     if(s.guidance)v.hitFlat=(v.hitFlat||0)+.7*$.bo;
     // Take one snapshot before granting the share. It is never a saved input.
     if(s.dream&&s.dreamPaid==null){
@@ -326,7 +342,8 @@ const GIUpdate = (() => {
   function crit(el,type,stat){return (active[el+stat]||0)+(active[type+stat]||0)}
   function flat(el,type,$){
     const elFlat=active[el+'Flat']||0;
-    if(!['normal','charged','plunge','skill','burst'].includes(type))return elFlat;
+    if(!['normal','charged','plunge','skill','burst'].includes(type))
+      return elFlat-(active.taggedFlat?.[el]||0);
     return elFlat+(active[type+'Flat']||0)+(active.hitFlat||0)+
       (type==='normal'?(active.normalFlatAtk||0)*$.bo/100:0)+
       (['normal','charged','plunge'].includes(type)?active.basicFlat||0:0);
@@ -1356,7 +1373,8 @@ const GIUpdate = (() => {
             if(isTal){
               const sh=fmt(100*(tParams(1)[7]||0),1);
               addToggle(byName('战技命中'),pick('宣叙·晨声纷流: 水抗性 -'+sh+'% & 冰抗性 -'+sh+'%','Rechitativ: Sonorous Dawn: Hydro RES -'+sh+'% & Cryo RES -'+sh+'%','宣叙: 水耐性 -'+sh+'% & 氷耐性 -'+sh+'%'));
-              addToggle(byName('流荡风旋'),pick('最后的塑诗者: 风抗性 -35%','The Last Djeguako Songstress: Anemo RES -35%','最後の詩詠者: 風元素耐性 -35%'));
+              addToggle(byName('流荡风旋'),GICombat.translate('风旋存在或引爆后5秒',lang)+': '+GICombat.translate('领唱和重唱转为星扩散',lang));
+              addToggle(byName('风旋·风抗'),GICombat.translate('风旋创造或引爆后6秒',lang)+': '+GICombat.summary({anemoShred:35},lang));
               const qB=fmt(100*(tParams(2)[1]||0),1);
               addToggle(byName('遥久之歌'),pick('终奏·伴尔沉沦: 爆发伤害倍率 +'+qB+'%','Koda: Sink With Thee: Burst Mult +'+qB+'%','終奏: 爆発倍率 +'+qB+'%'));
               const isV=onOf('流荡风旋');
@@ -1583,7 +1601,8 @@ const GIUpdate = (() => {
       if(source==='10000109'&&choices[source]?.['命座1']&&Number.isFinite(choices[source].markEM))
         (data[source]??={}).markEM=choices[source].markEM;
       for(const {name,value} of options){
-        if(Object.hasOwn(choices[source]||{},name))(data[source]??={})[name]=value;
+        const splitVortex=name==='风旋·风抗'&&choices[source]?.['流荡风旋'];
+        if(splitVortex||Object.hasOwn(choices[source]||{},name))(data[source]??={})[name]=value;
       }
     }
     return Object.keys(data).length?JSON.stringify(data):'';
@@ -1600,6 +1619,9 @@ const GIUpdate = (() => {
       if(values.length)choices[source]=Object.fromEntries(values);
       // Only the old party dropdown used 1 as its C6 default. Keep personal odd values unresolved.
       const opt=choices[source];
+      // Legacy saves used one switch for both the 5s change and 6s RES window.
+      if((source==='10000140'||source==='party:10000140')&&opt?.['流荡风旋'])
+        opt['风旋·风抗']??=1;
       if(source==='party:10000130'&&opt?.['6命']&&opt['层数']===1)opt['层数']=2;
     }
   }

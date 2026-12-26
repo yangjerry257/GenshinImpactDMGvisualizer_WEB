@@ -48,7 +48,7 @@ const GIParty = (() => {
     124:['天赋/6命','精通/双暴','Talent/C6','EM/CR·CD','天賦/6凸','熟知/会心'],
     125:['爆发/命座','月曜增伤/擢升','Burst/Cons','Lunar DMG/Elevation','爆発/命ノ星座','月反応ダメージ/引き上げ'],
     126:['天赋/2命','月结晶','Talent/C2','Lunar-Crystallize','天賦/2凸','月結晶'],
-    127:['爆发/命座','岩伤/月结晶','Burst/Cons','Geo/Lunar-Crystallize','爆発/命ノ星座','岩/月結晶'],
+    127:['战技/爆发/命座','岩伤/月结晶','Skill/Burst/Cons','Geo/Lunar-Crystallize','スキル/爆発/命ノ星座','岩/月結晶'],
     128:['4命','风伤/扩散元素','C4','Anemo/Swirl El','4凸','風/拡散元素'],
     129:['天赋/2命','攻击力/精通','Talent/C2','ATK/EM','天賦/2凸','攻撃力/熟知'],
     130:['天赋/命座','岩抗性/月结晶','Talent/Cons','Geo RES/Lunar-Crystallize','天賦/命ノ星座','岩耐性低下/月結晶'],
@@ -97,6 +97,11 @@ const GIParty = (() => {
     add('swirl electroCharged',1.5*stacks);
     add('lunarCharged',.2*stacks);
     add('starSwirl',.24*stacks);
+  }
+  function lampOath(active,full,c6,add){
+    if(!active)return;
+    add('geoCR',c6?10:5);add('geoCD',c6?30:10);
+    if(full)add('em',c6?80:50);
   }
   function songBonus(hp,vortex){
     const excess=Math.max(0,hp-40000);
@@ -390,14 +395,13 @@ const GIParty = (() => {
         if(on('2命'))add('crystallize',30);
         break;
       case 127:{
-        const tQ=on('爆发'), full=on('满辉'), c4=on('4命'), c6=on('6命');
+        const tE=on('战技'), tQ=on('爆发'), full=on('满辉'), c4=on('4命'), c6=on('6命');
+        lampOath(tE||tQ,full,c6,add);
         if(tQ){
           n=em(1000);r=burst();k=choose('水岩人数（至多3）',3,3,0);
-          add('geoCR',c6?10:5);add('geoCD',c6?30:10);
           add('geoFlat',n*(data.q3[r]+[0,.07,.14,.24][k]));
           add('directCrystallizeFlat',n*(data.q4[r]+[0,.48,.96,1.6][k]));
         }
-        if(full)add('em',c6?80:50);
         if(c4)add('flatDef',200);
         break;
       }
@@ -486,7 +490,7 @@ const GIParty = (() => {
         const tE=on('战技'), vortex=on('流荡风旋'), chorus=on('领唱或重唱'), c1=on('1命'), c2=on('2命'), c6=on('6命');
         if(chorus||c1)n=hp(600);
         if(tE)add('hydroShred cryoShred',100*data.e8[level()]);
-        if(vortex)add('anemoShred',35);
+        if(on('风旋·风抗'))add('anemoShred',35);
         if(chorus)add(...songBonus(n,vortex));
         if(c1)grantAtk('voyaC1','hp',n*.008);
         if(c2){
@@ -721,12 +725,13 @@ const GIParty = (() => {
       {key:'2命',tag:'2命'}
     ],sliders:[defSlider(2000,anyOn('天赋'))]},
     127:{controls:[
-      {key:'爆发',tag:'爆发'},
+      {key:'战技',tag:'战技·执灯之誓20秒',fallback:'执灯之誓不重复'},
+      {key:'爆发',tag:'爆发·执灯之誓20秒和夜莺之歌',fallback:'执灯之誓不重复'},
       lvDrop('队友爆发等级','爆发等级'),
       {drop:'水岩人数（至多3）',label:'水岩人数',min:0,max:3,init:3,width:48},
-      {key:'满辉',tag:'天赋·满辉'},
+      {key:'满辉',tag:'天赋·满辉',fallback:'需要执灯之誓'},
       {key:'4命',tag:'4命'},
-      {key:'6命',tag:'6命',probeWith:{'爆发':1,'满辉':1}}
+      {key:'6命',tag:'6命',fallback:'需要执灯之誓'}
     ],sliders:[emSlider(1000,anyOn('爆发'))]},
     128:{controls:[
       {key:'4命',tag:'4命'},
@@ -800,7 +805,8 @@ const GIParty = (() => {
     140:{controls:[
       {key:'战技',tag:'战技'},
       lvDrop('队友战技等级','战技等级'),
-      {key:'流荡风旋',tag:'天赋1·风旋'},
+      {key:'流荡风旋',tag:'风旋存在或引爆后5秒',detail:'领唱和重唱转为星扩散'},
+      {key:'风旋·风抗',tag:'风旋创造或引爆后6秒'},
       {key:'领唱或重唱',tag:'天赋2·领唱'},
       {key:'1命',tag:'1命'},
       {key:'2命',tag:'2命'},
@@ -866,5 +872,5 @@ const GIParty = (() => {
     const code=id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
     return unlock[code]?' C'+unlock[code]:'';
   }
-  return {configure,apply,requirement,gleamBonus,dreamShare,hunter,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
+  return {configure,apply,requirement,gleamBonus,dreamShare,hunter,rescue,lampOath,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
 })();

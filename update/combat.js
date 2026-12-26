@@ -301,13 +301,16 @@ const GICombat = (() => {
         add('crystallizeElevation',1.6*choose('命座6·时隙浮光',30));
         break;
       }
-      case 127:
+      case 127:{
         s.members=a4?choose('水岩人数（至多3）',3,1):0;
-        if(on('夜莺之歌')){
+        const skillOath=on('战技'), song=on('夜莺之歌');
+        GIParty.lampOath(skillOath||song,full(),cons>=6,add);
+        if(song){
           s.songGeo=burst[2]+[0,.07,.14,.24][s.members];
           if(cons>=4)add('flatDef',200);
         }
         break;
+      }
       case 128: {
         s.convert=conversion();
         if(a1)s.team=choose('双风 / 双同色 / 两者',2);
@@ -404,7 +407,7 @@ const GICombat = (() => {
       case 140:
         add('hydroShred cryoShred',100*skill[7]*on('战技命中'));
         s.vortex=a1&&on('流荡风旋');
-        add('anemoShred',35*s.vortex);
+        if(a1&&on('风旋·风抗'))add('anemoShred',35);
         s.song=on('遥久之歌');
         if(a4)s.chorus=on('领唱或重唱');
         s.songHeal=on('命座1');

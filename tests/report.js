@@ -999,3 +999,74 @@ function switchTo(x,code,element){
   }
   console.log('21 Prune 32 combinations, eligible Swirl/Stellar Swirl +30%, owner +60%, previous bell and C6 OK');
 }
+
+{
+  const lamp=(e,q,moon,c6)=>ally(127,{'战技':e,'爆发':q,'满辉':moon,'6命':c6,
+    '队友元素精通':1000,'水岩人数（至多3）':3,'队友爆发等级':10});
+  for(const e of [1,0])for(const q of [0,1])for(const moon of [1,0])for(const c6 of [0,1]){
+    const x=build(126,{},lamp(e,q,moon,c6));
+    const lit=e||q;
+    near(x.v.geoCR||0,lit?(c6?10:5):0,'22 lamp CR');
+    near(x.v.geoCD||0,lit?(c6?30:10):0);
+    near(x.v.em,lit&&moon?(c6?80:50):0);
+    near(U.flat('geo','skill',x.$),q?844.8:0);
+    near(U.flat('geo','other',x.$),0);
+    near(x.v.directCrystallizeFlat||0,q?5666.56:0);
+    near(x.v.crystallizeFlat||0,0);
+    const saved=U.serialize();U.restore(saved);
+    near(x.recalc().v.geoCR||0,x.v.geoCR||0);
+  }
+  const song=(vortex,shred,more={})=>({'流荡风旋':vortex,'风旋·风抗':shred,
+    '领唱或重唱':1,'队友生命上限 / 100':500,...more});
+  const allySong=(window,res,extra)=>ally(140,song(window,res,extra));
+  const nicole=ally(131,{'爆发':1,'1命':1,'魔导·秘仪':1,'队友攻击力':2000});
+  const valeri=ally(137,{'攻斥':1,'队友攻击力':2500});
+  const d=GIValues.party[10000137];
+  const valFlat=2500*(d.a7[9]+.3);
+  for(const [id,el,source,raw] of [[95,'hydro',allySong(0,1),1400],
+    [103,'geo',lamp(0,1,0,0),844.8],[116,'electro',valeri,valFlat]]){
+    const x=build(id,{},{...source,...nicole});
+    for(const type of ['normal','charged','plunge','skill','burst'])near(U.flat(el,type,x.$),raw);
+    near(U.flat(el,'other',x.$),0,'22 no tag '+el);
+    near(x.v.projectionFlat,6000);
+    const slot=C.hideNA(x.m.y)?1:0;
+    const rendered=display(x,slot).singles.filter(h=>h.title.includes('奥迹造影'));
+    assert.equal(rendered.length,2);
+    for(const h of rendered){
+      assert.equal(h.type,'other');assert.equal(h.el,el);
+      assert.deepEqual(h.terms.at(-1),['fix',6000]);
+      near(U.flat(h.el,h.type,x.$),0);
+    }
+  }
+  // A different flat Cryo source with no such restriction must survive.
+  const mix=build(133,{},{...allySong(0,1),...ally(112,{'2命':1,'队友攻击力':2500})});
+  near(U.flat('cryo','skill',mix.$),7400);near(U.flat('cryo','other',mix.$),6000);
+  for(const owner of [true,false])for(const [window,res] of [[1,1],[0,1],[0,0],[1,0]]){
+    const x=owner?build(140,{...song(window,res),'命座2':1}):
+      build(95,{},allySong(window,res,{'2命':1}));
+    near(x.v.anemoShred||0,res?35:0,'22 anemo RES at 5.5s');
+    near(U.flat('hydro','skill',x.$),window?0:1400);
+    near(U.flat('cryo','normal',x.$),window?0:1400);
+    near(U.flat('hydro','other',x.$),0);
+    near(x.v.starSwirlFlat||0,window?2600:0);
+    near(x.v.starSwirlCD||0,window?60:0);near(x.v.hydroCD||0,window?0:50);
+    const saved=U.serialize();U.restore(saved);
+    near(x.recalc().v.anemoShred||0,res?35:0);
+  }
+  const legacy={'流荡风旋':1,'领唱或重唱':1,'队友生命上限 / 100':500};
+  let x=build(95,{},ally(140,legacy));
+  near(x.v.anemoShred,35);near(x.v.starSwirlFlat,2600);
+  for(const [loc,rx] of [['zh',/风旋.*5秒/],['en',/Vortex.*5s/],['ja',/旋風.*5秒/]])
+    assert.ok(controls(x,'party',loc).get(rx).selected);
+  x=controls(x,'party').get(/风旋.*5秒/).tap();
+  near(x.v.anemoShred,35);near(U.flat('hydro','skill',x.$),1400);
+  x=controls(x,'party').get(/风旋.*6秒/).tap();
+  near(x.v.anemoShred||0,0);
+  x=build(140,legacy);near(x.v.anemoShred,35);
+  x=controls(x,'character').get(/风旋.*5秒/).tap();
+  near(x.v.anemoShred,35);near(U.flat('hydro','skill',x.$),1400);
+  x=build(126,{},{...lamp(1,1,1,1),...allySong(1,1),...valeri});
+  const after=switchTo(x,116,'electro');
+  near(after.geoCR||0,0);near(after.anemoShred||0,0);near(after.electroFlat||0,0);
+  console.log('22 E/Q and oath, tagged-only grants, intact projections, 5s/6s windows, 5.5s and old saves OK');
+}

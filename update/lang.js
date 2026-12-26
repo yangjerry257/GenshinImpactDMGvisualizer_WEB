@@ -1,6 +1,14 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '战技·执灯之誓20秒':['Skill · Oath 20s','スキル・誓い20秒'],
+  '爆发·执灯之誓20秒和夜莺之歌':['Burst · Oath 20s + Song','爆発・誓い20秒と夜鶯の歌'],
+  '执灯之誓不重复':['Oath does not stack','誓いは重複しない'],
+  '需要执灯之誓':['Requires Oath from Skill or Burst','スキルか爆発の誓いが必要'],
+  '风旋·风抗':['Vortex · Anemo RES','旋風・風耐性'],
+  '风旋存在或引爆后5秒':['Vortex active or within 5s of detonation','旋風中または起爆後5秒'],
+  '领唱和重唱转为星扩散':['Both songs switch to Stellar Swirl','両方の歌が星拡散に変化'],
+  '风旋创造或引爆后6秒':['Vortex creation or detonation · 6s','旋風の生成・起爆後6秒'],
   '振铃鼓舞':['Bell buff','振鈴の鼓舞'],
   '根据攻击力提供增伤':['DMG based on ATK','攻撃力に応じてダメージアップ'],
   '魔导·秘仪·5秒':['Hexerei · 5s','魔導・秘儀・5秒'],
