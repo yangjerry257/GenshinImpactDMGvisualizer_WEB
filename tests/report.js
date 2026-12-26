@@ -249,3 +249,33 @@ function display(x,slot,locale='zh'){
   }
   console.log('06 base before C1, bridge single/total, Q openers and white dragon OK');
 }
+
+{
+  for(const c1 of [0,1,0]){
+    const cap=c1?300:100, threshold=cap/2;
+    for(const points of [0,49,50,149,150,300,threshold-1,threshold]){
+      for(const enabled of [1,0,1]){
+        const cfg={'命座1':c1,'争胜':points,'魔导·秘仪':enabled};
+        const x=build(129,cfg);
+        const bonus=enabled&&points>=threshold?40:0;
+        near(x.v.normal||0,bonus); near(x.v.charged||0,bonus);
+        assert.equal(x.v.state.rivalry,Math.min(points,cap));
+        const burst=x.hits(2)[0], skill=x.hits(1).find(r=>r.name.includes('镂骨彻心'));
+        near(burst.factor,1+.004*Math.min(points,cap));
+        assert.equal(burst.count,6);
+        assert.equal(skill.count,4);
+        const c4=build(129,{...cfg,'命座4':1});
+        near(c4.hits(2)[0].factor,c1?2.2:1.4,'07 C4 cap');
+        near(c4.hits(1).find(r=>r.name.includes('镂骨彻心')).factor,skill.factor);
+        near(c4.v.normal||0,bonus);
+        const outside=build(129,{...cfg,'命座4':1,'奇谋状态':0});
+        near(outside.hits(2)[0].factor,burst.factor,'07 outside stratagem');
+        const saved=U.serialize();
+        U.restore(saved);
+        near(outside.recalc().hits(2)[0].factor,burst.factor);
+        near(build(129,{...cfg,'命座4':1,'奇谋状态':1}).hits(2)[0].factor,c1?2.2:1.4);
+      }
+    }
+  }
+  console.log('07 normal/charged thresholds, actual rivalry vs C4 burst, state toggles OK');
+}

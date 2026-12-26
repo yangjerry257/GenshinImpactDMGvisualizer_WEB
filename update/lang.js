@@ -178,6 +178,7 @@ const GIText = {
   '苍牙之誓':['Fang Oath','蒼牙の誓い'],
   '乘兴·战技等级 +1':['Skill Lv. +1','スキルレベル +1'],
   '争胜':['Rivalry','争勝'],
+  '奇谋状态':['Stratagem active','奇謀状態'],
   '历览编录':['C1 Catalog','1凸・記録'],
   '月笼谐奏 / 前台':['Moondrift / active','月籠の共鳴 / 出場中'],
   '虚己之赐 / 圣祝之引':['Gift / guidance','授与 / 祝福の導き'],

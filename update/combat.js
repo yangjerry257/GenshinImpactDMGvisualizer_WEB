@@ -315,9 +315,11 @@ const GICombat = (() => {
         s.c2=on('命座2');
         s.c4=on('命座4');
         s.c6=on('命座6');
-        s.rivalry=choose('争胜',s.c1?300:100);
+        s.rivalryCap=s.c1?300:100;
+        s.rivalry=choose('争胜',s.rivalryCap);
+        s.fullBurst=s.c4&&choose('奇谋状态',1,1);
         if(a4)add('atk',15*on('队友触发冰反应'));
-        if(on('魔导·秘仪')&&s.rivalry>=50)add('normal charged',40);
+        if(on('魔导·秘仪')&&s.rivalry>=s.rivalryCap/2)add('normal charged',40);
         break;
       case 130:
         s.c6=on('命座6');
@@ -729,7 +731,7 @@ const GICombat = (() => {
           }
           if(id===129){
             if(slot===1&&n===17)row.factor=1+rank.params[17]*s.rivalry;
-            if(slot===2)row.factor=1+rank.params[1]*(s.c4?300:s.rivalry);
+            if(slot===2)row.factor=1+rank.params[1]*(s.fullBurst?s.rivalryCap:s.rivalry);
             if(s.c6&&((slot===1&&n===17)||slot===2))row.cd=175;
           }
           if(id===130&&reaction&&n===3){

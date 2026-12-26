@@ -1145,15 +1145,18 @@ const GIUpdate = (() => {
             if(isTal){
               addToggle(byName('乘兴·战技等级 +1'),pick('兴尽且去来: 元素战技等级 +1','When the Mood Strikes: Skill Lv. +1','気の赴くままに: スキルLv. +1'));
               const oR=byName('争胜');
-              const rMax=onOf('命座1')?300:100;
+              const rMax=active.state.rivalryCap;
               addSlider(oR,pick('奇兵诡出: 争胜 '+Math.min(oR?.value||0,rMax)+' / '+rMax,'Unforeseen Strike: Rivalry '+Math.min(oR?.value||0,rMax)+' / '+rMax,'奇兵詭出: 争勝 '+Math.min(oR?.value||0,rMax)+' / '+rMax),
-                pick('争胜','Rivalry','争勝'),(oR?.value||0)>0,Math.max(1,Math.min(30,rMax)));
+                pick('争胜','Rivalry','争勝'),(oR?.value||0)>0,rMax);
               addToggle(byName('队友触发冰反应'),pick('戏言的杰作: 攻击力 +15%','Flippant Masterpiece: ATK +15%','秀逸なる戯言: 攻撃力 +15%'));
-              addToggle(byName('魔导·秘仪'),pick('魔女的前夜礼·不愈之刺: 争胜≥50时 普攻/重击 +40%','Witch\'s Eve Rite: Rivalry≥50 NA/CA +40%','魔女の贈り物: 争勝≥50 通常/重撃 +40%'));
+              addToggle(byName('魔导·秘仪'),pick('魔导·秘仪: 镂骨彻心命中或施放爆发时争胜≥'+rMax/2+'，普攻/重击 +40% (6秒)',
+                'Hexerei: Special Skill hit or Burst cast at ≥'+rMax/2+' Rivalry, NA/CA +40% (6s)',
+                '魔導: 特殊戦技命中・爆発発動時の争勝≥'+rMax/2+'、通常/重撃 +40% (6秒)'));
             }else{
               addToggle(byName('命座1'),pick('命座1: 争胜上限提升至 300','C1: Rivalry cap raised to 300','1凸: 争勝上限 300'));
               addToggle(byName('命座2'),pick('命座2: 破邪之刃 500%攻击力冰元素伤害','C2: Evilbane Blade 500% ATK Cryo DMG','2凸: 破邪の刃 500%攻撃力氷ダメージ'));
-              addToggle(byName('命座4'),pick('命座4: 施放爆发争胜满额 (300)','C4: Burst fills Rivalry (300)','4凸: 爆発時 争勝最大 (300)'));
+              addToggle(byName('命座4'),pick('命座4: 奇谋中爆发按争胜满额计算','C4: Burst at full Rivalry during Stratagem','4凸: 奇謀中の爆発は争勝最大で計算')+' ('+active.state.rivalryCap+')');
+              addToggle(byName('奇谋状态'),pick('命座4: 奇谋状态','C4: Stratagem active','4凸: 奇謀状態'));
               addToggle(byName('命座6'),pick('命座6: 镂骨彻心&爆发 暴击伤害 +175%','C6: Special Skill & Burst CRIT DMG +175%','6凸: 特殊戦技&爆発 会心ダメージ +175%'));
             }
             break;
