@@ -75,7 +75,7 @@ const GIUpdate = (() => {
   // Simulated triggers belong to the current build. Explicit restores below
   // are authoritative, even when the save selects another character.
   const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
-    '10000005-2','10000007-2','party:10000129']);
+    '10000005-2','10000007-2','party:10000129','party:10000120']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)

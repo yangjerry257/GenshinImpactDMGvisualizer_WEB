@@ -1,6 +1,7 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '满辉时月感电擢升 +10%':['Ascendant Lunar-Charged elevation +10%','満照時に月感電引き上げ +10%'],
   '本人触发冰反应':['Receiver triggers Cryo reaction','受け手が氷反応を発動'],
   '本人触发冰反应·8秒':['Receiver triggers Cryo reaction · 8s','受け手の氷反応・8秒'],
   '触发冰反应后加攻':['ATK after Cryo reaction','氷反応後に攻撃力アップ'],

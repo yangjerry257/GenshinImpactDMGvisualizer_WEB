@@ -891,3 +891,34 @@ function switchTo(x,code,element){
   near(switchTo(x,143,'anemo').em,0);
   console.log('18 Lohen 16 combinations, trigger recipient +15%, independent C2 +200 and self exclusion OK');
 }
+
+{
+  const grant=moon=>ally(120,{'6命':1,'月兆':moon});
+  for(const moon of [2,1,2,0]){
+    const up=moon===2?10:0, opt=grant(moon);
+    const x=build(116,{},opt,{bK:50,bs:100});
+    near(x.v.lunarChargedElevation||0,up,'19 team');
+    const y=build(120,{'命座6':1,'月兆·满辉':+(moon===2)},opt);
+    near(y.v.lunarChargedElevation,35+up,'19 self');
+    near(build(120,{},opt).v.lunarChargedElevation||0,0);
+    const off=build(116,{},{},{bK:50,bs:100});
+    for(const r of [parts[0],direct('lunarCharged','electro'),parts[1],direct('lunarBloom','dendro'),...parts.slice(2)]){
+      const before=off.damage(r);
+      x.damage(r).forEach((n,i)=>near(n/before[i],r.reaction==='lunarCharged'?1+up/100:1));
+    }
+  }
+  const stacked=build(116,{},{...grant(2),...ally(125,{'3命':1})});
+  near(stacked.v.lunarElevation,1.5);
+  near(stacked.damage(parts[0])[0]/build(116).damage(parts[0])[0],1.115);
+  let x=build(116,{},grant(2));
+  for(const [loc,rx] of [['zh',/菲林斯.*6命/],['en',/Flins.*C6/],['ja',/フリンズ.*6凸/]])
+    assert.match(controls(x,'party',loc).get(rx).label,/10%/);
+  const save=U.serialize();U.restore(save);
+  x=x.recalc();near(x.v.lunarChargedElevation,10);
+  x=controls(x,'party').get(/菲林斯.*6命/).tap();
+  near(x.v.lunarChargedElevation||0,0);
+  U.restore(save);x=x.recalc();
+  near(switchTo(x,120,'electro').lunarChargedElevation||0,0);
+  near(switchTo(x,116,'electro').lunarChargedElevation||0,0);
+  console.log('19 Flins C6 ally 0/10, self 35/45, additive elevation, CRIT columns and toggles OK');
+}

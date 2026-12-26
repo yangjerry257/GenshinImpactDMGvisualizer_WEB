@@ -41,7 +41,7 @@ const GIParty = (() => {
     113:['天赋/2命','扩散/感电/星扩散','Talent/C2','Swirl/EC/Stellar Swirl','天賦/2凸','拡散/感電/星拡散'],
     116:['天赋/1命','月感电/精通','Talent/C1','Lunar-Charged/EM','天賦/1凸','月感電/熟知'],
     119:['战技/爆发','水草抗性/月绽放','Skill/Burst','Hydro·Dendro RES/Bloom','スキル/爆発','水草耐性低下/月開花'],
-    120:['天赋/2命','月感电/雷抗性','Talent/C2','Lunar-Charged/Electro RES','天賦/2凸','月感電/雷耐性低下'],
+    120:['天赋/命座','月感电/雷抗性','Talent/Cons','Lunar-Charged/Electro RES','天賦/命ノ星座','月感電/雷耐性低下'],
     121:['1命/6命','精通/月曜','C1/C6','EM/Lunar','1凸/6凸','熟知/月反応'],
     122:['天赋/4命','月绽放/草抗性','Talent/C4','Lunar-Bloom/Dendro RES','天賦/4凸','月開花/草耐性低下'],
     123:['天赋/命座','抗性/增伤/减防','Talent/Cons','RES/DMG/DEF shred','天賦/命ノ星座','耐性低下/ダメージ/防御'],
@@ -328,6 +328,7 @@ const GIParty = (() => {
       case 120:
         if(on('天赋'))add('lunarChargedBase',Math.min(14,atk(2000)*.007));
         if(on('2命'))add('electroShred',25);
+        if(on('6命')&&choose('月兆',2,1,1)===2)add('lunarChargedElevation',10);
         break;
       case 121:
         if(on('1命'))add('em',80);
@@ -664,7 +665,9 @@ const GIParty = (() => {
     ],sliders:[emSlider(1000,anyOn('天赋','爆发','2命'))]},
     120:{controls:[
       {key:'天赋',tag:'天赋'},
-      {key:'2命',tag:'2命'}
+      {key:'2命',tag:'2命'},
+      {key:'6命',tag:'6命',fallback:'满辉时月感电擢升 +10%'},
+      {drop:'月兆',label:'队伍月兆等级',items:[[1,'初辉'],[2,'满辉']],init:1,width:108,showWhen:anyOn('6命')}
     ],sliders:[atkSlider(2000,anyOn('天赋'))]},
     121:{controls:[
       {key:'1命',tag:'1命'},
