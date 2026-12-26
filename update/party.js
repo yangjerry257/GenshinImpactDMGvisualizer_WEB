@@ -60,7 +60,7 @@ const GIParty = (() => {
     140:['战技/爆发','水冰风抗性/星扩散','Skill/Burst','Hydro·Cryo·Anemo RES/Swirl','スキル/爆発','水氷風耐性低下/星拡散'],
     143:['天赋','星扩散基础提升','Talent','Stellar Swirl base','天賦','星拡散基礎アップ'],
     147:['天赋/爆发','雷冰抗性/星超导','Talent/Burst','Electro·Cryo RES/Conduct','天賦/爆発','雷氷耐性低下/星超電導'],
-    148:['战技/6命','攻击力/精通','Skill/C6','ATK/EM','スキル/6凸','攻撃力/熟知'],
+    148:['战技/6命','攻击力/精通/星超导','Skill/C6','ATK/EM/Stellarconduct','スキル/6凸','攻撃力/熟知/星超電導'],
     149:['天赋/爆发','暴伤/星烁','Talent/Burst','CD/Stellar','天賦/爆発','会心ダメージ/星反応'],
     150:['天赋/命座','星烁/攻击力/抗性','Talent/Cons','Stellar/ATK/RES','天賦/命ノ星座','星反応/攻撃力/耐性低下'],
     14524:['','生命转攻击力','','HP to ATK','','HP→攻撃力']
@@ -72,7 +72,7 @@ const GIParty = (() => {
     112:'cryo',113:'anemo',116:'electro',119:'dendro',120:'electro',121:'hydro',122:'dendro',
     123:'pyro',124:'anemo',125:'hydro',126:'geo',127:'geo',128:'anemo',129:'cryo',130:'geo',131:'pyro',
     132:'anemo',133:'cryo',136:'electro',137:'electro',140:'hydro',143:'anemo',147:'electro',
-    148:'pyro',149:'cryo',150:'cryo'
+    148:'electro',149:'cryo',150:'cryo'
   };
   function configure(model,state,group){
     for(const [,codes] of groups){
@@ -131,6 +131,15 @@ const GIParty = (() => {
       el==='hydro'?panel.hp*.0006:el==='geo'?panel.def*.01:
       ['anemo','dendro'].includes(el)?panel.em*.0225:0;
     return Math.min(36,Math.max(0,n));
+  }
+  function hunter(s,stacks,scale,choose,add){
+    s.hunterStacks=stacks;
+    const off=choose('后台',1);
+    const lit=choose('触发辉映·星超导',1,s.polarActive?1:0);
+    if(!stacks||off)return;
+    add('atk',100*scale*stacks);
+    if(stacks===2)add('em',100);
+    if(lit)add('starSuper',20*stacks);
   }
   const dreamShare=(em,excluded)=>Math.max(0,em-excluded)*.1;
   function apply(code,s,choose,add){
@@ -502,8 +511,7 @@ const GIParty = (() => {
         break;
       }
       case 148:
-        m=choose('战技',2);
-        if(m){add('atk',100*data.e5[level()]*m);if(m===2)add('em',100);}
+        hunter(s,choose('战技',2),data.e5[level()],choose,add);
         break;
       case 149:{
         const t1=choose('天赋1',2), t2=on('天赋2'), tQ=on('爆发'), c1=on('1命'), c2=on('2命'), c4=on('4命'), c6=on('6命');
@@ -804,9 +812,11 @@ const GIParty = (() => {
       {key:'6命',tag:'6命'}
     ],sliders:[atkSlider(2500,anyOn('天赋2','爆发','2命','6命'))]},
     148:{controls:[
-      {key:'战技',mode:1,tag:'战技'},
-      {key:'战技',mode:2,tag:'6命·两层'},
-      lvDrop('队友战技等级','战技等级')
+      {key:'战技',mode:1,tag:'猎者之准·一层',fallback:'仅前台生效'},
+      {key:'战技',mode:2,tag:'6命·两层',fallback:'仅前台生效'},
+      lvDrop('队友战技等级','战技等级'),
+      {key:'后台',tag:'后台',detail:'保留层数，仅前台生效'},
+      {key:'触发辉映·星超导',tag:'触发辉映·星超导',fallback:'前台每层星超导 +20%'}
     ]},
     149:{controls:[
       {key:'天赋1',mode:1,tag:'天赋1'},
@@ -848,5 +858,5 @@ const GIParty = (() => {
     const code=id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
     return unlock[code]?' C'+unlock[code]:'';
   }
-  return {configure,apply,requirement,gleamBonus,dreamShare,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
+  return {configure,apply,requirement,gleamBonus,dreamShare,hunter,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
 })();

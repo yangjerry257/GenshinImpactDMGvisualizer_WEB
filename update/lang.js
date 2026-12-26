@@ -1,6 +1,10 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '猎者之准·一层':['Hunter buff · 1 stack','狩人の強化・1層'],
+  '仅前台生效':['On-field only','出場中のみ有効'],
+  '保留层数，仅前台生效':['Keep stacks, active on-field only','層数を保持、出場中のみ有効'],
+  '前台每层星超导 +20%':['On-field Stellarconduct +20% per stack','出場中、1層ごとに星超電導 +20%'],
   '满辉时月感电擢升 +10%':['Ascendant Lunar-Charged elevation +10%','満照時に月感電引き上げ +10%'],
   '本人触发冰反应':['Receiver triggers Cryo reaction','受け手が氷反応を発動'],
   '本人触发冰反应·8秒':['Receiver triggers Cryo reaction · 8s','受け手の氷反応・8秒'],

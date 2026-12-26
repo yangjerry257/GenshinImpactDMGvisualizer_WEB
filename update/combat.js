@@ -448,9 +448,7 @@ const GICombat = (() => {
         break;
       }
       case 148:
-        {const stacks=choose('猎者之准·前台',cons>=6?2:1);
-        add('atk',100*skill[4]*stacks);
-        if(stacks===2)add('em',100)}
+        GIParty.hunter(s,choose('猎者之准·前台',cons>=6?2:1),skill[4],choose,add);
         break;
       case 149: {
         s.c1=on('命座1');

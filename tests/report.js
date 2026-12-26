@@ -922,3 +922,48 @@ function switchTo(x,code,element){
   near(switchTo(x,116,'electro').lunarChargedElevation||0,0);
   console.log('19 Flins C6 ally 0/10, self 35/45, additive elevation, CRIT columns and toggles OK');
 }
+
+{
+  // Check the existing local owner branch without changing roster support.
+  const ch=JSON.parse(fs.readFileSync('assets/assets/character/10000148.json','utf8'));
+  for(const off of [0,1]){
+    const s={level:90,levels:[10,10,10],cons:6,polarActive:true}, gains={};
+    C.configure(ch,s,(k,max,init=0)=>({'后台':off,'猎者之准·前台':2})[k]??init,
+      (k,n)=>gains[k]=(gains[k]||0)+n);
+    near(gains.atk||0,off?0:42.4);near(gains.em||0,off?0:100);
+    near(gains.starSuper||0,off?0:40);
+  }
+}
+
+{
+  const cfg=(stacks,off=0)=>({'战技':stacks,'队友战技等级':10,'后台':off});
+  const hunter=(stacks,off=0,lit=true)=>build(133,{},ally(148,cfg(stacks,off)),{},lit?radiation:{});
+  for(const stacks of [1,2,0])for(const off of [0,1])for(const lit of [true,false]){
+    const x=hunter(stacks,off,lit);
+    near(x.v.atk,off?0:21.2*stacks);
+    near(x.v.em,!off&&stacks===2?100:0);
+    near(x.v.starSuper||0,lit&&!off?20*stacks:0,'20 Stellarconduct');
+    near(x.v.starSwirl||0,0);
+    assert.equal(x.v.state.hunterStacks,stacks);
+    const save=U.serialize();U.restore(save);
+    near(x.recalc().v.starSuper||0,x.v.starSuper||0);
+  }
+  assert.equal(P.elements[148],'electro');
+  let x=hunter(2);
+  for(const [lang,rx] of [['zh',/阿罗夏.*6命/],['en',/Alyosha.*C6/],['ja',/アリョーシャ.*6凸/]])
+    assert.match(controls(x,'party',lang).get(rx).label,/40%/);
+  x=controls(x,'party').get(/阿罗夏.*后台/).tap();
+  near(x.v.atk,0);near(x.v.starSuper||0,0);
+  assert.equal(JSON.parse(U.serialize())['party:10000148']['战技'],2);
+  x=controls(x,'party').get(/阿罗夏.*后台/).tap();
+  near(x.v.starSuper,40);near(x.v.atk,42.4);near(x.v.em,100);
+  x=controls(x,'party').get(/阿罗夏.*辉映/).tap();
+  near(x.v.starSuper||0,0);near(x.v.atk,42.4);
+  const old=build(133,{},ally(148,{'战技':2}),{},radiation);
+  near(old.v.starSuper,40);
+  const stack=build(133,{},{...ally(148,cfg(2)),...ally(147,{'6命':1,'队友攻击力':2500})},{},radiation);
+  near(stack.v.starSuper,65);
+  near(switchTo(stack,148,'electro').atk,0);
+  near(switchTo(stack,133,'cryo').atk,0);
+  console.log('20 Alyosha 21.2/42.4 ATK, 0/100 EM, 20/40 Stellarconduct while on-field, Electro palette OK');
+}
