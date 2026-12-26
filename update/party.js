@@ -4,7 +4,7 @@
 // centered sliders shown when a stat-scaling effect is active.
 const GIParty = (() => {
   const toId=code=>typeof code==='string'&&!Number.isFinite(+code)?code:code<0?'10000005'+code:String(code<1000?10000000+code:code);
-  const unlock={ '-1':1,95:2,97:4,99:2,100:4,101:2,105:6,108:4,121:1,128:4 };
+  const unlock={ '-1':1,97:4,99:2,100:4,101:2,105:6,108:4,121:1,128:4 };
   const groups=[
     ['artifact',[15037,15042,15045,15048]],
     ['character',[
@@ -25,7 +25,7 @@ const GIParty = (() => {
     15048:['炉火4','星烁','Furnace 4pc','Stellar','炉炎4','星反応'],
     '-1':['1命','增伤','C1','DMG','1凸','ダメージ'],
     '-2':['天赋/命座','星烁基础提升','Talent/Cons','Stellar base','天賦/命ノ星座','星反応基礎アップ'],
-    95:['2命','水抗性 -35%','C2','Hydro RES -35%','2凸','水元素耐性 -35%'],
+    95:['天赋/命座','后台战技/水抗性','Talent/Cons','Off-field Skill/Hydro RES','天賦/命ノ星座','待機中スキル/水耐性'],
     97:['4命','元素精通 +80','C4','EM +80','4凸','熟知 +80'],
     99:['2命','草抗性 -30%','C2','Dendro RES -30%','2凸','草元素耐性 -30%'],
     100:['4命','防御力','C4','DEF','4凸','防御力'],
@@ -262,7 +262,19 @@ const GIParty = (() => {
         if(on('2命'))add('em',60*choose('层数',2,2,1));
         if(on('6命'))add('stellar',5*choose('寒辉',8,8,1));
         break;
-      case 95:if(on('2命'))add('hydroShred',35);break;
+      case 95:{
+        const enabled=on('天赋'), off=on('后台'), stacks=choose('静养计数',20,1);
+        const c1=on('1命');
+        if(enabled){
+          const value=Math.min(35000,Math.max(0,hp(650)-30000))*(c1?.10:.08);
+          if(off&&stacks&&s.id!=='10000095'&&value){
+            s.bedrest={stacks,value};
+            add('skillFlat',value);
+          }
+        }
+        if(on('2命'))add('hydroShred',35);
+        break;
+      }
       case 97:if(on('4命'))add('em',80);break;
       case 99:case 101:if(on('2命'))add('dendroShred',30);break;
       case 100:if(on('4命'))add('def',[0,8,12,16,20][choose('敌人数',4,4,1)]);break;
@@ -611,7 +623,13 @@ const GIParty = (() => {
       {key:'6命',tag:'6命'},
       {drop:'寒辉',label:'寒辉',min:1,max:8,init:8,width:48}
     ],sliders:[atkSlider(2000,anyOn('天赋'))]},
-    95:{controls:[{key:'2命',tag:'2命'}]},
+    95:{controls:[
+      {key:'天赋',tag:'后台战技·静养',fallback:'后台战技每击消耗1层'},
+      {key:'后台',tag:'受益者在后台',fallback:'前台不生效'},
+      {drop:'静养计数',label:'静养计数',min:0,max:20,init:1,width:52,showWhen:anyOn('天赋')},
+      {key:'1命',tag:'1命',detail:'超30000生命每千点加100，上限3500'},
+      {key:'2命',tag:'2命'}
+    ],sliders:[hpSlider(650,anyOn('天赋'))]},
     97:{controls:[{key:'4命',tag:'4命'}]},
     99:{controls:[{key:'2命',tag:'2命'}]},
     100:{controls:[

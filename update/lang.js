@@ -1,6 +1,11 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '静养计数':['Convalescence stacks','休養カウント'],
+  '后台战技每击消耗1层':['Off-field Skill uses 1 stack per hit','待機中のスキル命中ごとに1層消費'],
+  '受益者在后台':['Recipient off-field','対象は待機中'],
+  '前台不生效':['Inactive on-field','出場中は無効'],
+  '超30000生命每千点加100，上限3500':['+100 per 1000 HP above 30000, up to 3500','HP30000超過分1000ごとに+100、最大3500'],
   '诸武相授':['Mentorship','武芸伝授'],
   '全队元素':['Team elements','チーム元素'],
   '纯水':['Hydro only','水のみ'],

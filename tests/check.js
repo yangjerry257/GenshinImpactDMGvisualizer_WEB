@@ -190,6 +190,23 @@ assert.equal(party(110,{'爆发':1,'队友攻击力':6000}).flatAtk,GIValues.par
 assert.equal(party(110,{'爆发':1,'夜魂值（42起高档）':0}).flatAtk,0);
 assert.deepEqual(party(95,{'2命':1}),{hydroShred:35});
 assert.deepEqual(party(95,{'天赋':1,'1命':1}),{});
+{
+  const rest={'天赋':1,'后台':1,'队友生命上限 / 100':650,'静养计数':1};
+  assert.deepEqual(party(95,rest),{skillFlat:2800});
+  assert.deepEqual(party(95,{...rest,'1命':1}),{skillFlat:3500});
+  assert.deepEqual(party(95,{...rest,'后台':0}),{});
+  assert.deepEqual(party(95,{...rest,'静养计数':0}),{});
+  const m={y:'10000133',z:90,ax:0,Q:10,as:10,at:10,ay:'',cx:'',cy:'',fx:{p:()=>{}},aj:()=>10};
+  const b={bj:{h:()=>({h:(_,k)=>k==='element'?'cryo':60})}};
+  for(const id of ['10000133','10000095']){
+    m.y=id;
+    GIUpdate.restore(JSON.stringify({'party:10000095':rest}));
+    GIUpdate.prepare(m,b);
+    for(const type of ['skill','normal','charged','plunge','burst','other'])
+      assert.equal(GIUpdate.flat('cryo',type,{bo:2000}),id!=='10000095'&&type==='skill'?2800:0);
+  }
+  GIUpdate.restore(null);
+}
 assert.equal(party(103,{'2命':1}).atk,45);
 assert.equal(party(11516,{'启用':1,'队友防御力':4000}).elemental,25.6);
 assert.equal(party(11518,{'模式':2}).atk,28);
@@ -553,7 +570,10 @@ assert.equal(GICombat.amplify('cryo',{state:{amplify:2}},{a7:125}),1.875);
   }
   const emilie=pChips.find(c=>chipText(c).includes('艾梅莉埃'));
   assert.ok(chipText(emilie).includes('艾梅莉埃(2命): 草抗性 -30%'),chipText(emilie));
-  assert.deepEqual(pChips.filter(c=>chipText(c).includes('希格雯')).map(chipText),['希格雯(2命): 水抗性 -35%']);
+  assert.deepEqual(pChips.filter(c=>chipText(c).includes('希格雯')).map(chipText),[
+    '希格雯(后台战技·静养): 后台战技每击消耗1层','希格雯(受益者在后台): 前台不生效',
+    '希格雯(1命): 超30000生命每千点加100，上限3500','希格雯(2命): 水抗性 -35%'
+  ]);
   assert.ok(!pChips.some(c=>chipText(c).includes('减抗')),'no party chip should use 减抗');
   assert.equal(GICombat.summary({hydroShred:35},'CN'),'水抗性 -35%');
   assert.equal(GICombat.summary({dendroShred:30},'CN'),'草抗性 -30%');

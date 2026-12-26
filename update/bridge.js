@@ -76,7 +76,7 @@ const GIUpdate = (() => {
   // are authoritative, even when the save selects another character.
   const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
     '10000005-2','10000007-2','party:10000129','party:10000120','party:10000148','party:10000132',
-    'party:10000127','party:10000137','party:10000140','10000140','10000114','party:10000114']);
+    'party:10000127','party:10000137','party:10000140','10000140','10000114','party:10000114','party:10000095']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -1662,8 +1662,32 @@ const GIUpdate = (() => {
     const countStr=repeats>1?' ×'+repeats:'';
     return row.name+':('+expr+factorStr+countStr+')';
   }
+  // Preview each alternative independently. Only parts of a fixed sequence
+  // share charges. A rerender, CRIT column or Melt preview never spends one.
+  function allocateBedrest(rows,rest,lang){
+    if(!rest)return;
+    const grant=(row,left,copies=1)=>{
+      if(row.type!=='skill'||row.utility||row.reaction)return left;
+      const hits=(row.count||1)*copies, used=Math.min(left,hits);
+      // Native wi multiplies the entire single-hit result by the hit count.
+      // Offset the unbuffed hits only, keeping other flat damage unchanged.
+      row.bedrestOffset=rest.value*(used/hits-1);
+      row.bedrestLabel=' · '+GICombat.translate('静养计数',lang)+' '+used+'/'+hits;
+      return left-used;
+    };
+    for(const row of rows)if(!row.parts)grant(row,rest.stacks);
+    for(const total of rows)if(total.parts){
+      let left=rest.stacks;
+      for(const part of total.parts){
+        const copies=part.mult||1;
+        if(copies>1)part.row={...part.row}; // preserve the single-hit alternative
+        left=grant(part.row,left,copies);
+      }
+    }
+  }
   function nativeParams(row,factor,A,t){
-    return A.a(row.terms.map(([key,n])=>{
+    const terms=row.bedrestOffset?[...row.terms,['fix',row.bedrestOffset]]:row.terms;
+    return A.a(terms.map(([key,n])=>{
       const f=new A.f();
       // A Ruin offset represents excluded ATK scaling, not an external flat grant.
       f.j(key==='fix'&&!row.exitsFlash?n:n*factor,key);
@@ -1683,6 +1707,7 @@ const GIUpdate = (() => {
     if(!ch&&!v.procHP&&!v.procAtk&&!v.projection&&!v.unison&&!v.state.bloomCrit)return;
     const lang=locale(A,ctx);
     const chEntries=ch?GICombat.attacks(ch,index,v,lang):[];
+    allocateBedrest(chEntries,v.state.bedrest,lang);
     const extraSlot=GICombat.hideNA($.l)?1:0;
     const extraEntries=[];
     if(index===extraSlot&&v.projection)extraEntries.push({name:GICombat.translate('奥迹造影',lang),el:v.state.element,
@@ -1787,7 +1812,7 @@ const GIUpdate = (() => {
         out.push(view.hk(B.c,title,...[500,700,900].map(i=>colors.b.h(0,i)),...values));
       }else{
         const params=nativeParams(row,factor,A,t);
-        const title=formatRowTitle(row,factor);
+        const title=formatRowTitle(row,factor)+(row.bedrestLabel||'');
         const bonus=row.bonus?[row.bonus]:[];
         const mainRow=view.wi(B.c,title,params,bonus,el,type,repeats,row.cd||0,row.cr||0,row.ignore||0);
         if(el==='cryo'){

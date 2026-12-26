@@ -162,10 +162,10 @@ const delta=(row,a,b)=>a.damage(row)[0]-b.damage(row)[0];
 
 // Exercise both view.wi (single rows) and the bridge's evalAtomic (totals).
 // The native stub isolates the base, resistance and three CRIT display modes.
-function display(x,slot,locale='zh'){
+function display(x,slot,locale='zh',includeFlat=false){
   const singles=[], totals=[], labels=[], $=x.$;
   function calc(list,bonus,el,type,mode,cd,cr){
-    const base=C.base(list.map(f=>f.term),$);
+    const base=C.base(list.map(f=>f.term),$)+(includeFlat?U.flat(el,type,$):0);
     const res=$[{anemo:'ai4',pyro:'zW',dendro:'vv',geo:'ai5',electro:'FR',cryo:'FQ',hydro:'Tb'}[el]]??1;
     const rate=($.bK+(cr||0))/100, dmg=($.bs+(cd||0))/100;
     return base*res*({nc:1,exp:1+rate*dmg,c:1+dmg}[mode]);
@@ -1137,4 +1137,53 @@ function switchTo(x,code,element){
   a=controls(a,'character').get(/极恶技·尽后12.5秒/).tap();near(a.v.atk,70);
   near(build(114,{'命座2':1,[point]:19}).v.atk,0);
   console.log('23 pure dual team and native/extended Skill levels, manual +1 and cap, 12/22, flash-only ATK, exit and Ruin OK');
+}
+
+{
+  const bed=(count,c1=0,off=1,hp=650,enabled=1)=>ally(95,{'天赋':enabled,'后台':off,
+    '静养计数':count,'1命':c1,'队友生命上限 / 100':hp});
+  for(const rank of [0,1])for(const count of [1,0,3])for(const off of [1,0])
+    for(const hp of [650,300,250,310,900,500]){
+      const x=build(129,{},bed(count,rank,off,hp));
+      const value=count&&off?Math.max(0,Math.min(hp,650)-300)*(rank?10:8):0;
+      near(U.flat('cryo','skill',x.$),value,'24 eligible hit');
+      for(const type of ['normal','charged','plunge','burst','other'])near(U.flat('cryo',type,x.$),0);
+      const saved=U.serialize();U.restore(saved);x.recalc();
+      near(U.flat('cryo','skill',x.$),value);
+    }
+  const owner=build(95,{},bed(10,1));
+  near(U.flat('hydro','skill',owner.$),0);
+  near(build(106,{},bed(1,0,1,650,0)).v.skillFlat||0,0);
+  // Each fixed sequence consumes only one charge per eligible hit, never
+  // per CRIT column or redraw. Standalone alternatives start a new preview.
+  const panel={bK:50,bs:100};
+  const view=(id,count,c1=0)=>{
+    const x=build(id,{},bed(count,c1),panel);
+    const before=U.serialize();
+    const first=display(x,1,'zh',true);
+    assert.deepEqual(display(x,1,'zh',true),first);
+    assert.equal(U.serialize(),before);
+    return first;
+  };
+  for(const c1 of [0,1])for(const count of [0,1,2,3,4,8]){
+    const unit=c1?3500:2800;
+    for(const [id,kind,rx,max] of [[129,'singles',/镂骨彻心/,4],[133,'totals',/棱晶弹全部/,2],
+      [123,'totals',/黑度之否全部/,3],[143,'totals',/翔风剑三阶灵剑全部/,5]]){
+      const before=view(id,0,c1)[kind].find(r=>rx.test(r.title));
+      const after=view(id,count,c1)[kind].find(r=>rx.test(r.title));
+      assert.ok(before&&after,String(id));
+      [1,1.5,2].forEach((f,i)=>near(after.values[i]-before.values[i],Math.min(max,count)*unit*f,'24 '+id));
+    }
+  }
+  let x=build(140,{},{...bed(1),...ally(131,{'4命':1,'队友攻击力':2500})});
+  near(U.flat('hydro','skill',x.$),4550);near(U.flat('hydro','burst',x.$),1750);
+  for(const [lang,rx] of [['zh',/希格雯.*静养/],['en',/Sigewinne.*Off-field Skill/],['ja',/シグウィン.*待機中の元素スキル/]])
+    assert.ok(controls(x,'party',lang).buttons.some(b=>rx.test(b.label)&&b.label.includes('2800')));
+  x=controls(x,'party').get(/希格雯.*受益者在后台/).tap();
+  near(U.flat('hydro','skill',x.$),1750);
+  x=controls(x,'party').get(/希格雯.*受益者在后台/).tap();
+  near(U.flat('hydro','skill',x.$),4550);
+  near(switchTo(x,95,'hydro').skillFlat||0,0);
+  near(switchTo(x,140,'hydro').skillFlat||0,0);
+  console.log('24 Sigewinne 2800/3500, owner and off-field gates, charges per hit in 2/3/4/5-hit previews, redraw and save OK');
 }
