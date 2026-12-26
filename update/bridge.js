@@ -1002,7 +1002,8 @@ const GIUpdate = (() => {
               addStack(oDew,pick('圣言述咏·终宵永眠: 草露 '+(oDew?.value||0)+' / 3','Runo: Dawnless Rest: Verdant Dew '+(oDew?.value||0)+' / 3','終宵永眠: 草露 '+(oDew?.value||0)+' / 3'),[0,1,2,3],3);
               const sh=fmt(100*(tParams(1)[7]||0),1);
               addToggle(byName('霜林圣域命中'),pick('霜林圣域命中: 草抗性 -'+sh+'% & 水抗性 -'+sh+'%','Frostgrove hit: Dendro RES -'+sh+'% & Hydro RES -'+sh+'%','霜林命中: 草耐性 -'+sh+'% & 水耐性 -'+sh+'%'));
-              addToggle(byName('苍色祷歌'),pick('圣言述咏·众心为月: 苍色祷歌','Runo: All Hearts Become Moon: Pale Hymn','衆心為月: 蒼の祈り'));
+              addToggle(byName('苍色祷歌'),pick('圣言述咏·众心为月: 苍色祷歌','Runo: All Hearts Become Moon: Pale Hymn','衆心為月: 蒼の祈り')+
+                (onOf('命座6')?pick('（普攻每击均有效）',' (each Normal Attack hit)','（通常攻撃の各段に適用）'):''));
               const oMoon=byName('月兆·初辉 / 满辉');
               const mTxt=oMoon?.value===1?pick('初辉 (绽放可暴击)','Nascent (Bloom CRIT)','初照 (開花会心可)'):
                 oMoon?.value===2?pick('满辉 (月绽放暴率+10%/暴伤+20%)','Ascendant (LB CR+10%/CD+20%)','満照 (月開花会心+10%/+20%)'):
@@ -1574,7 +1575,7 @@ const GIUpdate = (() => {
     const FOLD_NA_IDS=new Set(['10000099','10000005-1','10000007-1','10000005-2','10000007-2','10000119','10000143']);
     if(FOLD_NA_IDS.has($.l)&&index===0&&chEntries.length){
       const totalRow=chEntries.find(r=>r.parts&&r.type==='normal'&&/普通攻击|Normal Attack|通常攻撃/.test(r.name))||chEntries.find(r=>r.parts);
-      const outsideRows=chEntries.filter(r=>r.type==='charged'||(!r.parts&&Boolean(r.reaction)));
+      const outsideRows=chEntries.filter(r=>r.type==='charged'||(!r.parts&&r.reaction&&!r.convertedNormal));
       const foldedRows=chEntries.filter(r=>r!==totalRow&&!outsideRows.includes(r));
       if(totalRow){
         const sum=[0,0,0];
@@ -1588,6 +1589,11 @@ const GIUpdate = (() => {
         const header=view.hk(B.c,A.b('Normal Attack Damage')+'/'+A.b('per loop')+':',...shades,...sum);
         const children=[];
         for(const r of foldedRows){
+          if(r.convertedNormal){
+            children.push(view.hk(B.c,formatRowTitle(r,1)+' · '+GICombat.translate('月绽放',lang),
+              ...shades,...evalAtomic(r,v,$,A,t)),A.e(null,10,null));
+            continue;
+          }
           if(r.parts){
             const s=[0,0,0];
             for(const p of r.parts){
@@ -1653,7 +1659,9 @@ const GIUpdate = (() => {
         else if(row.utility==='shield')out.push(A.m7(B.c,text,B.bN,n));
         else out.push(A.a2(text,headerStyle(A,B)));
       }else if(row.reaction){
-        const title=formatRowTitle(row,row.factor&&row.factor!==1?row.factor:1);
+        let title=formatRowTitle(row,row.factor&&row.factor!==1?row.factor:1);
+        if(row.requiresHymn)title+=' · '+GICombat.translate(v.state.hymn?'祷歌转化·单次':'需苍色祷歌·未生效',lang);
+        if(row.receivesHymn&&!row.consumesHymn)title+=' · '+GICombat.translate('享受祷歌且不消耗',lang);
         const values=GICombat.reaction(row,v,$).map(n=>n*repeats);
         const colors=B.cb.h(0,el);
         out.push(view.hk(B.c,title,...[500,700,900].map(i=>colors.b.h(0,i)),...values));

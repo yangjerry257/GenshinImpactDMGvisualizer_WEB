@@ -390,3 +390,52 @@ const swirlLight={'触发辉映·星扩散':1};
   near(build(143,{'命座6':1},{},{},swirlLight).hits(1).find(r=>r.name.includes('C6 ·')).factor,1);
   console.log('09 direct spirit blade, ordinary body, Discipline, CN/EN/JP hints OK');
 }
+
+{
+  const opts={'命座2':1,'命座6':1,'月兆·初辉 / 满辉':1};
+  const make=h=>build(119,{...opts,'苍色祷歌':h},{},{ap:1000,bK:50,bs:100});
+  let x=make(0);
+  for(const hymn of [0,1,0,1]){
+    assert.equal(x.v.state.hymn,hymn);
+    const e=x.hits(1),tick=e.find(r=>r.name==='C6');
+    const long=e.find(r=>r.name==='长按二段伤害');
+    near(x.damage(tick)[0],14327.32,'10 intermittent');
+    assert.deepEqual(tick.terms,[['allEM',185]]);
+    assert.equal(tick.receivesHymn,true);
+    assert.equal(tick.consumesHymn,false);
+    const baseline=U.serialize();
+    for(const resistance of [1,.9,1,.5,1]){
+      const values=C.reaction(tick,x.v,{...x.$,vv:resistance});
+      values.forEach((n,i)=>near(n,14327.32*resistance*[1,1.5,2][i]));
+      assert.equal(x.v.state.hymn,hymn);
+      assert.equal(U.serialize(),baseline);
+    }
+    near(x.damage(long)[0],9357.12+(hymn?8000.32:0));
+    const rows=x.hits(0), combo=rows.find(r=>r.parts&&r.type==='normal');
+    const candidate=rows.find(r=>r.name==='C6');
+    near(x.damage(candidate)[0],hymn?13130.32:0);
+    assert.equal(candidate.consumesHymn,!!hymn);
+    assert.equal(combo.parts.length,3);
+    for(const p of combo.parts){
+      assert.equal(p.mult,1);
+      assert.equal(p.row.count,1);
+      assert.equal(p.row.reaction,hymn?'lunarBloom':undefined);
+      assert.equal(p.row.terms[0][0],hymn?'allEM':'allatk');
+    }
+    const visible=display(x,0);
+    const hdr=visible.totals.find(r=>r.title.includes('per loop'));
+    hdr.values.forEach((n,i)=>near(n,(hymn?39390.96:4950.1775)*[1,1.5,2][i]));
+    const label=visible.totals.find(r=>r.title.startsWith('C6:'));
+    assert.equal(label.title.includes('未生效'),!hymn);
+    assert.equal(visible.singles.filter(r=>r.type==='charged').length,1);
+    assert.equal(visible.singles.filter(r=>r.type==='plunge').length,3);
+    U.restore(baseline); x=x.recalc();
+    near(x.damage(x.hits(1).find(r=>r.name==='C6'))[0],14327.32);
+    // A manual "spent" state models an intervening hit exhausting the store.
+    x=controls(x,'character').get(/苍色祷歌/).tap();
+  }
+  const low=build(119,{...opts,'命座2':0},{},{ap:1000});
+  near(low.damage(low.hits(1).find(r=>r.name==='C6'))[0],10327.32);
+  assert.ok(!build(119,{'苍色祷歌':1}).hits(0).some(r=>r.reaction));
+  console.log('10 C6 tick 14327.32 before/during/after Hymn, multiple targets, exclusive NA totals OK');
+}

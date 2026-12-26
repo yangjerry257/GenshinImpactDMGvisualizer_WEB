@@ -820,7 +820,9 @@ const GICombat = (() => {
       if(id===120&&s.c2)append('C2',[['allatk',50]],'other',{reaction:'lunarCharged'});
       if(id===116&&s.a1)append(passive,[['allatk',65]],'other',{reaction:'lunarCharged'});
       if(id===116&&s.c6)append('C6',[['allatk',135]],'other',{reaction:'lunarCharged'});
-      if(id===119&&s.c6)append('C6',[['allEM',185]],'other',{reaction:'lunarBloom',noHymn:true});
+      if(id===119&&s.c6)append('C6',[['allEM',185]],'other',{
+        reaction:'lunarBloom',receivesHymn:true,consumesHymn:false
+      });
       if(id===122&&s.c6)append('C6',[['allEM',180]],'other',{reaction:'lunarBloom',factor:1+.08*s.veils});
       if(id===125&&s.c1)append('C1',[['allHP',12]],'other',{utility:'shield'});
       if(id===128&&s.c2)append('C2',[['allatk',800]]);
@@ -861,7 +863,15 @@ const GICombat = (() => {
       append(translate('攻斥指令·雷伤',lang),[['allatk',100*rank.params[6]+.3*s.impact]],'other',{utility:'buff'});
       append(translate('攻斥指令·星超导',lang),[['allatk',100*rank.params[7]+.9*s.impact]],'other',{utility:'buff'});
     }
-    if(slot===0&&id===119&&s.c6)append('C6',[['allEM',150]],'other',{reaction:'lunarBloom'});
+    if(slot===0&&id===119&&s.c6){
+      const terms=[['allEM',150]];
+      const conversion={reaction:'lunarBloom',requiresHymn:true,consumesHymn:!!s.hymn};
+      // The per-hit preview stays outside the fold. Each active hit replaces
+      // its original Dendro hit in the loop, using the same availability flag.
+      append('C6',terms,'other',conversion);
+      if(s.hymn)for(const hit of normalCombo)
+        Object.assign(hit,conversion,{terms,convertedNormal:true});
+    }
     if(slot===2){
       if(id===97){
         // Dusk Bolts inherit each normal hit, but use charged DMG modifiers.
@@ -1052,7 +1062,10 @@ const GICombat = (() => {
       extra+=GIParty.catalogBonus($.cu,s.c6?6:0,s.catalog,row.hammer);
     if(key==='starSwirl'&&row.indirect&&row.el==='anemo')extra+=v.anemoReactionSwirlFlat||0;
     if(key==='starSuper'&&row.el==='electro')extra+=v.starSuperElectroFlat||0;
-    if(key==='lunarBloom'&&id===119&&s.hymn&&!row.noHymn)extra+=s.hymnLunar*em;
+    if(key==='lunarBloom'&&id===119){
+      if(row.requiresHymn&&!s.hymn)return [0,0,0];
+      if(row.receivesHymn||s.hymn)extra+=s.hymnLunar*em;
+    }
     const odetteA4=group==='stellar'&&id===150&&s.a4&&!row.indirect?1+Math.min(.30,Math.max(0,$.bo-1000)*.00015):1;
     elevation+=((v[group+'Elevation']||0)+(v[key+'Elevation']||0))/100;
     const bonus=1+6*em/(em+2000)+((v[group]||0)+(v[key]||0)+(row.bonus||0))/100;
