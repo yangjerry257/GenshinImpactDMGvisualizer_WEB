@@ -697,8 +697,13 @@ const GICombat = (() => {
           }
           if(id===122&&slot===2)row.bonus=100*burst[4]*s.veils;
           if(id===123&&slot===2){
-            if(s.eclipse&&(n===4||n===5||n===6||n===8))plus('allatk',150);
-            if(s.sublimation&&n>=7)row.factor=1+Math.min(.75,(s.atk||0)*.0003);
+            if(s.sublimation&&n>=7){
+              const a4=1+Math.min(.75,(s.atk||0)*.0003);
+              // The dark tick's C1 is added after A4 in both single rows and totals.
+              if(n===8&&s.eclipse)row.terms[0][1]*=a4;
+              else row.factor=a4;
+            }
+            if(s.eclipse&&[4,5,6,8].includes(n))plus('allatk',150);
             if(s.c6)row.ignore=([4,5,6,8].includes(n)?70:30);
           }
           if(id===124){

@@ -212,3 +212,40 @@ function display(x,slot,locale='zh'){
   }
   console.log('05 converted parameters, different resistances and displayed totals OK');
 }
+
+{
+  function dragons(c1,a4,bo){
+    const x=build(123,{'命座1':c1,'肇象熔炼':a4,'命座6':1},{},{bo,bK:50,bs:100});
+    const rows=x.hits(2);
+    const black=rows.find(r=>r.name.includes('黑蚀之龙'));
+    assert.equal(black.ignore,70);
+    assert.equal(rows.find(r=>r.name.includes('白焰之龙')).ignore,30);
+    // No fixed tick count in this calculator. Send one actual tick through
+    // the totals path as well, without adding a fictitious rotation to the UI.
+    const attacks=C.attacks;
+    try{
+      C.attacks=()=>[...rows,{name:'tick check',el:'pyro',type:'burst',parts:[{row:black,mult:1}]}];
+      return display(x,2);
+    }finally{C.attacks=attacks}
+  }
+  for(const bo of [2500,1700,3300])for(const a4 of [1,0,1]){
+    const off=dragons(0,a4,bo),on=dragons(1,a4,bo);
+    const original=bo*2.33712*(a4?1+Math.min(.75,bo*.0003):1);
+    for(const [i,m] of [1,1.5,2].entries()){
+      const tick=a=>a.singles.find(r=>r.title.includes('黑蚀之龙')).values[i];
+      const total=(a,k)=>a.totals.find(r=>r.title.includes(k)).values[i];
+      near(tick(off),original*m);
+      near(tick(on)-tick(off),1.5*bo*m,'06 tick C1');
+      near(total(on,'tick check'),tick(on));
+      near(total(off,'tick check'),tick(off));
+      const start=a=>a.singles.filter(r=>r.title.includes('黑度法'));
+      assert.equal(start(on).length,3);
+      start(on).forEach((r,k)=>near(r.values[i]-start(off)[k].values[i],1.5*bo*m));
+      near(total(on,'黑度法')-total(off,'黑度法'),4.5*bo*m);
+      near(total(on,'白化法'),total(off,'白化法'));
+      near(on.singles.find(r=>r.title.includes('白焰之龙')).values[i],
+        off.singles.find(r=>r.title.includes('白焰之龙')).values[i]);
+    }
+  }
+  console.log('06 base before C1, bridge single/total, Q openers and white dragon OK');
+}

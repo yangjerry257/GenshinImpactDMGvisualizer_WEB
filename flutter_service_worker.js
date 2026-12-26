@@ -5,7 +5,7 @@ const MANIFEST = 'flutter-app-manifest' + scopeKey;
 const TEMP = 'flutter-temp-cache' + scopeKey;
 const CACHE_NAME = 'flutter-app-cache' + scopeKey;
 
-const RESOURCES = {"/": "cfd9f11bd1809db7fac54f8de334bfd5",
+const RESOURCES = {"/": "c9d9c43ed81fb1d1bf90bdf6d9a539ec",
 "adview.html": "ad543eabeccdfd68e5737c3dd36f0da8",
 "assets/AssetManifest.bin": "c3b8c24a10da961113bdb83ca6b0a432",
 "assets/AssetManifest.json": "cd426d714fd3f9a8b48141053d29196a",
@@ -1544,11 +1544,11 @@ const RESOURCES = {"/": "cfd9f11bd1809db7fac54f8de334bfd5",
 "icons/ms-icon-310x310.png": "a12f04337d6143b3539ea70fbeea6c96",
 "icons/ms-icon-70x70.png": "4107a56871634c033816d1dac7a25fb5",
 "icons/site.webmanifest": "053100cb84a50d2ae7f5492f7dd7f25e",
-"index.html": "cfd9f11bd1809db7fac54f8de334bfd5",
+"index.html": "c9d9c43ed81fb1d1bf90bdf6d9a539ec",
 "main.dart.js": "ebee35d8c0f926b3931a0eaabc7765cf",
 "manifest.json": "9a12880fca61e17bf0e2dcae9f0e3afd",
 "update/bridge.js": "05952d647c0885362d19d8c5ade6ad54",
-"update/combat.js": "3188dcd9e1b841bb05314b4ac63314a2",
+"update/combat.js": "6ecb054bb4fb04f9f59935830b8bd0a9",
 "update/equipment.js": "a8f3ff3db229746f90ed23812dd129ab",
 "update/lang.js": "23c39818ab39d1768303c145df37daa6",
 "update/party.js": "02b3851eb5b297c10a822682aae2eda6",
