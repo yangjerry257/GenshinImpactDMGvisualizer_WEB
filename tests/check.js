@@ -118,6 +118,13 @@ function party(id,mode,element='pyro'){
 }
 
 const mock={bo:2011,as:41766,cu:2011,ap:711,bK:57,bs:197,FR:.9,FQ:.9,ai4:.9,ai5:.9,vv:.9};
+const partySources=GIParty.groups.flatMap(([,codes])=>codes.map(code=>{
+  assert.ok(GIParty.specs[code]?.controls.length,'missing party controls '+code);
+  return 'party:'+GIParty.toId(code);
+}));
+assert.equal(new Set(partySources).size,partySources.length,'duplicate party sources');
+assert.equal(partySources.length,56);
+assert.deepEqual(Object.keys(GIParty.specs).sort(),GIParty.groups.flatMap(([,codes])=>codes.map(String)).sort());
 let checks=0;
 for(const mode of ['off','default','max','one']){
   for(const id in chars)for(let talent=1;talent<=15;talent++)for(let c=0;c<=6;c++){
@@ -162,7 +169,7 @@ for(const mode of ['off','default','max','one']){
       sources.push(source);
       apply(choose(mode),addInto({}));
     });
-    assert.equal(sources.length,55);
+    assert.deepEqual(sources,partySources);
   }
 }
 
@@ -1231,4 +1238,4 @@ assert.equal(GICombat.amplify('cryo',{state:{amplify:2}},{a7:125}),1.875);
   GIUpdate.restore(null);
 }
 
-console.log('OK: 34 character records, 73 weapons, 14 sets, 54 team sources, '+checks+' skill rows.');
+console.log('OK: 34 character records, 73 weapons, 14 sets, '+partySources.length+' team sources, '+checks+' skill rows.');

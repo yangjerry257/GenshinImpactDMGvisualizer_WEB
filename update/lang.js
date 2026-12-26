@@ -1,6 +1,11 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '月兆角色本人无法触发':['Moonsign characters cannot trigger this','月兆キャラ本人は発動不可'],
+  '非月兆角色 E/Q 后20秒':['Non-Moonsign · 20s after E/Q','月兆を持たないキャラ・E/Q後20秒'],
+  '满辉时月曜增伤至多36%':['Ascendant · up to 36% Lunar DMG','満照時に月反応ダメージ最大+36%'],
+  '最后触发':['Last caster','最後に発動'],
+  '本人':['Self','自身'],
   '祷歌转化·单次':['Pale Hymn conversion per hit','蒼の祈りで変化・1回'],
   '需苍色祷歌·未生效':['Requires Pale Hymn · inactive','蒼の祈りが必要・無効'],
   '享受祷歌且不消耗':['Pale Hymn bonus without spending stacks','蒼の祈りの効果あり・消費なし'],

@@ -3,12 +3,12 @@
 // toggle chip, with inline dropdowns for levels/stacks/refinement and
 // centered sliders shown when a stat-scaling effect is active.
 const GIParty = (() => {
-  const toId=code=>code==='polestar'?'polestar':code<0?'10000005'+code:String(code<1000?10000000+code:code);
+  const toId=code=>typeof code==='string'&&!Number.isFinite(+code)?code:code<0?'10000005'+code:String(code<1000?10000000+code:code);
   const unlock={ '-1':1,95:2,97:4,99:2,100:4,101:2,105:6,108:4,121:1,128:4 };
   const groups=[
     ['artifact',[15037,15042,15045,15048]],
     ['character',[
-      'polestar',
+      'polestar','moonsign',
       95,97,99,100,101,103,105,106,107,
       -1,-2,108,109,110,112,113,
       116,119,120,121,122,123,124,125,126,127,128,130,131,132,
@@ -17,6 +17,7 @@ const GIParty = (() => {
     ['weapon',[11516,11518,12517,13514,13515,14517,14520,14523,14524,15437,15516]]
   ];
   const meta={
+    moonsign:['非月兆角色','月曜增伤','Non-Moonsign','Lunar DMG','月兆を持たないキャラ','月反応ダメージ'],
     polestar:['极星辉域','冰雷伤/物理抗性','Polestar Field','Cryo·Electro/Phys RES','極星領域','氷雷ダメージ/物理耐性'],
     15037:['烬城4','增伤','Scroll 4pc','DMG','絵巻4','ダメージ'],
     15042:['纺月4','精通/月曜','Silken Moon 4pc','EM/Lunar','紡月4','熟知/月反応'],
@@ -64,7 +65,7 @@ const GIParty = (() => {
     14524:['','生命转攻击力','','HP to ATK','','HP→攻撃力']
   };
   const elements={
-    polestar:'cryo',
+    polestar:'cryo',moonsign:'hydro',
     '-1':'pyro','-2':'cryo',95:'hydro',97:'electro',99:'dendro',100:'geo',101:'dendro',
     103:'geo',105:'electro',106:'pyro',107:'cryo',108:'anemo',109:'anemo',110:'electro',
     112:'cryo',113:'anemo',116:'electro',119:'dendro',120:'electro',121:'hydro',122:'dendro',
@@ -123,6 +124,13 @@ const GIParty = (() => {
     const constellation=mode&&c2?300:0;
     return {mode,scaled,sharing,constellation,total:scaled+sharing+constellation};
   }
+  // Only the last Skill/Burst caster matters. A weaker trigger replaces the previous one.
+  function gleamBonus(el,panel){
+    const n=['pyro','electro','cryo'].includes(el)?panel.atk*.009:
+      el==='hydro'?panel.hp*.0006:el==='geo'?panel.def*.01:
+      ['anemo','dendro'].includes(el)?panel.em*.0225:0;
+    return Math.min(36,Math.max(0,n));
+  }
   function apply(code,s,choose,add){
     const el=s.element;
     const on=label=>choose(label,1);
@@ -148,6 +156,19 @@ const GIParty = (() => {
         s.polar=layers;
         add('cryo electro',layers?28+layers:20);
         add('physicalShred',40);
+      }
+      return;
+    }
+    if(code==='moonsign'){
+      const enabled=on('启用'), moon=choose('月兆',2,1,1), last=choose('最后触发',8,1,1);
+      const panel={atk:atk(),hp:hp(),def:def(),em:em()};
+      if(enabled&&moon===2){
+        if(last===8){
+          if(s.moonsignBearer)return;
+          // Live stats are available to UI probes, but only after bonuses() in a calculation.
+          s.gleamSelf=true;
+          if(s.atk!=null)add('lunar',gleamBonus(el,s));
+        }else add('lunar',gleamBonus(['','pyro','hydro','electro','cryo','geo','anemo','dendro'][last],panel));
       }
       return;
     }
@@ -507,6 +528,17 @@ const GIParty = (() => {
   const emSlider=(init,showWhen)=>({key:'队友元素精通',label:'队友元素精通',min:0,max:2000,init,showWhen});
   const anyOn=(...keys)=>sel=>keys.some(k=>(sel[k]||0)>0);
   const specs={
+    moonsign:{controls:[
+      {key:'启用',label:'非月兆角色 E/Q 后20秒',fallback:'满辉时月曜增伤至多36%'},
+      {drop:'月兆',label:'队伍月兆等级',init:1,items:[[1,'初辉'],[2,'满辉']],width:115},
+      {drop:'最后触发',label:'最后触发',init:1,width:98,
+        items:[[1,'火'],[2,'水'],[3,'雷'],[4,'冰'],[5,'岩'],[6,'风'],[7,'草'],[8,'本人']]}
+    ],sliders:[
+      atkSlider(2500,s=>s['启用']&&[1,3,4].includes(s['最后触发']??1)),
+      hpSlider(400,s=>s['启用']&&s['最后触发']===2),
+      defSlider(3000,s=>s['启用']&&s['最后触发']===5),
+      emSlider(1000,s=>s['启用']&&[6,7].includes(s['最后触发']))
+    ]},
     polestar:{controls:[
       {key:'启用',label:'极星辉域'},
       {drop:'极星辉域层数',label:'极星辉域层数',min:0,max:12,init:0,width:54}
@@ -790,5 +822,5 @@ const GIParty = (() => {
     const code=id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
     return unlock[code]?' C'+unlock[code]:'';
   }
-  return {configure,apply,requirement,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
+  return {configure,apply,requirement,gleamBonus,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
 })();

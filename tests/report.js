@@ -678,3 +678,66 @@ function nativeReactions($){
   }
   console.log('11b Nahida self/ally, Nascent, Ascendant, 1.50/1.72/1.72/1.98 and CR cap OK');
 }
+
+{
+  const cfg=(last,opt={})=>({'party:moonsign':{'启用':1,'月兆':2,'最后触发':last,...opt}});
+  const fire=cfg(1,{'队友攻击力':4000,'队友生命上限 / 100':300});
+  let x=build(122,{},fire,{ap:1000});
+  near(x.v.lunar,36,'15 Pyro');
+  const menu=controls(x,'party').menus.find(m=>m.items.some(i=>i.label==='火')&&m.items.length===8);
+  assert.ok(menu);
+  menu.cb.$1(2);
+  x=x.recalc();
+  near(x.v.lunar,18,'15 later Hydro replaces 36');
+  const saved=U.serialize();
+  U.restore(saved);
+  x=x.recalc();
+  near(x.v.lunar,18);
+  for(const [lang,key] of [['zh',/非月兆/],['en',/non-Moonsign/i],['ja',/月兆を持たない/]])
+    assert.ok(controls(x,'party',lang).get(key).label.includes('18%'));
+  x=controls(x,'party').get(/非月兆/).tap();
+  near(x.v.lunar||0,0);
+  x=controls(x,'party').get(/非月兆/).tap();
+  near(x.v.lunar,18);
+  for(const [last,key,cap] of [[1,'队友攻击力',4000],[2,'队友生命上限 / 100',600],
+    [3,'队友攻击力',4000],[4,'队友攻击力',4000],[5,'队友防御力',3600],
+    [6,'队友元素精通',1600],[7,'队友元素精通',1600]]){
+    for(const [value,want] of [[cap/2,18],[cap,36],[cap+100,36],[0,0]]){
+      const y=build(150,{},cfg(last,{[key]:value}),{ap:1000});
+      near(y.v.lunar||0,want);
+      for(const row of [direct('lunarBloom','dendro'),...parts.slice(0,2)]){
+        const raw=y.damage(row)[0], no=C.reaction(row,{...y.v,lunar:0},y.$)[0];
+        near(raw/no,(3+want/100)/3,'15 EM additive');
+      }
+      near(y.damage(parts[2])[0],C.reaction(parts[2],{...y.v,lunar:0},y.$)[0]);
+    }
+    for(const off of [{'月兆':0},{'月兆':1},{'启用':0}])
+      near(build(150,{},cfg(last,off)).v.lunar||0,0);
+  }
+  const panel={bo:4000};
+  const self=build(106,{},cfg(8),panel);
+  near(self.v.lunar,36);panel.bo=2000;near(self.recalc().v.lunar,18);
+  near(build(106,{},{...cfg(8),...ally(131,{'战技':1,'队友攻击力':3200})},panel).v.lunar,22.32);
+  near(build(95,{},cfg(8),{as:30000}).v.lunar,18);
+  near(build(103,{},cfg(8),{cu:1800}).v.lunar,18);
+  near(build(109,{},cfg(8),{ap:800}).v.lunar,18);
+  for(const id of [116,119,120,122,125,126,130])near(build(id,{},cfg(8)).v.lunar||0,0);
+  near(build(122,{},{...fire,...ally(121,{'6命':1})}).v.lunar,51);
+  U.restore(null);
+  near(self.recalc().v.lunar||0,0);
+  console.log('15 last caster 36 -> 18, seven elements, live self stats, cap and expiry OK');
+}
+
+function switchTo(x,code,element){
+  x.m.y=idOf(code);
+  return U.prepare(x.m,{bj:{h:()=>({h:(_,k)=>k==='element'?element:80})}});
+}
+{
+  const x=build(122,{},{'party:moonsign':{'启用':1,'月兆':2,'最后触发':2,'队友生命上限 / 100':300}});
+  const saved=U.serialize();
+  near(x.v.lunar,18);
+  near(switchTo(x,120,'electro').lunar||0,0);
+  near(switchTo(x,122,'dendro').lunar||0,0);
+  switchTo(x,120,'electro'); U.restore(saved);
+  near(switchTo(x,122,'dendro').lunar,18);
+}

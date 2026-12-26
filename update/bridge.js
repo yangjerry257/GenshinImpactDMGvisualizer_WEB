@@ -63,6 +63,7 @@ const GIUpdate = (() => {
   const locale=(A,ctx)=>({zh:'CN',ja:'JP'})[A.cj(ctx).slice(0,2)]||'EN';
   function label(id,A,ctx){
     const key=String(id).replace(/^party:|^@/,'');
+    if(key==='moonsign')return GICombat.translate('非月兆角色 E/Q 后20秒',locale(A,ctx));
     if(key==='polestar')return GICombat.translate('极星辉域',locale(A,ctx));
     const data=artifacts[key]||weapons[key]||GIValues.party[key]||characters[key];
     const lang=locale(A,ctx);
@@ -70,10 +71,17 @@ const GIUpdate = (() => {
       (/^party:|^@/.test(id)?GIParty.requirement(id):'');
   }
 
-  let active={}, groups=[];
+  let active={}, groups=[], lastCharacter;
+  // Simulated triggers belong to the current build. Explicit restores below
+  // are authoritative, even when the save selects another character.
+  const resetOnSwitch=new Set(['party:moonsign']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
-    const state={id,level:model.z,cons:model.ax,levels:[model.Q,model.as,model.at],
+    if(lastCharacter&&lastCharacter!==id)
+      for(const source of resetOnSwitch)delete choices[source];
+    lastCharacter=id;
+    const state={id,moonsignBearer:!!ch?.talentdata.some(t=>t.CNname?.startsWith('月兆祝赐')),
+      level:model.z,cons:model.ax,levels:[model.Q,model.as,model.at],
       element:B.bj.h(0,id)?.h(0,'element'),
       energy:B.bj.h(0,id)?.h(0,'energy')??100};
     const stats={atk:0,hp:0,def:0,em:0,er:0,cr:0,cd:0,heal:0,superconduct:0,
@@ -279,6 +287,7 @@ const GIUpdate = (() => {
     $.fR+=v.burst||0;
     $.cd+=(v.damage||0)+Math.min(v.atkToDamageCap||0,$.bo/1000*(v.atkToDamage||0));
     s.atk=$.bo;s.hp=$.as;s.def=$.cu;s.em=$.ap;s.er=$.eh;
+    if(s.gleamSelf)v.lunar=(v.lunar||0)+GIParty.gleamBonus(s.element,s);
   }
   // Add each extra source to the original panel and its stacked bar. Keep the
   // weapon substat and character ascension separate from conditional effects.
@@ -547,7 +556,8 @@ const GIUpdate = (() => {
             const onGains=grp.probe({...baseOverrides,[ctrl.key]:activeMode});
             const offGains=grp.probe({...baseOverrides,[ctrl.key]:0});
             const delta=diffGains(onGains,offGains);
-            const detail=ctrl.detail?GICombat.translate(ctrl.detail,lang):
+            const detail=code==='moonsign'&&getVal(grp,'最后触发')===8&&active.state.moonsignBearer?
+              GICombat.translate('月兆角色本人无法触发',lang):ctrl.detail?GICombat.translate(ctrl.detail,lang):
               ([GICombat.summary(delta,lang),ctrl.extra?GICombat.translate(ctrl.extra,lang):''].filter(Boolean).join(' · ')||
                 (ctrl.fallback?GICombat.translate(ctrl.fallback,lang):''));
             const title=ctrl.label?GICombat.translate(ctrl.label,lang):
@@ -1549,12 +1559,13 @@ const GIUpdate = (() => {
     return Object.keys(data).length?JSON.stringify(data):'';
   }
   function restore(text){
+    lastCharacter=undefined;
     for(const key of Object.keys(choices))delete choices[key];
     if(typeof text!=='string'||!text)return;
     let data;
     try{data=JSON.parse(text)}catch{return}
     for(const [source,params] of Object.entries(data||{})){
-      if(!/^(?:party(?::polestar)?|reaction|(?:party:)?\d{5,8}(?:-[12])?)$/.test(source)||!params)continue;
+      if(!/^(?:party(?::polestar|:moonsign)?|reaction|(?:party:)?\d{5,8}(?:-[12])?)$/.test(source)||!params)continue;
       const values=Object.entries(params).filter(([,v])=>Number.isFinite(v));
       if(values.length)choices[source]=Object.fromEntries(values);
       // Only the old party dropdown used 1 as its C6 default. Keep personal odd values unresolved.
