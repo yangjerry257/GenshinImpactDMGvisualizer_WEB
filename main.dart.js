@@ -31960,6 +31960,7 @@ if($.p8){a2=$.zM
 a3=$.b5k().h(0,$.vp)
 a3.toString
 a2=a2*(a3+($.p7?20:0))/100}else a2=0
+if(a2)(extra.state.atkGrants??={}).bennettBurst={attribute:"baseAtk",amount:a2}
 if($.po){a3=$.A_
 a4=$.b5p().h(0,$.vD)
 a4.toString

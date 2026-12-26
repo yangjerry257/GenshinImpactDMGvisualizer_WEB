@@ -583,3 +583,62 @@ function nativeReactions($){
   near(x.v.flatAtk,675);near(x.v.cryoShred||0,0);near(U.ignoreDef(),0);
   console.log('13 Nicole self/ally grants, C2/C6, party promotion, cap and displayed grants OK');
 }
+
+{
+  const nicole=mode=>ally(131,{'战技':mode,'队友攻击力':3200,'队友战技等级':10});
+  const columbina=ally(125,{'2命':1,'月曜类型':1,'队友生命上限 / 100':480});
+  const voya=ally(140,{'1命':1,'队友生命上限 / 100':500});
+  const iansan=ally(110,{'爆发':1,'队友攻击力':2500,'队友爆发等级':10,'夜魂值（42起高档）':54});
+  const both=ally(131,{'战技':2,'2命':1,'队友攻击力':3200});
+  const c2=ally(131,{'战技':1,'2命':1,'队友攻击力':3200});
+  const ine=(allies,enabled=1)=>build(116,{'参数重构':enabled,'命座1':1},allies,{bo:1600});
+  // Unverified pairs (Voya C1 and Iansan Q) are compatibility controls only.
+  for(const [sources,atk,em] of [[nicole(1),2080,96],[columbina,2080,124.8],
+    [nicole(2),2380,114],[c2,2380,114],[both,2680,132],[{},1600,96],
+    [voya,2000,120],[iansan,2275,136.5],[{...both,...columbina},3160,160.8],
+    [{...nicole(1),...voya,...iansan},3155,160.5],[nicole(0),1600,96]]){
+    const x=ine(sources);
+    near(x.$.bo,atk);
+    near(x.$.ap,em,'14 Ineffa');
+    near(x.v.lunarCharged,Math.min(50,atk*.025));
+    assert.ok(controls(x,'character').get(/全相重构协议/).label.includes('+'+em));
+    const saved=U.serialize();
+    U.restore(saved);
+    near(x.recalc().$.ap,em);
+    near(ine(sources,0).$.ap,0);
+    near(ine(sources).$.ap,em);
+  }
+  const grants=ine({...both,...columbina,...voya,...iansan}).v.state.atkGrants;
+  for(const [name,attribute,amount] of [['nicoleSkill','atk',480],['nicoleSharing','fixed',300],
+    ['nicoleC2','fixed',300],['columbinaC2','hp',480],['voyaC1','hp',400],['iansanBurst','atk',675]]){
+    assert.equal(grants[name].attribute,attribute);near(grants[name].amount,amount);
+  }
+  // Other ATK readers are not globally debuffed.
+  near(build(120,{},nicole(1),{bo:1000}).$.ap,118.4);
+  near(ine(ally(131,{'战技':1,'队友攻击力':5000})).$.ap,96);
+  // Read the local Q table and exercise the actual native Bennett branch.
+  const q=JSON.parse(mainSource.match(/"b5k",\(\)=>A\.aJ\((\[[0-9.,]+\])/)[1]);
+  const ratio=q[q.findIndex((n,i)=>i%2===0&&n===10)+1];
+  const from='if($.p8){a2=$.zM',to='if($.po){a3=$.A_';
+  for(const marker of [from,to])assert.equal(mainSource.split(marker).length,2);
+  const snippet=mainSource.slice(mainSource.indexOf(from),mainSource.indexOf(to));
+  for(const enabled of [true,false,true])for(const c1 of [false,true]){
+    const opts={'虚己之赐 / 圣祝之引':1,'命座4':1,'魔导·秘仪':1};
+    const x=build(131,opts);
+    const extra=U.prepare(x.m,{bj:{h:()=>({h:(_,k)=>k==='element'?'pyro':80})}});
+    const $={...stats,l:x.m.y,p8:enabled,p7:c1,zM:100000/(ratio+(c1?20:0)),vp:10,b5k:()=>({h:()=>ratio})};
+    const context={$,extra};
+    vm.runInNewContext(snippet,context);
+    near(context.a2,enabled?1000:0);
+    $.bo+=context.a2;
+    U.bonuses($,extra);
+    const total=enabled?3875:2875;
+    near($.bo,total); near(extra.state.giftPaid.scaled,375);
+    near(extra.hitFlat,total*.7);near(extra.projectionFlat,total*3);
+    near(extra.state.atkGrants?.bennettBurst?.amount||0,enabled?1000:0);
+    const row=C.attacks(JSON.parse(fs.readFileSync('assets/assets/character/10000131.json','utf8')),1,extra,'CN')
+      .find(r=>r.name==='虚己之赐·攻击力');
+    near(C.base(row.terms,$),375);
+  }
+  console.log('14 source-specific conversion, two fixed grants, full ATK readers, native Bennett OK');
+}

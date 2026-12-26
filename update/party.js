@@ -131,6 +131,11 @@ const GIParty = (() => {
     const hp=(init=400)=>100*choose('队友生命上限 / 100',900,init);
     const def=(init=3000)=>choose('队友防御力',5000,init);
     const atk=(init=2500)=>choose('队友攻击力',6000,init);
+    const grantAtk=(source,attribute,amount)=>{
+      // Probes use shallow state copies. Never mutate a live grant in a probe.
+      s.atkGrants={...s.atkGrants,[source]:{attribute,amount}};
+      add('flatAtk',amount);
+    };
     const level=()=>talent('队友战技等级');
     const burst=()=>talent('队友爆发等级');
     let n,m,c,r,k;
@@ -255,7 +260,7 @@ const GIParty = (() => {
       case 110:
         if(on('爆发')){
           r=burst();n=choose('夜魂值（42起高档）',54,54);
-          add('flatAtk',Math.min(data.q4[r],atk(2500)*(n>=42?data.q2[r]:n*data.q3[r])));
+          grantAtk('iansanBurst','atk',Math.min(data.q4[r],atk(2500)*(n>=42?data.q2[r]:n*data.q3[r])));
         }
         if(on('2命'))add('atk',30);
         if(on('6命'))add('damage',25);
@@ -337,7 +342,8 @@ const GIParty = (() => {
         if(c6)elev+=7;
         if(elev)add('lunarElevation',elev);
         if(c2||c6)k=choose('月曜类型',3,1,1);
-        if(c2&&k)add(['','flatAtk','em','flatDef'][k],n*(k===2?.0035:.01));
+        if(c2&&k===1)grantAtk('columbinaC2','hp',n*.01);
+        else if(c2&&k)add(k===2?'em':'flatDef',n*(k===2?.0035:.01));
         if(c6&&k)add('hydroCD '+['','electroCD','dendroCD','geoCD'][k],80);
         break;
       }
@@ -388,7 +394,9 @@ const GIParty = (() => {
         if(mode){
           r=level();
           s.partyNicole=nicoleGrant(mode,c2,n,data.e5[r],data.e6[r]);
-          add('flatAtk',s.partyNicole.total);
+          grantAtk('nicoleSkill','atk',s.partyNicole.scaled);
+          if(s.partyNicole.sharing)grantAtk('nicoleSharing','fixed',s.partyNicole.sharing);
+          if(s.partyNicole.constellation)grantAtk('nicoleC2','fixed',s.partyNicole.constellation);
         }
         if(tQ)add('projection',data.q2[burst()]*100);
         if(hex)add('projectionFlat',3*n);
@@ -431,7 +439,7 @@ const GIParty = (() => {
         if(tE)add('hydroShred cryoShred',100*data.e8[level()]);
         if(vortex)add('anemoShred',35);
         if(chorus)add(...songBonus(n,vortex));
-        if(c1)add('flatAtk',n*.008);
+        if(c1)grantAtk('voyaC1','hp',n*.008);
         if(c2){
           if(vortex)add('starSwirlCD',60);
           else add('hydroCD cryoCD',50);

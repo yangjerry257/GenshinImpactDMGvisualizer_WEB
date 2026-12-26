@@ -184,6 +184,13 @@ const GIUpdate = (() => {
     active=stats;
     return stats;
   }
+  // Exclude only verified source/receiver pairs. The displayed ATK and
+  // direct damage readers keep the entire grant, including both fixed 300s.
+  function conversionAtk(s,atk,receiver){
+    if(receiver==='nicoleGift')return atk-(s.atkGrants?.bennettBurst?.amount||0);
+    if(receiver==='ineffaReconstruction')return atk-(s.atkGrants?.nicoleSkill?.amount||0);
+    return atk;
+  }
   function bonuses($,v){
     const s=v.state;
     const group=groups.find(g=>g.source===s.id);
@@ -191,13 +198,15 @@ const GIUpdate = (() => {
       if(!n||!group)return;
       group.gains[key]=(group.gains[key]||0)+n;
     }
-    if(s.code===131)s.giftPaid=GIParty.nicoleGrant(s.gift,s.c2,$.bo,s.giftScale,s.giftCap);
+    if(s.code===131)s.giftPaid=GIParty.nicoleGrant(s.gift,s.c2,
+      conversionAtk(s,$.bo,'nicoleGift'),s.giftScale,s.giftCap);
     const gift=s.giftPaid?.total??(s.gift?Math.min(s.giftCap,$.bo*s.giftScale):0);
     const flatAtk=gift+(s.moonBuff===1?$.as*.01:0)+(s.songHeal?$.as*.008:0);
     if(flatAtk){$.bo+=flatAtk;$.b8E+=flatAtk;gain('flatAtk',flatAtk)}
     if(s.moonBuff===3){$.cu+=$.as*.01;$.b8F+=$.as*.01;gain('flatDef',$.as*.01)}
     const cap=s.code===116?Infinity:s.code===120&&s.c4?220:160;
-    const em=Math.min(cap,$.bo*(v.atkToEM||0))+$.cu*(v.defToEM||0)+(s.moonBuff===2?$.as*.0035:0);
+    const emBasis=s.code===116?conversionAtk(s,$.bo,'ineffaReconstruction'):$.bo;
+    const em=Math.min(cap,emBasis*(v.atkToEM||0))+$.cu*(v.defToEM||0)+(s.moonBuff===2?$.as*.0035:0);
     if(em){
       $.ap+=em; $.bj3+=em;
       gain('em',em);
@@ -992,7 +1001,7 @@ const GIUpdate = (() => {
           case 116: // Ineffa
             if(isTal){
               const up=fmt(Math.min(14,atk*.007),1);
-              const emAdd=fmt(atk*.06,0);
+              const emAdd=fmt(conversionAtk(active.state,atk,'ineffaReconstruction')*.06,2);
               addStatic(pick('月兆祝赐·象拟中继: 月感电基础伤害 +'+up+'%','Moonsign Benediction: Lunar-Charged base +'+up+'%','月兆の祝福: 月感電基礎 +'+up+'%'));
               addToggle(byName('参数重构'),pick('全相重构协议: 元素精通 +'+emAdd,'Panoramic Permutation Protocol: EM +'+emAdd,'再構築プロトコル: 元素熟知 +'+emAdd));
             }else{
