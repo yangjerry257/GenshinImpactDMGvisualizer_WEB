@@ -741,3 +741,60 @@ function switchTo(x,code,element){
   switchTo(x,120,'electro'); U.restore(saved);
   near(switchTo(x,122,'dendro').lunar,18);
 }
+
+{
+  const dream={'梦浮':1}, next='廓然梦生·下次周期命中', exclude='不可转化精通';
+  const hit={...dream,[next]:1};
+  const panel={ap:1000,bo:2500,bK:50,bs:100};
+  let x=build(109,hit,ally(109,{'战技':1}),panel,swirlLight);
+  near(x.$.ap,1100,'16 Dreamdrifter self');
+  near(x.v.swirl,495);near(x.v.starSwirl,49.5);
+  const saved=U.serialize();
+  for(let i=0;i<3;i++){
+    U.restore(saved);x=x.recalc();near(x.$.ap,1100);
+    const [cast,tick,star]=x.hits(1);
+    near(C.base(cast.terms,x.$),2598.48);
+    near(C.base(tick.terms,x.$),2021.04+11000);
+    assert.equal(tick.type,'skill');assert.equal(tick.reaction,undefined);
+    assert.equal(star.reaction,'starSwirl');assert.ok(!star.indirect);
+    assert.equal(star.el,'anemo');near(C.base(star.terms,x.$),11000);
+    near(x.damage(star)[0],11000*(1+6*1100/3100+.495));
+    assert.ok(!x.hits(2).some(r=>r.reaction||r.terms?.some(([k,v])=>k==='allEM'&&v===1000)));
+  }
+  for(const [lang,per,chip] of [['zh',/每100点精通/,/廓然梦生/],['en',/per 100 EM/,/Vast Be the Dream/],['ja',/元素熟知100ごと/,/廓然夢生/]]){
+    const ui=controls(x,'character',lang);
+    assert.match(ui.get(per).label,/45%.*4.5%/);
+    assert.ok(ui.buttons.some(b=>chip.test(b.label)&&b.label.includes('2.5')));
+    const disp=display(x,1,lang);
+    assert.equal(disp.singles.length,2);
+    assert.equal(disp.totals.length,1);
+    [1,1.5,2].forEach((f,i)=>{
+      near(disp.singles[1].values[i],13021.04*f);
+      near(disp.totals[0].values[i],x.damage(x.hits(1)[2])[i]);
+    });
+  }
+  x=controls(x,'character').get(/每100点精通/).tap();
+  near(x.$.ap,1000);assert.equal(x.hits(1).length,2);
+  x=controls(x,'character').get(/每100点精通/).tap();
+  near(x.$.ap,1100);assert.equal(x.hits(1).length,2);
+  const noLight=build(109,hit,{},panel);
+  assert.equal(noLight.hits(1).length,2);
+  near(C.base(noLight.hits(1)[1].terms,noLight.$),13021.04);
+  for(const [opt,expected] of [[{[next]:1},1000],[dream,1100],[{...dream,[exclude]:200},1080],
+    [{...dream,[exclude]:2000},1000]]){
+    const a=build(109,opt,{},panel,swirlLight);
+    near(a.$.ap,expected);assert.equal(a.hits(1).length,2);
+    near(C.base(a.hits(1)[1].terms,a.$),2021.04);
+  }
+  const fixed=build(109,dream,{},{ap:1000/1.1});
+  near(fixed.$.ap,1000);near(fixed.v.swirl,450);near(fixed.v.starSwirl,45);
+  const mate=opt=>build(143,{},ally(109,{'战技':1,'队友元素精通':1000,...opt}),{ap:500});
+  const y=mate({});
+  near(y.v.em,100);near(y.$.ap,600);near(y.v.swirl,450);near(y.v.starSwirl,45);
+  near(mate({[exclude]:200}).v.em,80);near(mate({'战技':0}).v.em,0);
+  near(mate({'1命':1}).v.swirlFlat,11000);
+  near(build(109,hit,ally(108,{'4命':1}),panel).$.ap,1166);
+  const z=mate({});near(switchTo(z,109,'anemo').em,0);
+  near(switchTo(z,143,'anemo').em,0);
+  console.log('16 1000 -> 1100/+100, tick +11000, direct star row, fixed 450/45 and no feedback OK');
+}

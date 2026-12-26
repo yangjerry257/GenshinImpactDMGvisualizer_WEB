@@ -131,6 +131,7 @@ const GIParty = (() => {
       ['anemo','dendro'].includes(el)?panel.em*.0225:0;
     return Math.min(36,Math.max(0,n));
   }
+  const dreamShare=(em,excluded)=>Math.max(0,em-excluded)*.1;
   function apply(code,s,choose,add){
     const el=s.element;
     const on=label=>choose(label,1);
@@ -272,7 +273,12 @@ const GIParty = (() => {
       case 109:{
         const tE=on('战技'), c1=on('1命'), c2=on('2命'), c6=on('6命');
         if(tE||c1||c2)n=em(1000);
-        if(tE){r=level();add('swirl',n*data.e2[r]);add('starSwirl',n*data.e6[r]);}
+        if(tE){
+          r=level();
+          // Keep the existing input as settled EM for Skill and mark calculations.
+          add('swirl',n*data.e2[r]);add('starSwirl',n*data.e6[r]);
+          add('em',dreamShare(n,choose('不可转化精通',2000)));
+        }
         if(c1){add('swirlFlat',n*11);add('anemoReactionSwirlFlat',n*5.5);}
         if(c2)add('pyro hydro cryo electro',n*.04);
         if(c6){s.swirlCrit=true;add('starSwirlCR',10);add('starSwirlCD',20);}
@@ -604,12 +610,15 @@ const GIParty = (() => {
     ]},
     108:{controls:[{key:'4命',tag:'4命'}]},
     109:{controls:[
-      {key:'战技',tag:'战技'},
+      {key:'战技',tag:'梦浮·分享可转化精通10%'},
       lvDrop('队友战技等级','战技等级'),
       {key:'1命',tag:'1命'},
       {key:'2命',tag:'2命'},
       {key:'6命',tag:'6命',extra:'扩散可暴击'}
-    ],sliders:[emSlider(1000,anyOn('战技','1命','2命'))]},
+    ],sliders:[
+      {...emSlider(1000,anyOn('战技','1命','2命')),label:'队友精通·结算或标记时'},
+      {key:'不可转化精通',label:'不可转化精通',min:0,max:2000,init:0,showWhen:anyOn('战技')}
+    ]},
     110:{controls:[
       {key:'爆发',tag:'爆发'},
       lvDrop('队友爆发等级','爆发等级'),
@@ -822,5 +831,5 @@ const GIParty = (() => {
     const code=id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
     return unlock[code]?' C'+unlock[code]:'';
   }
-  return {configure,apply,requirement,gleamBonus,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
+  return {configure,apply,requirement,gleamBonus,dreamShare,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
 })();

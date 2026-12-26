@@ -1,6 +1,11 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '不可转化精通':['EM excluded from sharing','変換対象外の熟知'],
+  '队友精通·结算或标记时':['Ally EM at hit or mark','命中・印付与時の味方熟知'],
+  '梦浮·分享可转化精通10%':['Dreamdrifter · share 10% of eligible EM','夢浮かみ・変換可能な熟知の10%を全員に付与'],
+  '廓然梦生·下次周期命中':['Vast Be the Dream · after Swirl or Stellar Swirl, next tick +1000% EM (once per 2.5s)','廓然夢生・拡散か星拡散後、次の継続攻撃に熟知の1000%を加算（2.5秒に1回）'],
+  '廓然梦生·直伤星扩散':['Vast Be the Dream · Direct Stellar Swirl','廓然夢生・星拡散の直接ダメージ'],
   '月兆角色本人无法触发':['Moonsign characters cannot trigger this','月兆キャラ本人は発動不可'],
   '非月兆角色 E/Q 后20秒':['Non-Moonsign · 20s after E/Q','月兆を持たないキャラ・E/Q後20秒'],
   '满辉时月曜增伤至多36%':['Ascendant · up to 36% Lunar DMG','満照時に月反応ダメージ最大+36%'],

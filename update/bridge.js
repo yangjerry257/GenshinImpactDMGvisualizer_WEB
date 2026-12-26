@@ -74,7 +74,7 @@ const GIUpdate = (() => {
   let active={}, groups=[], lastCharacter;
   // Simulated triggers belong to the current build. Explicit restores below
   // are authoritative, even when the save selects another character.
-  const resetOnSwitch=new Set(['party:moonsign']);
+  const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -95,6 +95,7 @@ const GIUpdate = (() => {
     groups=[];
     function group(source, apply, probeFn){
       const options=[], selected=choices[source]??={};
+      if(source==='10000109'&&!selected['梦浮'])delete selected['廓然梦生·下次周期命中'];
       // Exiting a stance ends this cast. Losing Radiance only suspends it.
       if(source==='10000147'&&selected['施放爆发']&&
           (!selected['护持之志 / 荡除之志']||selected['命座2·清扫御令']))selected['施放爆发']=0;
@@ -251,6 +252,11 @@ const GIUpdate = (() => {
     }
     if(s.songGeo)v.geoFlat=(v.geoFlat||0)+s.songGeo*$.ap;
     if(s.guidance)v.hitFlat=(v.hitFlat||0)+.7*$.bo;
+    // Take one snapshot before granting the share. It is never a saved input.
+    if(s.dream&&s.dreamPaid==null){
+      s.dreamPaid=GIParty.dreamShare($.ap,s.dreamExcluded);
+      $.ap+=s.dreamPaid;$.bj3+=s.dreamPaid;gain('em',s.dreamPaid);
+    }
     if(s.swirl){v.swirl+=s.swirl*$.ap;v.starSwirl=(v.starSwirl||0)+s.starSwirl*$.ap}
     if(s.code===109&&group){
       // A fresh mark snapshots Mizuki's EM. Old saves have no snapshot yet.
@@ -964,7 +970,21 @@ const GIUpdate = (() => {
             if(isTal){
               const sw=fmt(100*(tParams(1)[1]||0),1);
               const ssw=fmt(100*(tParams(1)[5]||0),1);
-              addToggle(byName('梦浮'),pick('秋沙歌枕巡礼: 扩散 +'+sw+'% / 星扩散 +'+ssw+'%','Aisa Utamakura Pilgrimage: Swirl +'+sw+'% / Stellar Swirl +'+ssw+'%','秋沙歌枕巡礼: 拡散 +'+sw+'% / 星拡散 +'+ssw+'%'));
+              addToggle(byName('梦浮'),pick('梦浮: 每100点精通 扩散 +'+sw+'% / 星扩散 +'+ssw+'%',
+                'Dreamdrifter: per 100 EM, Swirl +'+sw+'% / Stellar Swirl +'+ssw+'%',
+                '夢浮かみ: 元素熟知100ごとに拡散 +'+sw+'% / 星拡散 +'+ssw+'%'));
+              if(onOf('梦浮')){
+                const paid=fmt(active.state.dreamPaid??GIParty.dreamShare(em,valOf('不可转化精通')),2);
+                addStatic(GICombat.translate('梦浮·分享可转化精通10%',lang)+' (+'+paid+')');
+                const excluded=byName('不可转化精通');
+                panel.push(sliderRow(GICombat.translate(excluded.name,lang),excluded.value,0,excluded.max,
+                  selEl,bgEl,n=>excluded.change(n),A,B,t,$));
+                addToggle(byName('廓然梦生·下次周期命中'),lang==='CN'?
+                  '廓然梦生: 扩散或星扩散后，下次周期风伤 +1000%精通（每2.5秒一次）':
+                  GICombat.translate('廓然梦生·下次周期命中',lang));
+                if(active.state.dreamHit&&active.state.radianceSwirl)
+                  addStatic(GICombat.translate('廓然梦生·直伤星扩散',lang)+pick(' · 1000%精通',' · 1000% EM',' · 熟知の1000%'));
+              }
               addToggle(byName('梦浮·队友命中'),pick('昼想夜梦: 元素精通 +100','Thoughts by Day: EM +100','昼想夜夢: 元素熟知 +100'));
             }else{
               const mark=choices[source].markEM;

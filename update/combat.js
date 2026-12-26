@@ -153,7 +153,12 @@ const GICombat = (() => {
         break;
       case 109:
         if(a4)add('em',100*on('梦浮·队友命中'));
-        if(on('梦浮')){s.swirl=skill[1];s.starSwirl=skill[5];}
+        s.dream=on('梦浮');
+        if(s.dream){
+          s.swirl=skill[1];s.starSwirl=skill[5];
+          s.dreamExcluded=choose('不可转化精通',3000);
+          s.dreamHit=on('廓然梦生·下次周期命中');
+        }
         s.swirlMark=on('命座1');
         if(on('命座6')){s.swirlCrit=true;add('starSwirlCR',10);add('starSwirlCD',20);}
         break;
@@ -675,6 +680,7 @@ const GICombat = (() => {
           }
           if(id===107&&s.a4&&slot===1&&n===5)plus('allEM',90);
           if(id===107&&s.a4&&slot===2&&n===1)plus('allEM',1200);
+          if(id===109&&slot===1&&n===1&&s.dreamHit)plus('allEM',1000);
           if(id===108&&slot&&s.a4&&!utility)plus('allEM',slot===1?309:774);
           if(id===113&&slot===2&&n===2){
             if(s.convert==='anemo')return;
@@ -816,6 +822,8 @@ const GICombat = (() => {
       if(id===106&&s.c6)append('C6',[['allatk',s.mode===1?200:500]],'skill');
       if(id===107&&s.c1)append('C1',[['allEM',200]],'other',{utility:'buff'});
       if(id===107&&s.c4)append('C4',[['allEM',1800]],'skill');
+      if(id===109&&s.dreamHit&&wantSwirl)
+        append(translate('廓然梦生·直伤星扩散',lang),[['allEM',1000]],'other',{reaction:'starSwirl'});
       if(id===112&&s.c6)append('C6',[['allatk',500]],'skill');
       if(id===113&&c>=6)append('C6',[['allatk',120]],'normal');
       if(id===114&&s.c1)append(translate('晶刃',lang),[['allatk',500]],'charged');
