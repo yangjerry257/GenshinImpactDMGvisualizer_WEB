@@ -336,13 +336,15 @@ const GICombat = (() => {
         break;
       case 131:
         s.gift=choose('虚己之赐 / 圣祝之引',a4?2:1);
+        s.c6=on('命座6');
+        if(s.c6&&on('命座6·全队升变')&&s.gift)s.gift=2;
         s.giftScale=skill[4];s.giftCap=skill[5];
         s.hexProjection=on('魔导·秘仪');
         if(on('命座1'))add('unison',600);
         s.c2=on('命座2');
         if(s.c2&&s.gift===2)add('pyroShred',25);
         s.guidance=on('命座4');
-        if(on('命座6'))add('ignoreDef',40);
+        if(s.c6&&s.gift===2)add('ignoreDef',40);
         break;
       case 132:
         if(a1)s.convert=conversion();
@@ -829,7 +831,13 @@ const GICombat = (() => {
       if(id===125&&s.c1)append('C1',[['allHP',12]],'other',{utility:'shield'});
       if(id===128&&s.c2)append('C2',[['allatk',800]]);
       if(id===129&&s.c2)append('C2',[['allatk',500]]);
-      if(id===131)append(translate('虚己之赐·攻击力',lang),[['allatk',100*s.giftScale]],'other',{utility:'buff',cap:s.giftCap});
+      if(id===131){
+        const paid=s.giftPaid||GIParty.nicoleGrant(s.gift,s.c2,s.atk||0,s.giftScale,s.giftCap);
+        const terms=[['fix',paid.scaled]];
+        if(paid.sharing)terms.push(['fix',paid.sharing]);
+        if(paid.constellation)terms.push(['fix',paid.constellation]);
+        append(translate(s.gift===2?'圣祝之引·攻击力':'虚己之赐·攻击力',lang),terms,'other',{utility:'buff'});
+      }
       if(id===132&&s.a4)append(translate('振铃鼓舞·增伤%',lang),[['allatk',2.5],['fix',-50]],'other',{utility:'buff',floor:0,cap:50});
       if(id===136&&s.c4)append('C4',[['allEM',300]],'other',{reaction:'starSuper'});
       if(id===143&&s.c6){

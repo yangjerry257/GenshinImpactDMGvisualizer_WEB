@@ -536,3 +536,50 @@ function nativeReactions($){
   near(pair2.v.crystallizeElevation,25);
   console.log('12 Nascent/Ascendant, Lumi independence and two-source teams OK');
 }
+
+{
+  const gift='虚己之赐 / 圣祝之引', promote='命座6·全队升变', partyPromote='6命·全队升变';
+  const make=(mode,c2,c6,up=0,bo=2500)=>build(131,{[gift]:mode,'命座2':c2,'命座6':c6,[promote]:up},{},{bo});
+  const teammate=(mode,c2,c6,up=0,bo=2500)=>build(150,{},ally(131,{'战技':mode,'2命':c2,'6命':c6,
+    [partyPromote]:up,'队友攻击力':bo,'队友战技等级':10}));
+  for(const mode of [0,1,2,1,0])for(const c6 of [1,0])for(const c2 of [1,0])for(const up of [0,1]){
+    const effective=mode&&up&&c6?2:mode;
+    const gain=effective?375+(c2?300:0)+(effective===2?300:0):0;
+    const shred=c2&&effective===2?25:0, ignore=c6&&effective===2?40:0;
+    const other=teammate(mode,c2,c6,up);
+    near(other.v.flatAtk||0,gain,'13 party grant');
+    near(other.v.cryoShred||0,shred);near(other.v.pyroShred||0,0);
+    near(other.v.ignoreDef||0,ignore);near(U.ignoreDef(),ignore);
+    const self=make(mode,c2,c6,up);
+    assert.equal(self.v.state.gift,effective);
+    near(self.$.bo-2500,gain);
+    near(self.v.pyroShred||0,shred);near(self.v.cryoShred||0,0);
+    near(U.ignoreDef(),ignore);
+    const info=self.hits(1).find(r=>r.utility==='buff'&&r.name.includes('攻击力'));
+    near(C.base(info.terms,self.$),gain);
+    const hint=controls(self,'character').buttons.find(b=>/攻击力 \+/.test(b.label));
+    assert.ok(hint.label.includes('攻击力 +'+gain+' '),hint.label);
+    assert.ok(display(self,1).labels.some(s=>s.includes('攻击力:'+gain)));
+  }
+  near(make(2,1,1,0,5000).$.bo,6200);
+  near(teammate(2,1,1,0,5000).v.flatAtk,1200);
+  for(const lang of ['zh','ja','en']){
+    const x=make(1,0,0);
+    assert.ok(controls(x,'character',lang).buttons.some(b=>b.label.includes('+375')));
+    assert.ok(!display(x,1,lang).labels.some(s=>s.includes('431')));
+  }
+  let x=make(1,1,1);
+  x=controls(x,'constellation').get(/全队升变/).tap();
+  near(x.$.bo,3475); assert.equal(controls(x,'character').get(/^圣祝之引$/).selected,true);
+  const saved=U.serialize();
+  U.restore(saved);x=x.recalc();near(x.v.ignoreDef,40);
+  x=controls(x,'constellation').get(/全队升变/).tap();
+  near(x.$.bo,3175);near(U.ignoreDef(),0);
+  x=teammate(1,1,1);
+  x=controls(x,'party').get(/尼可.*全队升变/).tap();
+  near(x.v.flatAtk,975);near(x.v.cryoShred,25);near(U.ignoreDef(),40);
+  assert.equal(controls(x,'party').get(/尼可\(战技·圣祝之引/).selected,true);
+  x=controls(x,'party').get(/尼可.*全队升变/).tap();
+  near(x.v.flatAtk,675);near(x.v.cryoShred||0,0);near(U.ignoreDef(),0);
+  console.log('13 Nicole self/ally grants, C2/C6, party promotion, cap and displayed grants OK');
+}

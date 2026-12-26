@@ -117,6 +117,12 @@ const GIParty = (() => {
     if(!Number.isInteger(units)||units<0)return null;
     return def*(hammer?1.5:.75)*Math.min(units,hammer?5:1)*(c>=6?1.5:1);
   }
+  function nicoleGrant(mode,c2,atk,scale,cap){
+    const scaled=mode?Math.min(cap,atk*scale):0;
+    const sharing=mode===2?300:0;
+    const constellation=mode&&c2?300:0;
+    return {mode,scaled,sharing,constellation,total:scaled+sharing+constellation};
+  }
   function apply(code,s,choose,add){
     const el=s.element;
     const on=label=>choose(label,1);
@@ -375,15 +381,21 @@ const GIParty = (() => {
         break;
       }
       case 131:{
-        const tE=choose('战技',2), tQ=on('爆发'), hex=on('魔导·秘仪'), c1=on('1命'), c2=on('2命'), c4=on('4命'), c6=on('6命');
-        if(tE||hex||c4)n=atk(2500);
-        if(tE){r=level();add('flatAtk',Math.min(data.e6[r],n*data.e5[r])+(tE===2?300:0));}
+        const skill=choose('战技',2), tQ=on('爆发'), hex=on('魔导·秘仪'), c1=on('1命'), c2=on('2命'), c4=on('4命'), c6=on('6命');
+        const promote=on('6命·全队升变');
+        const mode=skill&&c6&&promote?2:skill;
+        if(mode||hex||c4)n=atk(2500);
+        if(mode){
+          r=level();
+          s.partyNicole=nicoleGrant(mode,c2,n,data.e5[r],data.e6[r]);
+          add('flatAtk',s.partyNicole.total);
+        }
         if(tQ)add('projection',data.q2[burst()]*100);
         if(hex)add('projectionFlat',3*n);
         if(c1)add('unison',600);
-        if(c2){add('flatAtk',300);if(el&&el!=='physical'&&el!=='diy')add(el+'Shred',25);}
+        if(c2&&mode===2&&el&&el!=='physical'&&el!=='diy')add(el+'Shred',25);
         if(c4)add('hitFlat',n*.7);
-        if(c6)add('ignoreDef',40);
+        if(c6&&mode===2)add('ignoreDef',40);
         break;
       }
       case 132:
@@ -663,16 +675,17 @@ const GIParty = (() => {
       {drop:'月兆',label:'队伍月兆等级',items:[[1,'初辉'],[2,'满辉']],init:1,width:100,showWhen:anyOn('6命')}
     ],sliders:[defSlider(2000,anyOn('天赋2','天赋3','1命'))]},
     131:{controls:[
-      {key:'战技',mode:1,tag:'战技·虚己之赐'},
+      {key:'战技',mode:1,tag:'战技·虚己之赐',probeWith:{'6命·全队升变':0}},
       {key:'战技',mode:2,tag:'战技·圣祝之引'},
       lvDrop('队友战技等级','战技等级'),
       {key:'爆发',tag:'爆发'},
       lvDrop('队友爆发等级','爆发等级'),
       {key:'魔导·秘仪',tag:'魔导·秘仪'},
       {key:'1命',tag:'1命'},
-      {key:'2命',tag:'2命'},
+      {key:'2命',tag:'2命',fallback:'战技生效时攻击力 +300'},
       {key:'4命',tag:'4命'},
-      {key:'6命',tag:'6命'}
+      {key:'6命',tag:'6命',autoOff:'6命·全队升变',fallback:'圣祝之引时无视防御 40%'},
+      {key:'6命·全队升变',tag:'6命·全队升变',autoOn:'6命',detail:'将虚己之赐升为圣祝之引'}
     ],sliders:[atkSlider(2500,anyOn('战技','魔导·秘仪','4命'))]},
     132:{controls:[
       {key:'天赋',tag:'天赋'},
@@ -769,5 +782,5 @@ const GIParty = (() => {
     const code=id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
     return unlock[code]?' C'+unlock[code]:'';
   }
-  return {configure,apply,requirement,rescue,songBonus,songEffects,catalogBonus,groups,toId,elements,meta,specs};
+  return {configure,apply,requirement,rescue,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
 })();

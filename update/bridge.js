@@ -191,8 +191,8 @@ const GIUpdate = (() => {
       if(!n||!group)return;
       group.gains[key]=(group.gains[key]||0)+n;
     }
-    const gift=s.gift?Math.min(s.giftCap,$.bo*s.giftScale)+(s.gift===2?300:0)
-      +(s.code===131&&s.c2?300:0):0;
+    if(s.code===131)s.giftPaid=GIParty.nicoleGrant(s.gift,s.c2,$.bo,s.giftScale,s.giftCap);
+    const gift=s.giftPaid?.total??(s.gift?Math.min(s.giftCap,$.bo*s.giftScale):0);
     const flatAtk=gift+(s.moonBuff===1?$.as*.01:0)+(s.songHeal?$.as*.008:0);
     if(flatAtk){$.bo+=flatAtk;$.b8E+=flatAtk;gain('flatAtk',flatAtk)}
     if(s.moonBuff===3){$.cu+=$.as*.01;$.b8F+=$.as*.01;gain('flatDef',$.as*.01)}
@@ -518,7 +518,7 @@ const GIUpdate = (() => {
               inline.push(dropdown(GICombat.translate(ctrl.label,lang),items,cur,n=>setOpt(grp,ctrl.drop,n,mn,mx),A,B,t,$,ctrl.width||54));
               continue;
             }
-            const cur=getVal(grp,ctrl.key,0);
+            const cur=code===131&&ctrl.key==='战技'?active.state.partyNicole?.mode||0:getVal(grp,ctrl.key,0);
             const activeMode=ctrl.mode!==undefined?ctrl.mode:1;
             const isSel=(ctrl.mode!==undefined?cur===ctrl.mode:cur>0)&&
               (!(ctrl.key==='夜魂加持状态'&&ctrl.autoOn)||getVal(grp,ctrl.autoOn,0)>0);
@@ -534,6 +534,7 @@ const GIUpdate = (() => {
             const chipText=detail?title+': '+detail:title;
             const tap=()=>{
               const next=ctrl.mode!==undefined?(cur===ctrl.mode?0:ctrl.mode):(cur>0?0:1);
+              if(code===131&&ctrl.key==='战技'&&next===1)setOpt(grp,'6命·全队升变',0);
               setOpt(grp,ctrl.key,next,0,ctrl.mode!==undefined?Math.max(2,ctrl.mode):1);
               if(next>0&&ctrl.autoOn)setOpt(grp,ctrl.autoOn,1,0,1);
               if(next===0&&ctrl.autoOff)setOpt(grp,ctrl.autoOff,0,0,1);
@@ -936,7 +937,7 @@ const GIUpdate = (() => {
               addToggle(byName('梦浮·队友命中'),pick('昼想夜梦: 元素精通 +100','Thoughts by Day: EM +100','昼想夜夢: 元素熟知 +100'));
             }else{
               const mark=choices[source].markEM;
-              addToggle(byName('命座1'),pick('命座1: 二十三夜待 扩散+1100% / 反应星扩散·风+550% 挂标时精通',
+              addToggle(byName('命座1'),pick('命座1: 二十三夜待 扩散+1100% / 反应星扩散·风+550% 标记时精通',
                 'C1: Swirl +1100% / Anemo Stellar Swirl reaction +550% of EM at mark',
                 '1凸: 拡散+1100% / 星拡散反応・風+550% 印付与時の熟知')+(mark==null?'':' ('+fmt(mark,1)+')'));
               addToggle(byName('命座6'),pick('命座6: 扩散可暴击 & 星扩散暴率 +10% & 暴伤 +20%','C6: Swirl can CRIT & Stellar Swirl CR +10% & CD +20%','6凸: 拡散会心可 & 星拡散会心率 +10% & 会心ダメ +20%'));
@@ -1202,20 +1203,23 @@ const GIUpdate = (() => {
             break;
           case 131: // Nicole
             if(isTal){
-              const oG=byName('虚己之赐 / 圣祝之引');
-              const sc=tParams(1)[4]||0, cap=tParams(1)[5]||0;
-              const baseAtk=fmt(Math.min(cap,atk*sc),0);
-              const tot=fmt(Math.min(cap,atk*sc)+((oG?.value===2?300:0)+(onOf('命座2')?300:0)),0);
+              const oG={...byName('虚己之赐 / 圣祝之引'),value:active.state.gift};
+              const paid=active.state.giftPaid;
+              const baseAtk=fmt(paid?.scaled||0,2),tot=fmt(paid?.total||0,2);
               addModes(oG,pick((oG?.value===2?'慕善·圣祝之引':'虚己之赐')+': 攻击力 +'+tot+' (基础'+baseAtk+')',
                 (oG?.value===2?'Sacred Guidance':'Selfless Gift')+': ATK +'+tot+' (base '+baseAtk+')',
                 (oG?.value===2?'聖なる祝福':'虚己の賜')+': 攻撃力 +'+tot+' (基礎'+baseAtk+')'),
-                [[1,pick('虚己之赐','Gift','虚己')],[2,pick('圣祝之引','Guidance','聖祝')]],2);
+                [[1,pick('虚己之赐','Gift','虚己')],[2,pick('圣祝之引','Guidance','聖祝')]],2,null,v=>{
+                  if(v===1)byName('命座6·全队升变')?.change(0);
+                  oG.change(oG.value===v?0:v);
+                });
               addToggle(byName('魔导·秘仪'),pick('魔女的前夜礼·光自暗来: 奥迹造影 +300%攻击力','Witch\'s Eve Rite: Arcane Projection +300% ATK','魔女の贈り物: 投影 +300%攻撃力'));
             }else{
               addToggle(byName('命座1'),pick('命座1: 奥迹造影·合一 600%攻击力','C1: Arcane Projection · Unison 600% ATK','1凸: 投影・合一 600%攻撃力'));
               addToggle(byName('命座2'),pick('命座2: 攻击力额外 +300 & 圣祝火抗性 -25%','C2: Extra ATK +300 & Guidance Pyro RES -25%','2凸: 攻撃力+300 & 聖祝時炎耐性 -25%'));
               addToggle(byName('命座4'),pick('命座4: 先导之佑 全技能附加70%攻击力','C4: Guiding Blessing +70% ATK to all hits','4凸: 先導の加護 全攻撃+70%攻撃力'));
-              addToggle(byName('命座6'),pick('命座6: 无视敌人防御力 40%','C6: Ignore 40% Enemy DEF','6凸: 敵防御力40%無視'));
+              addToggle(byName('命座6'),pick('命座6: 圣祝之引时无视防御 40%','C6: Ignore 40% DEF with Guidance','6凸: 聖祝中に防御力40%無視'));
+              addToggle(byName('命座6·全队升变'),pick('命座6: 全队升变（虚己之赐转为圣祝之引）','C6: Party promotion (Gift to Guidance)','6凸: チーム全員昇格（虚己の賜を聖祝に）'));
             }
             break;
           case 133: // Sandrone
