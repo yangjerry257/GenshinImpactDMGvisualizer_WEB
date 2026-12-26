@@ -13,7 +13,7 @@ const near = (a,b,tag='') => assert.ok(Number.isFinite(a) &&
 const elements = {ice:'cryo',rock:'geo',grass:'dendro',water:'hydro',fire:'pyro',wind:'anemo',electric:'electro'};
 const stats = {as:50000,bo:2500,cu:2000,ap:0,bs:0,bK:0,FQ:1,FR:1,ai4:1,ai5:1,vv:1,
   zW:1,Tb:1,a7:100,bG:100,df:0,b8E:0,b8F:0,bj3:0,p9:0,kn:0,b2Z:0,rL:0,T2:0,T1:0,b3_:0,eW:0,vq:0,ahR:0,FG:0,fR:0,cd:0};
-const idOf = code => String(10000000+code);
+const idOf = code => typeof code==='string'?code:String(10000000+code);
 const ally = (code,options) => ({['party:'+idOf(code)]:options});
 function build(code,opts={},allies={},panel={},reaction={},cons=0) {
   const id=idOf(code);
@@ -797,4 +797,64 @@ function switchTo(x,code,element){
   const z=mate({});near(switchTo(z,109,'anemo').em,0);
   near(switchTo(z,143,'anemo').em,0);
   console.log('16 1000 -> 1100/+100, tick +11000, direct star row, fixed 450/45 and no feedback OK');
+}
+
+{
+  const star='栗烈寒星存在', blades='凝冰之刃', cd='冰凝冷却中';
+  const stage={level:90,levels:[10,10,10],element:'cryo',cons:0};
+  C.configure(JSON.parse(fs.readFileSync('assets/assets/character/10000005-2.json','utf8')),
+    stage,k=>radiation[k]||0,()=>{});
+  assert.ok(!stage.infused,'17 Radiance alone cannot infuse');
+  const panel={bo:2000,bK:50,bs:100};
+  for(const [id,second] of [['10000005-2',260.02],['10000007-2',282.8]]){
+    const make=(cfg,rx)=>build(id,cfg,{},panel,rx);
+    for(const [rx,kind] of [[{},undefined],[radiation,'starSuper'],[swirlLight,'starSwirl']]){
+      for(const present of [0,1]){
+        const infuse=present&&kind==='starSuper';
+        for(const [n,cool] of [[0,0],[2,0],[3,1],[3,0]]){
+          const special=n===3&&!cool;
+          const x=make({[star]:present,[blades]:n,[cd]:cool,'寒辉':4},rx);
+          near(x.v.state.cold,special?6:4);
+          const rows=x.hits(0), charged=rows.filter(r=>r.type==='charged');
+          assert.equal(charged.length,3);
+          const [p,q,total]=charged;
+          assert.deepEqual(total.parts.map(p=>p.row),[p,q]);
+          for(const r of rows.filter(r=>!r.parts)){
+            const isIce=special&&r.type==='charged';
+            assert.equal(r.el,isIce||infuse?'cryo':'physical');
+            assert.equal(r.reaction,isIce?kind:undefined);
+            assert.ok(!r.indirect);
+            const extra=isIce?140:infuse?80:0;
+            assert.deepEqual(r.terms.slice(1),extra?[['allatk',extra]]:[]);
+          }
+          for(const r of charged)assert.equal(r.name.includes('冰凝'),special);
+          near(C.base(p.terms,x.$)/20,(special?250.5:110.5+(infuse?80:0)));
+          near(C.base(q.terms,x.$)/20,(special?second:second-140+(infuse?80:0)));
+          if(special){
+            const save=U.serialize();
+            U.restore(save);near(x.recalc().v.state.cold,6);
+            for(const locale of ['zh','en','ja']){
+              const shown=display(x,0,locale), label=locale==='zh'?'冰凝':locale==='en'?'Frostbound':'氷凝';
+              const sum=shown.totals.find(r=>r.title.includes(label)&&!r.title.includes('['));
+              assert.ok(sum,label);
+              const values=r=>kind?x.damage(r):[1,1.5,2].map(f=>C.base(r.terms,x.$)*f);
+              sum.values.forEach((v,i)=>near(v,values(p)[i]+values(q)[i]));
+              assert.ok(controls(x,'character',locale).buttons.some(b=>b.label.includes('15')&&b.label.includes('140%')));
+            }
+          }
+        }
+      }
+    }
+    const full=make({[blades]:3,'寒辉':7,[star]:1},radiation);
+    near(full.v.state.cold,8);
+    near(full.recalc().v.state.cold,8);
+    const cooldown=controls(full,'character').get(/冷却/).tap();
+    near(cooldown.v.state.cold,7);
+    assert.ok(cooldown.hits(0).every(r=>!r.name.includes('冰凝')));
+    near(controls(cooldown,'character').get(/冷却/).tap().v.state.cold,8);
+    switchTo(full,106,'pyro');
+    const back=switchTo(full,id,'cryo');
+    assert.ok(!back.state.iceCharge&&!back.state.infused);
+  }
+  console.log('17 Travelers: 250.5 + 260.02/282.8, no double infusion, 2 Chill per pair and three totals OK');
 }

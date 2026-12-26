@@ -74,7 +74,8 @@ const GIUpdate = (() => {
   let active={}, groups=[], lastCharacter;
   // Simulated triggers belong to the current build. Explicit restores below
   // are authoritative, even when the save selects another character.
-  const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109']);
+  const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
+    '10000005-2','10000007-2']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -1333,9 +1334,16 @@ const GIUpdate = (() => {
               addStatic(pick('星耀祝礼·幻变冰镜: 星烁基础伤害 +'+up+'%','Stellar Jubilee: Stellar base +'+up+'%','星光の祝福: 星反応基礎 +'+up+'%'));
               addStatic(pick('通明的冽冰: 元素精通 +'+emAdd,'Lucent Ice: EM +'+emAdd,'透明なる冷氷: 元素熟知 +'+emAdd));
               const oC=byName('寒辉');
-              addSlider(oC,pick('聚冰成锋: 寒辉 '+(oC?.value||0)+' / 8','Frostbound Javelin: Chill '+(oC?.value||0)+' / 8','聚氷成鋒: 寒光 '+(oC?.value||0)+' / 8'),
-                pick('寒辉','Chill stacks','寒光'),(oC?.value||0)>0,8);
-              addToggle(byName('辉映·星超导'),pick('自锐的凛冰: 冰附魔 & 伤害 +80%攻击力','Ever-Keen Frost: Cryo Infusion & +80% ATK','鋭き凛氷: 氷付与 & +80%攻撃力'));
+              const cold=active.state.cold;
+              addSlider(oC,pick('聚冰成锋: 寒辉 ','Frostbound Javelin: Chill ','聚氷成鋒: 寒光 ')+cold+' / 8',
+                pick('原有寒辉','Initial Chill','元の寒光'),cold>0,8);
+              addToggle(byName('栗烈寒星存在'),pick('栗烈寒星存在: 辉映·星超导时冰附魔 & +80%攻击力',
+                'Frost Star present: Stellarconduct Radiance grants Cryo infusion & +80% ATK',
+                '栗烈寒星あり: 輝映・星超電導時に氷付与 & 攻撃力の80%加算'));
+              addStack(byName('凝冰之刃'),pick('凝冰之刃: 3层触发冰凝，两段各 +140%攻击力，共得2层寒辉（15秒一次）',
+                '3 blades: Frostbound CA, +140% ATK per hit, +2 Chill total (once per 15s)',
+                '凝氷の刃3層: 氷凝で各段に攻撃力の140%加算、寒光を計2層獲得（15秒に1回）'),[0,1,2,3],3);
+              addToggle(byName('冰凝冷却中'),pick('冰凝冷却中: 普通重击','On cooldown: regular CA','氷凝クールタイム中: 通常の重撃'));
             }else{
               const o2=byName('命座2');
               addModes(o2,pick('命座2: 元素精通 +'+((o2?.value||0)*60),'C2: EM +'+((o2?.value||0)*60),'2凸: 元素熟知 +'+((o2?.value||0)*60)),

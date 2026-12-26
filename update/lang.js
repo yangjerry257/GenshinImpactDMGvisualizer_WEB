@@ -1,6 +1,10 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '栗烈寒星存在':['Frost Star present','栗烈寒星あり'],
+  '凝冰之刃':['Ice blades','凝氷の刃'],
+  '冰凝冷却中':['Frostbound on cooldown','氷凝クールタイム中'],
+  '重击·冰凝':['Charged Attack · Frostbound','重撃・氷凝'],
   '不可转化精通':['EM excluded from sharing','変換対象外の熟知'],
   '队友精通·结算或标记时':['Ally EM at hit or mark','命中・印付与時の味方熟知'],
   '梦浮·分享可转化精通10%':['Dreamdrifter · share 10% of eligible EM','夢浮かみ・変換可能な熟知の10%を全員に付与'],

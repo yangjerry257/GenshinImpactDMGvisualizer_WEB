@@ -59,8 +59,11 @@ const GICombat = (() => {
         break;
       }
       case -2:
-        s.cold=choose('寒辉',8);
-        if(a1)s.infused=s.polarConfigured?Boolean(s.polarActive):Boolean(on('辉映·星超导'));
+        if(a1)s.infused=!!on('栗烈寒星存在')&&!!s.polarActive;
+        s.iceBlades=choose('凝冰之刃',3);
+        s.iceCharge=s.iceBlades===3&&!on('冰凝冷却中');
+        // Model one charged pair, not two separate blade or Chill transactions.
+        s.cold=Math.min(8,choose('寒辉',8)+(s.iceCharge?2:0));
         if(a4)add('atkToEM',.08);
         add('em',60*choose('命座2',2));
         break;
@@ -587,7 +590,11 @@ const GICombat = (() => {
         if(!items.length)return;
         const mixed=utility||new Set(items.map(x=>x.key)).size>1;
         const hits=mixed?[items]:items.map(x=>[x]);
-        const cleanTitle=variants.length>1?splitSlashTitle(title,j):title;
+        const icePair=id===-2&&slot===0&&s.iceCharge&&name==='重击伤害';
+        const iceReaction=icePair&&(wantSuper?'starSuper':wantSwirl?'starSwirl':undefined);
+        const cleanTitle=icePair?translate('重击·冰凝',lang)+
+          (iceReaction?' · '+translate(iceReaction==='starSuper'?'星超导':'星扩散',lang):''):
+          variants.length>1?splitSlashTitle(title,j):title;
         const variantSuffix=variants.length>1&&cleanTitle===title?' ['+(j+1)+']':'';
         const subRows=[];
         hits.forEach((hit,k)=>{
@@ -640,7 +647,10 @@ const GICombat = (() => {
             if(s.fireBite&&type==='charged'){row.el='pyro';plus('allatk',200)}
           }
           if(id===-2){
-            if(slot===0&&s.infused)plus('allatk',80);
+            if(icePair){
+              row.el='cryo';row.reaction=iceReaction;
+              plus('allatk',140);
+            }else if(slot===0&&s.infused)plus('allatk',80);
             if(slot===2)plus('allatk',burst[n]*100*s.cold);
           }
           if(id===95&&slot===1&&n<=2)row.factor=1+.05*s.bubble;
