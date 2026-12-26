@@ -1037,6 +1037,7 @@ const GICombat = (() => {
     if(key==='crystallize'&&!row.indirect)extra+=v.directCrystallizeFlat||0;
     if(key==='crystallize'&&id===130&&s.catalog)
       extra+=GIParty.catalogBonus($.cu,s.c6?6:0,s.catalog,row.hammer);
+    if(key==='starSwirl'&&row.indirect&&row.el==='anemo')extra+=v.anemoReactionSwirlFlat||0;
     if(key==='starSuper'&&row.el==='electro')extra+=v.starSuperElectroFlat||0;
     if(key==='lunarBloom'&&id===119&&s.hymn&&!row.noHymn)extra+=s.hymnLunar*em;
     const odetteA4=group==='stellar'&&id===150&&s.a4&&!row.indirect?1+Math.min(.30,Math.max(0,$.bo-1000)*.00015):1;
@@ -1099,6 +1100,7 @@ const GICombat = (() => {
     directCrystallize:['直伤月结晶','Direct Lunar-Crystallize','月結晶の直接ダメージ'],
     stellar:['星烁','Stellar','星の反応'], starSuper:['星超导','Stellarconduct','星超電導'],
     starSuperElectro:['雷星超导','Electro Stellarconduct','雷の星超電導'],
+    anemoReactionSwirl:['反应星扩散·风','Stellar Swirl reaction (Anemo)','星拡散反応・風'],
     starSwirl:['星扩散','Stellar Swirl','星拡散'], projection:['奥迹造影','Arcane projection','奥義の投影']
   };
   const suffixes={

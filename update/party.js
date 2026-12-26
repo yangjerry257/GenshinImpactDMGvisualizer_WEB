@@ -239,7 +239,7 @@ const GIParty = (() => {
         const tE=on('战技'), c1=on('1命'), c2=on('2命'), c6=on('6命');
         if(tE||c1||c2)n=em(1000);
         if(tE){r=level();add('swirl',n*data.e2[r]);add('starSwirl',n*data.e6[r]);}
-        if(c1){add('swirlFlat',n*11);add('starSwirlFlat',n*5.5);}
+        if(c1){add('swirlFlat',n*11);add('anemoReactionSwirlFlat',n*5.5);}
         if(c2)add('pyro hydro cryo electro',n*.04);
         if(c6){s.swirlCrit=true;add('starSwirlCR',10);add('starSwirlCD',20);}
         break;

@@ -214,7 +214,14 @@ const GIUpdate = (() => {
     if(s.songGeo)v.geoFlat=(v.geoFlat||0)+s.songGeo*$.ap;
     if(s.guidance)v.hitFlat=(v.hitFlat||0)+.7*$.bo;
     if(s.swirl){v.swirl+=s.swirl*$.ap;v.starSwirl=(v.starSwirl||0)+s.starSwirl*$.ap}
-    if(s.swirlMark){v.swirlFlat+=11*$.ap;v.starSwirlFlat=(v.starSwirlFlat||0)+5.5*$.ap}
+    if(s.code===109&&group){
+      // A fresh mark snapshots Mizuki's EM. Old saves have no snapshot yet.
+      if(s.swirlMark){
+        const markEM=group.selected.markEM??=$.ap;
+        v.swirlFlat+=11*markEM;
+        v.anemoReactionSwirlFlat=(v.anemoReactionSwirlFlat||0)+5.5*markEM;
+      }else delete group.selected.markEM;
+    }
     if(s.hymn)v.bloomFlat+=s.hymnBloom*$.ap;
     if(s.conduction){
       const n=Math.min(50,$.bo*.025);
@@ -904,7 +911,10 @@ const GIUpdate = (() => {
               addToggle(byName('梦浮'),pick('秋沙歌枕巡礼: 扩散 +'+sw+'% / 星扩散 +'+ssw+'%','Aisa Utamakura Pilgrimage: Swirl +'+sw+'% / Stellar Swirl +'+ssw+'%','秋沙歌枕巡礼: 拡散 +'+sw+'% / 星拡散 +'+ssw+'%'));
               addToggle(byName('梦浮·队友命中'),pick('昼想夜梦: 元素精通 +100','Thoughts by Day: EM +100','昼想夜夢: 元素熟知 +100'));
             }else{
-              addToggle(byName('命座1'),pick('命座1: 二十三夜待 扩散+1100% / 星扩散+550%元素精通','C1: Twenty-Third Night Swirl +1100% / Stellar Swirl +550% EM','1凸: 二十三夜待 拡散+1100% / 星拡散+550%熟知'));
+              const mark=choices[source].markEM;
+              addToggle(byName('命座1'),pick('命座1: 二十三夜待 扩散+1100% / 反应星扩散·风+550% 挂标时精通',
+                'C1: Swirl +1100% / Anemo Stellar Swirl reaction +550% of EM at mark',
+                '1凸: 拡散+1100% / 星拡散反応・風+550% 印付与時の熟知')+(mark==null?'':' ('+fmt(mark,1)+')'));
               addToggle(byName('命座6'),pick('命座6: 扩散可暴击 & 星扩散暴率 +10% & 暴伤 +20%','C6: Swirl can CRIT & Stellar Swirl CR +10% & CD +20%','6凸: 拡散会心可 & 星拡散会心率 +10% & 会心ダメ +20%'));
             }
             break;
@@ -1466,6 +1476,8 @@ const GIUpdate = (() => {
   function serialize(){
     const data={};
     for(const {source,options} of groups){
+      if(source==='10000109'&&choices[source]?.['命座1']&&Number.isFinite(choices[source].markEM))
+        (data[source]??={}).markEM=choices[source].markEM;
       for(const {name,value} of options){
         if(Object.hasOwn(choices[source]||{},name))(data[source]??={})[name]=value;
       }

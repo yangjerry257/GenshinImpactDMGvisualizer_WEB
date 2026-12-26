@@ -57,3 +57,32 @@ const delta=(row,a,b)=>a.damage(row)[0]-b.damage(row)[0];
   near(delta(parts[0],on,off),0);
   console.log('01 direct, reaction, Geo and stacked bonuses OK');
 }
+
+{
+  const mark=ally(109,{'1命':1,'队友元素精通':1000});
+  const song=ally(140,{'领唱或重唱':1,'流荡风旋':1,'队友生命上限 / 100':500});
+  const rows=[direct('starSwirl','anemo'),direct('starSwirl','cryo'),...parts.slice(2)];
+  for(const self of [false,true]){
+    const make=enabled=>self?build(109,{'命座1':+enabled},{},{ap:1000}):
+      build(150,{},enabled?mark:{},{ap:320});
+    const off=make(false), on=make(true);
+    near(on.v.swirlFlat-off.v.swirlFlat,11000);
+    for(const [i,row] of rows.entries())
+      near(delta(row,on,off),i===2?5500:0,'02 row '+i);
+    near(make(false).v.swirlFlat,0);
+    near(make(true).v.swirlFlat,11000);
+  }
+  const off=build(150), mixed=build(150,{},{...mark,...song});
+  rows.forEach((row,i)=>near(delta(row,mixed,off),2600+(i===2?5500:0)));
+  near(build(109,{},mark,{ap:1000}).v.swirlFlat,0);
+  // A mark uses the source EM at application, independent of later panel changes.
+  const panel={ap:1000};
+  const self=build(109,{'命座1':1},{},panel);
+  const saved=U.serialize();
+  panel.ap=1200;
+  near(self.recalc().v.swirlFlat,11000);
+  U.restore(saved);
+  near(self.recalc().v.swirlFlat,11000);
+  near(build(109,{'命座1':1},{},panel).v.swirlFlat,13200);
+  console.log('02 self, ally, EM snapshot, vortex and ordinary Swirl OK');
+}
