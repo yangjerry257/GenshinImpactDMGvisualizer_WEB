@@ -86,3 +86,42 @@ const delta=(row,a,b)=>a.damage(row)[0]-b.damage(row)[0];
   near(build(109,{'命座1':1},{},panel).v.swirlFlat,13200);
   console.log('02 self, ally, EM snapshot, vortex and ordinary Swirl OK');
 }
+
+{
+  const k='命座1·历览编录';
+  for(const [rank,stacks,regular,hammer] of [[1,0,0,0],[1,1,1500,3000],[1,5,1500,15000],
+    [6,0,0,0],[6,2,2250,4500],[6,4,2250,9000],[6,10,2250,22500],[6,18,2250,22500]]){
+    near(P.catalogBonus(2000,rank,stacks),regular,'03 normal '+stacks);
+    near(P.catalogBonus(2000,rank,stacks,true),hammer,'03 hammer '+stacks);
+    const cfg={'命座6':+(rank===6)};
+    const off=build(130,cfg),on=build(130,{...cfg,[k]:stacks});
+    const rows=on.hits(1).filter(r=>r.reaction==='crystallize');
+    assert.equal(rows.length,2);
+    const multiplier=1+(on.v.crystallizeElevation||0)/100;
+    rows.forEach(r=>near(delta(r,on,off)/multiplier,r.hammer?hammer:regular));
+    near(delta(parts[1],on,off)/multiplier,regular);
+    const saved=U.serialize();
+    U.restore(saved);
+    near(on.recalc().damage(rows[1])[0],on.damage(rows[1])[0]);
+  }
+  for(const c6 of [0,1,0,1]){
+    const cfg={'1命':1,'6命':c6,'队友防御力':2000};
+    const allyBuild=opt=>build(126,{},ally(130,{...cfg,...opt}));
+    near(allyBuild({}).v.crystallizeFlat,c6?2250:1500);
+    near(allyBuild({'层数':0}).v.crystallizeFlat||0,0);
+    near(allyBuild({'1命':0}).v.crystallizeFlat||0,0);
+    const legacy=allyBuild({'层数':1});
+    near(legacy.v.crystallizeFlat,c6?2250:1500);
+    const saved=U.serialize();
+    assert.equal(JSON.parse(saved)['party:10000130']['层数'],c6?2:1);
+    U.restore(saved);
+    near(legacy.recalc().v.crystallizeFlat,c6?2250:1500);
+  }
+  for(const odd of [1,3,5]){
+    const unknown=build(130,{'命座6':1,[k]:odd});
+    assert.equal(unknown.v.state.catalog,null);
+    assert.equal(JSON.parse(U.serialize())[idOf(130)][k],odd);
+    assert.equal(P.catalogBonus(2000,6,odd,true),null);
+  }
+  console.log('03 consumed stacks, caps, ordinary/hammer, old and new saves OK');
+}

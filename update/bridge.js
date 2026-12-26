@@ -91,6 +91,15 @@ const GIUpdate = (() => {
         const value=Math.max(min,Math.min(max,selected[name]??initial));
         options.push({name,value,max,min,init:initial,change:(n=value===max?min:value+1)=>{
           selected[name]=Math.max(min,Math.min(max,Math.round(n)));
+          // Changing C6 preserves the number of complete Catalog bonuses.
+          if(selected[name]!==value){
+            if(source==='party:10000130'&&name==='6命'&&selected['层数']>0)
+              selected['层数']=selected[name]?2:1;
+            if(source==='10000130'&&name==='命座6'&&selected['命座1·历览编录']>0){
+              const units=selected['命座1·历览编录']/(value?2:1);
+              if(Number.isInteger(units))selected['命座1·历览编录']=units*(selected[name]?2:1);
+            }
+          }
         }});
         return value;
       };
@@ -1159,8 +1168,10 @@ const GIUpdate = (() => {
             }else{
               const oC=byName('命座1·历览编录');
               const cMax=onOf('命座6')?10:5;
-              addStack(oC,pick('命座1: 历览编录 '+Math.min(oC?.value||0,cMax)+' / '+cMax,'C1: Field Catalog '+Math.min(oC?.value||0,cMax)+' / '+cMax,'1凸: 記録 '+Math.min(oC?.value||0,cMax)+' / '+cMax),
-                cMax===10?[0,2,4,6,8,10]:[0,1,2,3,4,5],cMax);
+              const spent=active.state.catalog===null?pick('请选择完整组','Select complete pairs','偶数を選択'):
+                (oC?.value||0)+' / '+cMax;
+              addStack(oC,pick('命座1: 历览编录消耗层数 ','C1: Field Catalog stacks spent ','1凸: 記録の消費層数 ')+spent,
+                cMax===10?[0,2,4,6,8,10]:[0,1,2,3,4,5],cMax===10?2:1);
               addToggle(byName('命座2'),pick('命座2: 暴击伤害 +40% & 百万吨重锤暴伤 +150%','C2: CRIT DMG +40% & Megaton Hammer CD +150%','2凸: 会心ダメ +40% & 百万トンハンマー会心+150%'));
               const o4=byName('命座4');
               addModes(o4,pick('命座4: 防御力 +'+((o4?.value||0)*25)+'%','C4: DEF +'+((o4?.value||0)*25)+'%','4凸: 防御力 +'+((o4?.value||0)*25)+'%'),
@@ -1493,6 +1504,9 @@ const GIUpdate = (() => {
       if(!/^(?:party(?::polestar)?|reaction|(?:party:)?\d{5,8}(?:-[12])?)$/.test(source)||!params)continue;
       const values=Object.entries(params).filter(([,v])=>Number.isFinite(v));
       if(values.length)choices[source]=Object.fromEntries(values);
+      // Only the old party dropdown used 1 as its C6 default. Keep personal odd values unresolved.
+      const opt=choices[source];
+      if(source==='party:10000130'&&opt?.['6命']&&opt['层数']===1)opt['层数']=2;
     }
   }
   function importTalents(model){

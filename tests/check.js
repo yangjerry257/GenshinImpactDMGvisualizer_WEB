@@ -206,7 +206,7 @@ const vortex=party(140,{...song,'流荡风旋':1,'队友生命上限 / 100':700}
 assert.equal(vortex.starSwirlFlat,6500);
 assert.equal(vortex.starSwirlCD,60);
 assert.ok(!vortex.hydroFlat&&!vortex.hydroCD);
-assert.equal(party(130,{'1命':1,'6命':1,'层数':2,'队友防御力':2000}).crystallizeFlat,4500);
+assert.equal(party(130,{'1命':1,'6命':1,'层数':2,'队友防御力':2000}).crystallizeFlat,2250);
 const attacks=(id,slot,mode,c=0)=>GICombat.attacks(chars[id],slot,character(id,mode,c),'CN');
 assert.equal(attacks(10000140,1,{'命座4·生命低于40%':1},4).find(r=>r.utility==='heal').factor,1.5);
 const ratio=row=>GICombat.base(row.terms,{bo:1,as:1,ap:1,cu:1});
@@ -250,7 +250,8 @@ approx(delta(10000130,1,'命座1·历览编录',{},'加力重锤'),.75*mock.cu*.
 approx(delta(10000130,1,'命座1·历览编录',{},'百万吨重锤'),1.5*mock.cu*.9);
 const hammer=attacks(10000130,1,'max',6).find(r=>r.hammer);
 assert.equal(hammer.cd,150);
-assert.equal(GIParty.catalogBonus(2000,6,18,true),45000);
+assert.equal(GIParty.catalogBonus(2000,6,10,true),22500);
+assert.equal(GIParty.catalogBonus(2000,6,18,true),22500);
 approx(GIUpdate.reactionBase(95)*2,1561.468);
 approx(GIUpdate.reactionBase(100)*2,1674.8092);
 const water={state:{element:'hydro'}};

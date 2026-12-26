@@ -322,6 +322,7 @@ const GICombat = (() => {
         if(a1)add('geoShred',15*choose('露米 / 露米满辉',2));
         if(a4)add('defToEM',.05*on('精通加成'));
         s.catalog=choose('命座1·历览编录',s.c6?10:5);
+        if(s.c6&&s.catalog%2)s.catalog=null; // Do not infer odd leftovers in old saves.
         s.c2=on('命座2');
         if(s.c2)add('cd',40);
         add('def',25*choose('命座4',2));

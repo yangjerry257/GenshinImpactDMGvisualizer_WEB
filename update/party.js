@@ -112,8 +112,10 @@ const GIParty = (() => {
     }
   }
   function catalogBonus(def,c,stacks,hammer=false){
-    const cap=(hammer?5:1)*(c>=6?2:1);
-    return def*(hammer?1.5:.75)*Math.min(stacks,cap)*(c>=6?1.5:1);
+    // Inputs are actual stacks spent. Only complete groups have a known bonus.
+    const units=stacks/(c>=6?2:1);
+    if(!Number.isInteger(units)||units<0)return null;
+    return def*(hammer?1.5:.75)*Math.min(units,hammer?5:1)*(c>=6?1.5:1);
   }
   function apply(code,s,choose,add){
     const el=s.element;
@@ -360,7 +362,11 @@ const GIParty = (() => {
         if(t1)add('geoShred',t1===2?30:15);
         if(t2)add('crystallizeBase',Math.min(14,n*.007));
         if(t3)add('em',.05*n);
-        if(c1)add('crystallizeFlat',catalogBonus(n,c6?6:0,choose('层数',2,1,1)));
+        if(c1){
+          const cost=c6?2:1;
+          const bonus=catalogBonus(n,c6?6:0,choose('层数',cost,cost));
+          if(bonus!==null)add('crystallizeFlat',bonus);
+        }
         if(c2&&(el==='geo'||el==='hydro'))add('cd',40);
         if(c4)add('def',25);
         if(c6)add('crystallizeElevation',25);
@@ -640,7 +646,8 @@ const GIParty = (() => {
       {key:'天赋2',tag:'天赋2'},
       {key:'天赋3',tag:'天赋3'},
       {key:'1命',tag:'1命'},
-      {drop:'层数',label:'层数',min:1,max:2,init:1,width:48},
+      {drop:'层数',label:'消耗层数',min:0,max:1,init:1,width:48,showWhen:s=>s['1命']&&!s['6命']},
+      {drop:'层数',label:'消耗层数',items:[[0,'0'],[2,'2']],init:2,width:48,showWhen:s=>s['1命']&&s['6命']},
       {key:'2命',tag:'2命',fallback:'岩/水暴伤 +40%'},
       {key:'4命',tag:'4命'},
       {key:'6命',tag:'6命'}

@@ -38,6 +38,7 @@ const GIText = {
   '完成魔女的课业':['Witch homework','魔女の課題'],
   '对应元素反应 / 夜魂反应':['Reaction / Nightsoul','反応 / 夜魂中の反応'],
   '层数':['Stacks','層数'],
+  '消耗层数':['Stacks spent','消費層数'],
   '岩源音采样':['Geo Source Sample','岩のサンプル'],
   '岩队友':['Geo allies','岩の仲間'],
   '康复食疗':['Recovery Diet','食事療法'],

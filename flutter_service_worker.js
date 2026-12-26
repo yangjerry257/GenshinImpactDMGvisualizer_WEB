@@ -5,7 +5,7 @@ const MANIFEST = 'flutter-app-manifest' + scopeKey;
 const TEMP = 'flutter-temp-cache' + scopeKey;
 const CACHE_NAME = 'flutter-app-cache' + scopeKey;
 
-const RESOURCES = {"/": "30ea23b3da8451bc8b6b6f945072f32e",
+const RESOURCES = {"/": "8115c0c0439fe33b5679f5a56de18b53",
 "adview.html": "ad543eabeccdfd68e5737c3dd36f0da8",
 "assets/AssetManifest.bin": "c3b8c24a10da961113bdb83ca6b0a432",
 "assets/AssetManifest.json": "cd426d714fd3f9a8b48141053d29196a",
@@ -1544,14 +1544,14 @@ const RESOURCES = {"/": "30ea23b3da8451bc8b6b6f945072f32e",
 "icons/ms-icon-310x310.png": "a12f04337d6143b3539ea70fbeea6c96",
 "icons/ms-icon-70x70.png": "4107a56871634c033816d1dac7a25fb5",
 "icons/site.webmanifest": "053100cb84a50d2ae7f5492f7dd7f25e",
-"index.html": "30ea23b3da8451bc8b6b6f945072f32e",
+"index.html": "8115c0c0439fe33b5679f5a56de18b53",
 "main.dart.js": "ebee35d8c0f926b3931a0eaabc7765cf",
 "manifest.json": "9a12880fca61e17bf0e2dcae9f0e3afd",
-"update/bridge.js": "fa62b67809530cb473755471c579500b",
-"update/combat.js": "59eb3c3dd584aba8742b4ea25d0f580c",
+"update/bridge.js": "dc1c560dd5446fca5f2f5a8eb1d81ff1",
+"update/combat.js": "5d0f4c29606af129c72e981a2a6c1af9",
 "update/equipment.js": "a8f3ff3db229746f90ed23812dd129ab",
-"update/lang.js": "2ea8171ac1acabd5d43867569a1cac68",
-"update/party.js": "27731bafaa25cdbf9b9ddefaff57c2f2",
+"update/lang.js": "c9db7cff76b80b9f77852e4a04796f4b",
+"update/party.js": "ad3f32be5a03518ff2da5ca5accdd208",
 "update/values.js": "73f87a9ddcbe80beca95d4ff90b12cba",
 "version.json": "f7a604862493120dd9040fd244b9d839"};
 // The application shell files that are downloaded before a service worker can
