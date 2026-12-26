@@ -1070,3 +1070,71 @@ function switchTo(x,code,element){
   near(after.geoCR||0,0);near(after.anemoShred||0,0);near(after.electroFlat||0,0);
   console.log('22 E/Q and oath, tagged-only grants, intact projections, 5s/6s windows, 5.5s and old saves OK');
 }
+
+{
+  const team=(kind=3,manual=0)=>ally(114,{'诸武相授':1,'全队元素':kind,'已手动加级':manual});
+  const x=build(95,{},team());
+  near(x.v.state.levels[1],11,'23 ally Skill');
+  const compare=build(95);compare.m.as=11;
+  assert.deepEqual(x.hits(1),compare.recalc().hits(1));
+  const nativeModel=mainSource.match(/const extra=GIUpdate\.prepare\(h2,B\)\n([^\n]+)\np=A\.aD\(h2\.y\)/);
+  assert.ok(nativeModel);
+  for(const id of [37,95,102,112,106])for(const kind of [3,2,1,0,4])for(const manual of [0,1]){
+    const a=build(id,{},team(kind,manual));
+    for(const lv of [1,10,11,13,14,15]){
+      a.m.as=lv;
+      const target=Math.min(15,lv+Number(id!==106&&kind===3&&!manual));
+      const b=a.recalc();
+      const ctx={h2:b.m,extra:b.v};
+      vm.runInNewContext(nativeModel[1],ctx);
+      near(ctx.h2.as,target);near(ctx.h2.at,10);near(ctx.h2.Q,10);
+      near(b.v.state.levels[1],target);near(b.m.as,lv);
+      const saved=U.serialize();U.restore(saved);
+      near(a.recalc().v.state.levels[1],target);
+      near(a.m.as,lv);
+    }
+  }
+  for(const manual of [0,1]){
+    const a=build(114,{'水冰队·战技等级 +1':1,'已手动加级':manual},team());
+    near(a.v.state.levels[1],manual?10:11);
+    near(a.recalc().v.state.levels[1],manual?10:11);
+    a.m.as=15;near(a.recalc().v.state.levels[1],15);
+  }
+  let y=build(112,{},team());
+  for(const [lang,rx] of [['zh',/丝柯克.*诸武相授/],['en',/Skirk.*Mentorship/],['ja',/スカーク.*武芸伝授/]])
+    assert.match(controls(y,'party',lang).get(rx).label,/\+1/);
+  y=controls(y,'party').get(/丝柯克.*已手动/).tap();
+  near(y.v.state.levels[1],10);
+  y=controls(y,'party').get(/丝柯克.*已手动/).tap();
+  near(y.v.state.levels[1],11);
+  near(switchTo(y,114,'cryo').state.levels[1],10);
+  near(switchTo(y,112,'cryo').state.levels[1],10);
+
+  const point='蛇之狡谋·超过50', stance='七相一闪', cast='极恶技·尽后12.5秒';
+  const sk=(c2,mode,post,river=0)=>build(114,{'命座2':c2,[stance]:mode,[cast]:post,
+    [point]:30,'死河渡断':river,'命座6':1},{},
+    {bo:c2&&mode&&post?2700:2000,ag:1000,bK:50,bs:100});
+  for(const c2 of [0,1])for(const mode of [0,1])for(const post of [0,1]){
+    const a=sk(c2,mode,post);
+    near(a.v.state.extra,c2?22:12);
+    near(a.v.atk,c2&&mode&&post?70:0);
+  }
+  for(const river of [0,3]){
+    const base=sk(1,0,0,river), before=display(base,2);
+    const on=sk(1,1,1,river), after=display(on,2);
+    near(C.base(on.hits(1)[0].terms,on.$)/C.base(base.hits(1)[0].terms,base.$),1.35);
+    for(const key of ['singles','totals']){
+      assert.ok(before[key].length);assert.equal(before[key].length,after[key].length);
+      before[key].forEach((r,j)=>r.values.forEach((n,i)=>near(after[key][j].values[i],n,'23 Ruin '+key)));
+    }
+  }
+  let a=sk(1,1,1);
+  const saved=U.serialize();U.restore(saved);a=a.recalc();near(a.v.atk,70);
+  a=controls(a,'character').get(/^七相一闪/).tap();
+  near(a.v.atk,0);near(a.v.state.extra,22);
+  a=controls(a,'character').get(/^七相一闪/).tap();
+  near(a.v.atk,0);
+  a=controls(a,'character').get(/极恶技·尽后12.5秒/).tap();near(a.v.atk,70);
+  near(build(114,{'命座2':1,[point]:19}).v.atk,0);
+  console.log('23 pure dual team and native/extended Skill levels, manual +1 and cap, 12/22, flash-only ATK, exit and Ruin OK');
+}

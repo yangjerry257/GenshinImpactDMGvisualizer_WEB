@@ -1,6 +1,18 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '诸武相授':['Mentorship','武芸伝授'],
+  '全队元素':['Team elements','チーム元素'],
+  '纯水':['Hydro only','水のみ'],
+  '纯冰':['Cryo only','氷のみ'],
+  '仅水冰双全':['Hydro + Cryo only','水と氷のみ'],
+  '含其他元素':['Other elements','他の元素あり'],
+  '已手动加级':['Already added manually','手動で加算済み'],
+  '不再增加战技等级':['No extra Skill level','スキルLv.をさらに上げない'],
+  '仅水冰双全且低于15级时加一级':['Only Hydro + Cryo, both present, below Lv. 15','水・氷の両方のみ、Lv.15未満で+1'],
+  '七相一闪':['Seven-Phase Flash active','七相一閃状態'],
+  '退出七相一闪':['Outside Seven-Phase Flash','七相一閃解除後'],
+  '极恶技·尽后12.5秒':['Within 12.5s after Extinction','極悪技・尽の後12.5秒'],
   '战技·执灯之誓20秒':['Skill · Oath 20s','スキル・誓い20秒'],
   '爆发·执灯之誓20秒和夜莺之歌':['Burst · Oath 20s + Song','爆発・誓い20秒と夜鶯の歌'],
   '执灯之誓不重复':['Oath does not stack','誓いは重複しない'],

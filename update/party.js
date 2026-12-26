@@ -10,7 +10,7 @@ const GIParty = (() => {
     ['character',[
       'polestar','moonsign',
       95,97,99,100,101,103,105,106,107,
-      -1,-2,108,109,110,112,113,
+      -1,-2,108,109,110,112,113,114,
       116,119,120,121,122,123,124,125,126,127,128,129,130,131,132,
       133,136,137,140,143,147,148,149,150
     ]],
@@ -39,6 +39,7 @@ const GIParty = (() => {
     110:['爆发/命座','攻击力/增伤','Burst/Cons','ATK/DMG','爆発/命ノ星座','攻撃力/ダメージ'],
     112:['天赋/命座','水冰抗性/冰暴伤','Talent/Cons','Hydro·Cryo RES/Cryo CD','天賦/命ノ星座','水氷耐性低下/氷会心'],
     113:['天赋/2命','扩散/感电/星扩散','Talent/C2','Swirl/EC/Stellar Swirl','天賦/2凸','拡散/感電/星拡散'],
+    114:['诸武相授','战技等级','Mentorship','Skill Lv.','武芸伝授','スキルLv.'],
     116:['天赋/1命','月感电/精通','Talent/C1','Lunar-Charged/EM','天賦/1凸','月感電/熟知'],
     119:['战技/爆发','水草抗性/月绽放','Skill/Burst','Hydro·Dendro RES/Bloom','スキル/爆発','水草耐性低下/月開花'],
     120:['天赋/命座','月感电/雷抗性','Talent/Cons','Lunar-Charged/Electro RES','天賦/命ノ星座','月感電/雷耐性低下'],
@@ -69,7 +70,7 @@ const GIParty = (() => {
     polestar:'cryo',moonsign:'hydro',
     '-1':'pyro','-2':'cryo',95:'hydro',97:'electro',99:'dendro',100:'geo',101:'dendro',
     103:'geo',105:'electro',106:'pyro',107:'cryo',108:'anemo',109:'anemo',110:'electro',
-    112:'cryo',113:'anemo',116:'electro',119:'dendro',120:'electro',121:'hydro',122:'dendro',
+    112:'cryo',113:'anemo',114:'cryo',116:'electro',119:'dendro',120:'electro',121:'hydro',122:'dendro',
     123:'pyro',124:'anemo',125:'hydro',126:'geo',127:'geo',128:'anemo',129:'cryo',130:'geo',131:'pyro',
     132:'anemo',133:'cryo',136:'electro',137:'electro',140:'hydro',143:'anemo',147:'electro',
     148:'electro',149:'cryo',150:'cryo'
@@ -136,6 +137,13 @@ const GIParty = (() => {
       el==='hydro'?panel.hp*.0006:el==='geo'?panel.def*.01:
       ['anemo','dendro'].includes(el)?panel.em*.0225:0;
     return Math.min(36,Math.max(0,n));
+  }
+  function mentorship(s,enabled,manual,add){
+    if(!s.levels)return;
+    const base=s.skillInput??=s.levels[1];
+    s.skillRaised=!!enabled&&!manual&&base<15;
+    s.levels[1]=s.skillRaised?base+1:base;
+    if(s.skillRaised)add('skillLevel',1);
   }
   function hunter(s,stacks,scale,choose,add){
     s.hunterStacks=stacks;
@@ -316,6 +324,11 @@ const GIParty = (() => {
       case 113:
         if(on('天赋'))rescue(choose('全队夜魂值',150,150),on('2命'),add);
         break;
+      case 114:{
+        const enabled=on('诸武相授'), team=choose('全队元素',4), manual=on('已手动加级');
+        if(s.id!=='10000114')mentorship(s,enabled&&team===3&&['hydro','cryo'].includes(el),manual,add);
+        break;
+      }
       case 116:{
         const t1=on('天赋1'), t2=on('天赋2'), c1=on('1命');
         if(t1||t2||c1)n=atk(2500);
@@ -663,6 +676,12 @@ const GIParty = (() => {
       {key:'天赋',tag:'天赋'},
       {key:'2命',tag:'2命',autoOn:'天赋',probeWith:{'天赋':1,'全队夜魂值':150}}
     ],sliders:[{key:'全队夜魂值',label:'全队夜魂值',min:0,max:150,init:150,showWhen:anyOn('天赋')}]},
+    114:{controls:[
+      {key:'诸武相授',tag:'诸武相授',fallback:'仅水冰双全且低于15级时加一级'},
+      {drop:'全队元素',label:'全队元素',init:0,width:130,
+        items:[[0,'无'],[1,'纯水'],[2,'纯冰'],[3,'仅水冰双全'],[4,'含其他元素']]},
+      {key:'已手动加级',tag:'已手动加级',detail:'不再增加战技等级'}
+    ]},
     116:{controls:[
       {key:'天赋1',tag:'天赋1'},
       {key:'天赋2',tag:'天赋2'},
@@ -872,5 +891,5 @@ const GIParty = (() => {
     const code=id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
     return unlock[code]?' C'+unlock[code]:'';
   }
-  return {configure,apply,requirement,gleamBonus,dreamShare,hunter,rescue,lampOath,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
+  return {configure,apply,requirement,gleamBonus,dreamShare,hunter,mentorship,rescue,lampOath,songBonus,songEffects,catalogBonus,nicoleGrant,groups,toId,elements,meta,specs};
 })();

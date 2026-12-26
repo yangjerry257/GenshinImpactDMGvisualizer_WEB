@@ -76,7 +76,7 @@ const GIUpdate = (() => {
   // are authoritative, even when the save selects another character.
   const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
     '10000005-2','10000007-2','party:10000129','party:10000120','party:10000148','party:10000132',
-    'party:10000127','party:10000137','party:10000140','10000140']);
+    'party:10000127','party:10000137','party:10000140','10000140','10000114','party:10000114']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -97,6 +97,8 @@ const GIUpdate = (() => {
     groups=[];
     function group(source, apply, probeFn){
       const options=[], selected=choices[source]??={};
+      if(source==='10000114'&&(!selected['七相一闪']||!selected['命座2']))
+        delete selected['极恶技·尽后12.5秒'];
       if(source==='10000109'&&!selected['梦浮'])delete selected['廓然梦生·下次周期命中'];
       // Exiting a stance ends this cast. Losing Radiance only suspends it.
       if(source==='10000147'&&selected['施放爆发']&&
@@ -156,6 +158,11 @@ const GIUpdate = (() => {
       };
       group('reaction',(choose,add)=>applyReaction(state,choose,add),applyReaction);
     }
+    // Skill levels must be resolved before character formulas read talent parameters.
+    if(id!=='10000114'){
+      const mentor=(st,choose,add)=>GIParty.apply(114,st,choose,add);
+      group('party:10000114',(choose,add)=>mentor(state,choose,add),mentor);
+    }
     if(ch){
       const row=ch.leveldata.find(r=>r.level===String(model.z));
       if(row){
@@ -184,6 +191,7 @@ const GIUpdate = (() => {
     }
     const partyCodes=Object.fromEntries(GIParty.groups.flatMap(([,codes])=>codes.map(c=>[GIParty.toId(c),c])));
     GIParty.configure(model,state,(source,apply)=>{
+      if(source==='party:10000114')return; // already applied above
       const code=source.startsWith('party:')?partyCodes[source.slice(6)]:undefined;
       group(source,apply,code!==undefined?(st,choose,add)=>GIParty.apply(code,st,choose,add):undefined);
     });
@@ -215,6 +223,7 @@ const GIUpdate = (() => {
       v.lunarBloomCR=(v.lunarBloomCR||0)+10;
       v.lunarBloomCD=(v.lunarBloomCD||0)+20;
     }
+    if(s.flashBoost)s.flashPaid=.7*($.ag||0);
     if(s.code===131)s.giftPaid=GIParty.nicoleGrant(s.gift,s.c2,
       conversionAtk(s,$.bo,'nicoleGift'),s.giftScale,s.giftCap);
     const gift=s.giftPaid?.total??(s.gift?Math.min(s.giftCap,$.bo*s.giftScale):0);
@@ -1041,7 +1050,11 @@ const GIUpdate = (() => {
             break;
           case 114: // Skirk
             if(isTal){
-              addToggle(byName('水冰队·战技等级 +1'),pick('诸武相授: 元素战技等级 +1','Mutual Weapons Mentorship: Skill Lv. +1','武芸伝授: スキルLv. +1'));
+              addToggle(byName('水冰队·战技等级 +1'),pick('诸武相授: 仅水冰双全，战技等级 +1','Mentorship: only Hydro + Cryo, both present, Skill Lv. +1','武芸伝授: 水と氷の両方のみ、スキルLv. +1'));
+              addToggle(byName('已手动加级'),GICombat.translate('已手动加级',lang)+': '+GICombat.translate('不再增加战技等级',lang));
+              addToggle(byName('七相一闪'),GICombat.translate('七相一闪',lang));
+              addToggle(byName('极恶技·尽后12.5秒'),pick('极恶技·尽后12.5秒: 攻击力 +70%（极恶技·灭除外）',
+                'Within 12.5s of Extinction: ATK +70% (excludes Ruin)','極悪技・尽の後12.5秒: 攻撃力 +70%（極悪技・滅を除く）'));
               const oEx=byName('蛇之狡谋·超过50');
               const exMax=onOf('命座2')?22:12;
               addSlider(oEx,pick('极恶技·灭: 蛇之狡谋额外 '+Math.min(oEx?.value||0,exMax)+' / '+exMax,'Havoc: Ruin: Extra Serpent\'s Subtlety '+Math.min(oEx?.value||0,exMax)+' / '+exMax,'極悪技・滅: 超過分 '+Math.min(oEx?.value||0,exMax)+' / '+exMax),
@@ -1053,7 +1066,9 @@ const GIUpdate = (() => {
               addStack(oRv,pick('万流归寂: 普攻 '+nm+'% & 爆发 '+bm+'%','Return to Oblivion: NA '+nm+'% & Burst '+bm+'%','万流帰寂: 通常 '+nm+'% & 爆発 '+bm+'%'),[0,1,2,3],3);
             }else{
               addToggle(byName('命座1'),pick('命座1: 晶刃 500%攻击力冰元素重击伤害','C1: Crystal Blade 500% ATK Cryo CA DMG','1凸: 晶刃 500%攻撃力氷重撃ダメージ'));
-              addToggle(byName('命座2'),pick('命座2: 极恶技·尽 攻击力 +70% & 蛇之狡谋上限+10','C2: Havoc: Extinction ATK +70% & max Subtlety +10','2凸: 極悪技・尽 攻撃力 +70% & 上限+10'));
+              addToggle(byName('命座2'),pick('命座2: 蛇之狡谋额外上限 12→22，七相一闪中可开启尽后加攻',
+                'C2: extra Subtlety cap 12→22, enables post-Extinction ATK during Flash',
+                '2凸: 超過分の上限12→22、七相一閃中に尽の後の攻撃力強化が可能'));
               addToggle(byName('命座4'),pick('命座4: 死河渡断 攻击力 +10%/20%/40%','C4: Death\'s Crossing ATK +10%/20%/40%','4凸: 死河渡断 攻撃力 +10%/20%/40%'));
               addToggle(byName('命座6'),pick('命座6: 极恶技·斩 协同攻击 普攻/重击180%×3 & 爆发750%','C6: Havoc: Sever NA/CA 180%×3 & Burst 750%','6凸: 極悪技・斬 通常/重撃180%×3 & 爆発750%'));
             }
@@ -1647,11 +1662,19 @@ const GIUpdate = (() => {
     const countStr=repeats>1?' ×'+repeats:'';
     return row.name+':('+expr+factorStr+countStr+')';
   }
+  function nativeParams(row,factor,A,t){
+    return A.a(row.terms.map(([key,n])=>{
+      const f=new A.f();
+      // A Ruin offset represents excluded ATK scaling, not an external flat grant.
+      f.j(key==='fix'&&!row.exitsFlash?n:n*factor,key);
+      return f;
+    }),t.h);
+  }
   function evalAtomic(r,v,$,A,t){
     const repeats=r.count||1;
     if(r.reaction)return GICombat.reaction(r,v,$).map(n=>n*repeats);
     const factor=!r.utility&&r.factor&&r.factor!==1?r.factor:1;
-    const params=A.a(r.terms.map(([key,n])=>{const f=new A.f();f.j(key==='fix'?n:n*factor,key);return f}),t.h);
+    const params=nativeParams(r,factor,A,t);
     const bonus=r.bonus?[r.bonus]:[];
     return ['nc','exp','c'].map(mode=>A.cD(params,bonus,r.el,r.type,mode,r.cd||0,r.cr||0,'',r.ignore||0,false)*repeats);
   }
@@ -1703,7 +1726,7 @@ const GIUpdate = (() => {
             continue;
           }
           const factor=!r.utility&&!r.reaction&&r.factor&&r.factor!==1?r.factor:1;
-          const params=A.a(r.terms.map(([key,n])=>{const f=new A.f();f.j(key==='fix'?n:n*factor,key);return f}),t.h);
+          const params=nativeParams(r,factor,A,t);
           children.push(view.wi(B.c,formatRowTitle(r,factor),params,r.bonus?[r.bonus]:[],r.el,r.type,r.count||1,r.cd||0,r.cr||0,r.ignore||0),A.e(null,10,null));
         }
         out.push(A.aO(A.a(children,t.p),new A.z(0,0,0,0),false,new A.z(0,0,0,0),header),A.e(null,10,null));
@@ -1763,7 +1786,7 @@ const GIUpdate = (() => {
         const colors=B.cb.h(0,el);
         out.push(view.hk(B.c,title,...[500,700,900].map(i=>colors.b.h(0,i)),...values));
       }else{
-        const params=A.a(terms.map(([key,n])=>{const f=new A.f();f.j(key==='fix'?n:n*factor,key);return f}),t.h);
+        const params=nativeParams(row,factor,A,t);
         const title=formatRowTitle(row,factor);
         const bonus=row.bonus?[row.bonus]:[];
         const mainRow=view.wi(B.c,title,params,bonus,el,type,repeats,row.cd||0,row.cr||0,row.ignore||0);

@@ -123,7 +123,7 @@ const partySources=GIParty.groups.flatMap(([,codes])=>codes.map(code=>{
   return 'party:'+GIParty.toId(code);
 }));
 assert.equal(new Set(partySources).size,partySources.length,'duplicate party sources');
-assert.equal(partySources.length,57);
+assert.equal(partySources.length,58);
 assert.deepEqual(Object.keys(GIParty.specs).sort(),GIParty.groups.flatMap(([,codes])=>codes.map(String)).sort());
 let checks=0;
 for(const mode of ['off','default','max','one']){

@@ -31736,6 +31736,7 @@ h2=$.l==="10000091"&&$.ba_?20:0
 r.p(0,B.ch,g8-g9-h0-h1-h2)
 h2=$.bbJ()
 const extra=GIUpdate.prepare(h2,B)
+if(extra.state.skillRaised)h2=Object.create(h2,{as:{value:extra.state.levels[1]}})
 p=A.aD(h2.y)
 o=A.cx(h2.ay)
 n=h2.ch

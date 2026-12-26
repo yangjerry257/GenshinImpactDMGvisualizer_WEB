@@ -41,7 +41,7 @@ const GICombat = (() => {
     const on=name=>choose(name,1);
     const a1=s.a1=s.level>20, a4=s.a4=s.level>60;
     const cons=s.cons;
-    if(id===114&&on('水冰队·战技等级 +1'))s.levels[1]=Math.min(15,s.levels[1]+1);
+    if(id===114)GIParty.mentorship(s,on('水冰队·战技等级 +1'),on('已手动加级'),add);
     if(id===129&&on('乘兴·战技等级 +1'))s.levels[1]=Math.min(15,s.levels[1]+1);
     const skill=level(ch,s,1).params, burst=level(ch,s,2).params;
     const night=()=>on('夜魂迸发');
@@ -192,7 +192,9 @@ const GICombat = (() => {
       case 114:
         s.c1=on('命座1');
         s.c2=on('命座2');
-        if(s.c2)add('atk',70);
+        s.flash=on('七相一闪');
+        s.flashBoost=s.c2&&s.flash&&on('极恶技·尽后12.5秒');
+        if(s.flashBoost)add('atk',70);
         s.c4=on('命座4');
         s.c6=on('命座6');
         s.extra=choose('蛇之狡谋·超过50',s.c2?22:12);
@@ -978,6 +980,17 @@ const GICombat = (() => {
       }
     }
     if(id===114&&slot===2){
+      // Ruin is outside Seven-Phase Flash. Remove only the C2 ATK grant
+      // from each ATK term, before the stance-independent damage factor.
+      if(s.flashPaid)for(const row of result){
+        if(row.parts||row.utility)continue;
+        const ratio=row.terms.reduce((n,[k,v])=>n+(k==='allatk'?v/100:0),0);
+        if(ratio){
+          row.terms.push(['fix',-s.flashPaid*ratio]);
+          row.exitsFlash=true;
+          row.name+=' · '+translate('退出七相一闪',lang);
+        }
+      }
       const slash=result.find(r=>r._cn==='斩击伤害');
       const finalHit=result.find(r=>r._cn==='斩击最终段伤害');
       if(slash&&finalHit)insertAfter(r=>r===finalHit,makeTotal(wholeName(tName,lang),'cryo','burst',[slash,finalHit]));
@@ -1141,7 +1154,7 @@ const GICombat = (() => {
     heal:['治疗','Heal','与える治療効果'], stellarCryo:['冰星烁','Cryo Stellar','氷星反応'], damage:['增伤','DMG','与えるダメージ'],
     elemental:['元素伤害','Elemental DMG','元素ダメージ'], normal:['普攻','NA','通常攻撃'],
     charged:['重击','CA','重撃'], plunge:['下落','Plunge','落下攻撃'],
-    skill:['战技','Skill','スキル'], burst:['爆发','Burst','爆発'],
+    skillLevel:['战技等级','Skill Lv.','スキルLv.'], skill:['战技','Skill','スキル'], burst:['爆发','Burst','爆発'],
     ignoreDef:['无视防御','DEF ignore','防御力無視'], baseAtk:['基础攻击力','Base ATK','基礎攻撃力'], flatAtk:['攻击力','ATK','攻撃力'],
     flatDef:['防御力','DEF','防御力'], defShred:['减防','DEF reduction','防御力ダウン'],
     hit:['命中','Hit','命中'], basic:['普攻/重击/下落','NA/CA/Plunge','通常・重撃・落下'],
@@ -1188,7 +1201,7 @@ const GICombat = (() => {
         continue;
       }
       if(suffix)name+=suffixes[suffix][i];
-      const pct=suffix!=='Flat'&&!['em','flatAtk','baseAtk','flatDef'].includes(k);
+      const pct=suffix!=='Flat'&&!['em','flatAtk','baseAtk','flatDef','skillLevel'].includes(k);
       arr.push(name+(n>0?' +':' ')+round(n)+(pct?'%':''));
     }
     return arr.join(' · ');
