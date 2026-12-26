@@ -720,7 +720,7 @@ const GICombat = (() => {
           if(id===128&&slot){
             if(slot===1&&n!==1)row.factor=[1,1.4,2.2][s.team||0]*(s.c1&&n>=14?2:1);
             if(slot===1&&n!==1)row.bonus=s.oath||0;
-            if(slot===1&&[3,5,7,8,10,12,14,16].includes(n)||slot===2&&n===1)row.el=s.convert;
+            if(slot===1&&[3,4,6,8,10,12,14,16].includes(n)||slot===2&&n===1)row.el=s.convert;
           }
           if(id===129){
             if(slot===1&&n===17)row.factor=1+rank.params[17]*s.rivalry;

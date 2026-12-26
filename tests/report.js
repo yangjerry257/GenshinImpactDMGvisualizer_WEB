@@ -159,3 +159,56 @@ const delta=(row,a,b)=>a.damage(row)[0]-b.damage(row)[0];
   near(x.recalc().v.lunarElevation,3);
   console.log('04 elevations C0-C6, split toggles and imported talents OK');
 }
+
+// Exercise both view.wi (single rows) and the bridge's evalAtomic (totals).
+// The native stub isolates the base, resistance and three CRIT display modes.
+function display(x,slot,locale='zh'){
+  const singles=[], totals=[], labels=[], $=x.$;
+  function calc(list,bonus,el,type,mode,cd,cr){
+    const base=C.base(list.map(f=>f.term),$);
+    const res=$[{anemo:'ai4',pyro:'zW',dendro:'vv',geo:'ai5',electro:'FR',cryo:'FQ',hydro:'Tb'}[el]]??1;
+    const rate=($.bK+(cr||0))/100, dmg=($.bs+(cd||0))/100;
+    return base*res*({nc:1,exp:1+rate*dmg,c:1+dmg}[mode]);
+  }
+  const A={cj:()=>locale,a:x=>x,b:x=>x,f:class{j(n,k){this.term=[k,n]}},
+    e:()=>{},z:class{},aO:()=>{},cD:calc,a2:text=>labels.push(text),j:()=>{},m7:()=>{}};
+  const B={c:'main',n:'secondary',z:'third',cb:{h:()=>({b:{h:()=>0}})}};
+  const view={
+    wi(label,title,list,bonus,el,type,count,cd,cr){
+      if(label==='main')singles.push({title,el,type,count,terms:list.map(f=>f.term),
+        values:['nc','exp','c'].map(mode=>calc(list,bonus,el,type,mode,cd,cr)*count)});
+    },
+    hk(label,title,c1,c2,c3,...values){if(label==='main')totals.push({title,values})}
+  };
+  U.rows([],slot,view,{},A,B,{},$);
+  return {singles,totals,labels};
+}
+
+{
+  const params=[3,4,6,8,10,12,14,16];
+  const talent=JSON.parse(fs.readFileSync('assets/assets/character/10000128.json','utf8')).talentdata[1].levelmultiplier[9];
+  for(const conversion of [0,1,2,3,4,0,1]){
+    const x=build(128,{'转化元素':conversion},{},{bo:2500,ai4:.8,zW:.5,bK:50,bs:100});
+    const el=['anemo','pyro','hydro','electro','cryo'][conversion];
+    const rows=x.hits(1).filter(r=>!r.parts);
+    const keys=rows.map(r=>talent.params.findIndex(k=>Math.abs(k*100-r.terms[0][1])<1e-9)+1);
+    assert.equal(keys.length,16);
+    assert.deepEqual(keys.filter((k,i)=>rows[i].el!=='anemo').sort((a,b)=>a-b),conversion?params:[]);
+    for(const [name,wind,other] of [['二段',59.2739,110.0801],['三段',80.148,148.8463]]){
+      const pair=rows.filter(r=>r.name.includes(name));
+      assert.deepEqual(pair.map(r=>r.el),['anemo',el]);
+      near(pair[0].terms[0][1],wind);
+      near(pair[1].terms[0][1],other);
+      const {singles,totals}=display(x,1);
+      const hits=singles.filter(r=>r.title.includes(name));
+      assert.equal(hits.length,2);
+      const total=totals.find(r=>r.title.includes(name));
+      const expected=25*(wind*.8+other*[.8,.5,1,1,1][conversion]);
+      [1,1.5,2].forEach((factor,i)=>{
+        near(total.values[i],expected*factor);
+        near(total.values[i],hits[0].values[i]+hits[1].values[i]);
+      });
+    }
+  }
+  console.log('05 converted parameters, different resistances and displayed totals OK');
+}
