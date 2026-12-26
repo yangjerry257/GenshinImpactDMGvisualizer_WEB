@@ -279,3 +279,82 @@ function display(x,slot,locale='zh'){
   }
   console.log('07 normal/charged thresholds, actual rivalry vs C4 burst, state toggles OK');
 }
+
+// Keep the real option callbacks. A small widget adapter captures translated
+// labels and selection state without depending on screen coordinates.
+function controls(x,section,locale='zh'){
+  const buttons=[],texts=[],menus=[];
+  const identity=v=>v;
+  const button=(label,cb,selected)=>buttons.push({label,selected,tap:()=>{cb.$1();return x.recalc()}});
+  const A={a:identity,b:identity,cj:()=>locale,d:identity,C:identity,a2:text=>texts.push(text),
+    D:(_,label,cb,selected)=>button(label,cb,selected),a5:button,amY:class{},asi:class{},aNS:class{},
+    G:identity,u:identity,r:identity,bp:identity,e:identity,q:identity,j:identity,dk:identity,
+    aj:(label,value)=>({label,value}),h1:(_a,_b,_c,items,cb,value)=>menus.push({items,value,cb}),w:()=>({ax:{}})};
+  U.options([],A,{}, {},{...x.$,mm:()=>({q:()=>{}})},{},section);
+  const get=rx=>{
+    const found=buttons.filter(b=>rx.test(b.label));
+    assert.equal(found.length,1,rx+' in '+buttons.map(b=>b.label).join(' / '));
+    return found[0];
+  };
+  return {get,buttons,menus,texts};
+}
+const radiation={'触发辉映·星超导':1};
+const swirlLight={'触发辉映·星扩散':1};
+{
+  const stance='护持之志 / 荡除之志';
+  const cfg={[stance]:2,'命座1':1,'施放爆发':1};
+  const order='命座2·清扫御令';
+  const sweep=x=>x.hits(1).find(r=>r.name.includes('荡除之志'));
+  const factor=x=>sweep(x).factor||1;
+  const make=(opt,lit=1)=>build(147,{...cfg,...opt},{},{bo:2500},lit?radiation:{});
+  const special=make({[order]:1});
+  near(factor(special),1.5,'08 C2 special');
+  near(factor(make({[order]:1,'施放爆发':0})),1.5);
+  near(factor(make({[order]:1},0)),1.5);
+  near(factor(make({'命座1':0})),1.70272);
+  near(factor(make({'施放爆发':0})),1);
+  near(factor(make({[stance]:0})),1);
+  for(const lit of [1,0,1]){
+    const x=make({},lit);
+    near(factor(x),lit?2.545984:1);
+    const base=make({'施放爆发':0},lit);
+    near(x.damage(sweep(x))[0]/base.damage(sweep(base))[0],lit?2.545984:1);
+    const q=x.hits(2).find(r=>r.parts);
+    const count=star=>q.parts.filter(p=>!!p.row.reaction===star).reduce((v,p)=>v+p.row.count*p.mult,0);
+    assert.equal(count(false),5);
+    assert.equal(count(true),lit?2:0);
+    for(const c1 of [0,1]){
+      const guard=make({[stance]:1,'命座1':c1},lit);
+      near(guard.$.bo-2500,lit?(c1?500:250):0);
+      near(guard.v.atk,20); // Separable A4.
+      near(factor(guard),1);
+      const party=build(150,{},ally(147,{'爆发':1,'1命':c1,'队友攻击力':2500,'队友爆发等级':10}),{},lit?radiation:{});
+      near(party.v.flatAtk||0,lit?(c1?500:250):0);
+    }
+  }
+  let x=make({});
+  const click=(section,rx)=>{x=controls(x,section).get(rx).tap()};
+  click('reaction',/星超导/); near(factor(x),1);
+  assert.equal(JSON.parse(U.serialize())[idOf(147)]['施放爆发'],1);
+  click('reaction',/星超导/); near(factor(x),2.545984);
+  click('character',/^护持之志$/);
+  near(x.$.bo,2500);
+  assert.equal(JSON.parse(U.serialize())[idOf(147)]['施放爆发'],0);
+  click('character',/^净世卫仪/); near(x.$.bo,3000);
+  click('character',/^护持之志$/); near(x.$.bo,2500);
+  click('character',/^荡除之志$/); near(factor(x),1);
+  click('character',/^净世卫仪/); near(factor(x),2.545984);
+  click('constellation',/清扫御令/); near(factor(x),1.5);
+  const saved=U.serialize();
+  U.restore(saved); x=x.recalc();
+  click('constellation',/清扫御令/); near(factor(x),1);
+  click('character',/^净世卫仪/); near(factor(x),2.545984);
+  x=build(150,{},ally(147,{'护持之志':1,'爆发':1,'1命':1,'队友攻击力':2500}),{},radiation);
+  const guardKey=/达妮卡\(护持之志\)/;
+  click('party',guardKey);near(x.v.flatAtk||0,0);
+  click('party',guardKey);near(x.v.flatAtk||0,0);
+  click('party',/达妮卡\(爆发\)/);near(x.v.flatAtk,500);
+  click('party',/达妮卡\(触发辉映·星超导\)/);near(x.v.flatAtk||0,0);
+  click('party',/达妮卡\(触发辉映·星超导\)/);near(x.v.flatAtk,500);
+  console.log('08 C2 1.5, Sweep 2.545984/1, Guard 500/0, stance exit, recast, 5+2 hits OK');
+}

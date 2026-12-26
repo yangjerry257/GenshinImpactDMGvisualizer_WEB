@@ -435,7 +435,12 @@ const GIParty = (() => {
         if(t2||tQ||c2||c6)n=atk(2500);
         if(t1){add('electroShred',t1===2?30:15);if(t1===2)add('cryoShred',30);}
         if(t2)add('starSuperBase',Math.min(14,n*.007));
-        if(tQ){r=burst();add('flatAtk',Math.min(data.q7[r],n*data.q6[r])*(c1?2:1));}
+        const guard=choose('护持之志',1,1);
+        const lit=choose('触发辉映·星超导',1,s.polarActive?1:0);
+        if(tQ){
+          r=burst();
+          if(guard&&lit)add('flatAtk',Math.min(data.q7[r],n*data.q6[r])*(c1?2:1));
+        }
         if(c2)add('starSuperFlat',.8*n);
         if(c6){add('starSuperElevation',15);add('starSuper',Math.min(40,n*.01));}
         break;
@@ -710,9 +715,11 @@ const GIParty = (() => {
       {key:'天赋1',mode:1,tag:'天赋1'},
       {key:'天赋1',mode:2,tag:'天赋1·辉映'},
       {key:'天赋2',tag:'天赋2'},
-      {key:'爆发',tag:'爆发·辉映'},
+      {key:'护持之志',tag:'护持之志',detail:'退出护持后需重新施放爆发'},
+      {key:'触发辉映·星超导',tag:'触发辉映·星超导',detail:'护持强化条件'},
+      {key:'爆发',tag:'爆发',fallback:'护持且辉映时生效（20秒）'},
       lvDrop('队友爆发等级','爆发等级'),
-      {key:'1命',tag:'1命',autoOn:'爆发',probeWith:{'爆发':1}},
+      {key:'1命',tag:'1命',probeWith:{'爆发':1},fallback:'护持加攻×2'},
       {key:'2命',tag:'2命'},
       {key:'6命',tag:'6命'}
     ],sliders:[atkSlider(2500,anyOn('天赋2','爆发','2命','6命'))]},

@@ -87,10 +87,16 @@ const GIUpdate = (() => {
     groups=[];
     function group(source, apply, probeFn){
       const options=[], selected=choices[source]??={};
+      // Exiting a stance ends this cast. Losing Radiance only suspends it.
+      if(source==='10000147'&&selected['施放爆发']&&
+          (!selected['护持之志 / 荡除之志']||selected['命座2·清扫御令']))selected['施放爆发']=0;
+      if(source==='party:10000147'&&selected['护持之志']===0&&selected['爆发'])selected['爆发']=0;
       const choose=(name,max,initial=0,min=0)=>{
         const value=Math.max(min,Math.min(max,selected[name]??initial));
         options.push({name,value,max,min,init:initial,change:(n=value===max?min:value+1)=>{
           selected[name]=Math.max(min,Math.min(max,Math.round(n)));
+          if(source==='10000147'&&name==='护持之志 / 荡除之志'&&selected[name]!==value)
+            selected['施放爆发']=0;
           // Changing C6 preserves the number of complete Catalog bonuses.
           if(selected[name]!==value){
             if(source==='party:10000130'&&name==='6命'&&selected['层数']>0)
@@ -1349,7 +1355,11 @@ const GIUpdate = (() => {
                 pick('未选择','None','未選択');
               addModes(oS,pick('应是扫除之日: '+sTxt,'Time to Clean House: '+sTxt,'掃除の時間: '+sTxt),
                 [[1,pick('护持之志','Guard','護衛')],[2,pick('荡除之志','Sweep','掃討')]],1);
-              addToggle(byName('施放爆发'),pick('净世卫仪: 侍者强化效果','Rite to Cleanse the World: Servant Buff','浄世衛儀: 侍者強化'));
+              const effect=active.state.c2Order?pick('清扫御令不叠加','No stacking with Decree','清掃の御令とは重複不可'):
+                !oS.value?pick('请先选择形态','Choose a stance first','先に形態を選択'):
+                !active.state.polarActive?pick('离开辉映暂停','Paused outside Radiance','輝映外は無効'):
+                pick('退出形态后需重施','Recast after leaving stance','形態解除後は再発動');
+              addToggle(byName('施放爆发'),pick('净世卫仪: 侍者强化 (20秒) ','Burst buff (20s) ','浄世衛儀: 侍者強化 (20秒) ')+effect);
             }else{
               addToggle(byName('命座1'),pick('命座1: 净世卫仪 护持×200% / 荡除×220%','C1: Burst Guard ×200% / Sweep ×220%','1凸: 爆発 護衛×200% / 掃討×220%'));
               addToggle(byName('命座2·祝歌'),pick('命座2-1: 祝歌 星超导附加80%/500%攻击力','C2-1: Hymn Stellarconduct +80%/500% ATK','2凸-1: 祝歌 星超電導+80%/500%攻撃力'));

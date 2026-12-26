@@ -424,13 +424,13 @@ const GICombat = (() => {
         add('electroShred',15*anchor);add('cryoShred',anchor===2?30:0);
         s.service=choose('护持之志 / 荡除之志',2);
         if(a4&&s.service===1)add('atk',20);
+        s.c2Order=on('命座2·清扫御令');
         const castQ=on('施放爆发');
-        if(s.service&&castQ){
+        if(s.service&&castQ&&s.polarActive&&!s.c2Order){
           if(s.service===1){s.gift=1;s.giftScale=burst[5]*(s.c1?2:1);s.giftCap=burst[6]*(s.c1?2:1);}
           else s.purge=burst[7]*(s.c1?2.2:1);
         }
         if(on('命座2·祝歌'))s.chorusDanica=s.service===2?5:.8;
-        s.c2Order=on('命座2·清扫御令');
         if(s.c6)add('starSuperElevation',15);
         break;
       }
@@ -755,7 +755,7 @@ const GICombat = (() => {
           if(id===147){
             if(slot===2&&n===3)row.count=3;
             if(slot===1&&n===3){
-              const f=(s.purge?1+s.purge:1)*(s.c2Order?1.5:1);
+              const f=s.c2Order?1.5:1+(s.purge||0);
               if(f!==1)row.factor=f;
               if(s.c6&&s.service===2){
                 row.cr=Math.min(10,(s.atk||0)*.005);row.cd=row.cr*10;
