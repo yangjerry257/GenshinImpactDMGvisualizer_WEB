@@ -290,7 +290,7 @@ function controls(x,section,locale='zh'){
     D:(_,label,cb,selected)=>button(label,cb,selected),a5:button,amY:class{},asi:class{},aNS:class{},
     G:identity,u:identity,r:identity,bp:identity,e:identity,q:identity,j:identity,dk:identity,
     aj:(label,value)=>({label,value}),h1:(_a,_b,_c,items,cb,value)=>menus.push({items,value,cb}),w:()=>({ax:{}})};
-  U.options([],A,{}, {},{...x.$,mm:()=>({q:()=>{}})},{},section);
+  U.options([],A,{}, {},{...x.$,mm:()=>({...x.m,q:()=>{}})},{},section);
   const get=rx=>{
     const found=buttons.filter(b=>rx.test(b.label));
     assert.equal(found.length,1,rx+' in '+buttons.map(b=>b.label).join(' / '));
@@ -1186,4 +1186,58 @@ function switchTo(x,code,element){
   near(switchTo(x,95,'hydro').skillFlat||0,0);
   near(switchTo(x,140,'hydro').skillFlat||0,0);
   console.log('24 Sigewinne 2800/3500, owner and off-field gates, charges per hit in 2/3/4/5-hit previews, redraw and save OK');
+}
+
+{
+  const A={a:x=>x,at:()=>null,A:class{},aE:class{},d6:class{}};
+  U.sets(fs.readFileSync('assets/assets/artifactlist.json','utf8'),A,{cm:{b:{},c:[]},a6Q:{b:{},c:[]},wT:[]},{});
+  const lights=(night,silk)=>({'party:15041':{'启用':night},'party:15042':{'模式':silk}});
+  function equipped(set,opt,party,split=false){
+    const x=build(122,{},party);
+    x.m.cx=String(set);x.m.cy=split?'15039':x.m.cx;
+    U.restore(JSON.stringify({[set]:opt,...party}));
+    return x.recalc();
+  }
+  const wearer={'后台 / 后台满辉':2};
+  const both=equipped(15043,wearer,lights(1,2));
+  near(both.v.lunar,80,'25 both allies');
+  near(both.v.em,200);near(both.v.cr,0);
+  for(const night of [0,1])for(const silk of [0,1,2]){
+    const party=lights(night,silk);
+    const want=10*(night+Number(!!silk));
+    const base=build(122,{},party);
+    near(base.v.lunar||0,want);near(base.v.em,60*silk);near(base.v.cr,0);
+    near(equipped(15043,wearer,party).v.lunar,60+want);
+    for(const set of [15041,15042])for(const own of [0,1,2])for(const other of [0,1]){
+      const opt={'月辉明光·初辉 / 满辉':own,'另一种月辉明光':other};
+      const x=equipped(set,opt,party);
+      const kinds=new Set();
+      if(night)kinds.add(15041);if(silk)kinds.add(15042);
+      if(own)kinds.add(set);if(other)kinds.add(set===15041?15042:15041);
+      near(x.v.lunar||0,10*kinds.size,'25 distinct categories');
+      near(x.v.cr,set===15041?own*15:0);
+      near(x.v.em,set===15041?80+60*silk:60*(own||silk));
+      const saved=U.serialize();
+      U.restore(saved);near(x.recalc().v.lunar||0,10*kinds.size);
+      near(equipped(set,opt,party,true).v.lunar||0,want);
+    }
+  }
+  let x=equipped(15043,wearer,{});
+  for(const [lang,rx] of [['zh',/穹境4/],['en',/Night.*4pc/],['ja',/穹境4/]])
+    assert.match(controls(x,'party',lang).get(rx).label,/10%/);
+  x=controls(x,'party').get(/穹境4/).tap();near(x.v.lunar,70);
+  x=controls(x,'party').get(/纺月4.*满辉/).tap();near(x.v.lunar,80);
+  const saved=U.serialize();
+  x=controls(x,'party').get(/穹境4/).tap();near(x.v.lunar,70);
+  x=controls(x,'party').get(/纺月4.*满辉/).tap();near(x.v.lunar,60);
+  U.restore(saved);x=x.recalc();near(x.v.lunar,80);
+  near(switchTo(x,126,'geo').lunar||0,0);
+  near(switchTo(x,122,'dendro').lunar||0,0);
+  const repeat=equipped(15041,{'月辉明光·初辉 / 满辉':2,'另一种月辉明光':1},lights(1,2));
+  near(repeat.v.lunar,20);
+  const changed=controls(repeat,'artifact').get(/另一种月辉明光/).tap();
+  near(changed.v.lunar,20);
+  const extra=equipped(15043,wearer,{...lights(1,2),...ally(121,{'6命':1})});
+  near(extra.v.lunar,95);
+  console.log('25 0/10/20 by type, 15043 + both = 80%, duplicates, independent EM/CR, controls and reload OK');
 }

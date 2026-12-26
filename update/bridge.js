@@ -76,7 +76,8 @@ const GIUpdate = (() => {
   // are authoritative, even when the save selects another character.
   const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
     '10000005-2','10000007-2','party:10000129','party:10000120','party:10000148','party:10000132',
-    'party:10000127','party:10000137','party:10000140','10000140','10000114','party:10000114','party:10000095']);
+    'party:10000127','party:10000137','party:10000140','10000140','10000114','party:10000114','party:10000095',
+    '15041','15042','15043','party:15041','party:15042']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
     if(lastCharacter&&lastCharacter!==id)
@@ -97,6 +98,8 @@ const GIUpdate = (() => {
     groups=[];
     function group(source, apply, probeFn){
       const options=[], selected=choices[source]??={};
+      // Probes must start with the kinds present before this source ran.
+      const {moonlights,silkenEM}=state;
       if(source==='10000114'&&(!selected['七相一闪']||!selected['命座2']))
         delete selected['极恶技·尽后12.5秒'];
       if(source==='10000109'&&!selected['梦浮'])delete selected['廓然梦生·下次周期命中'];
@@ -131,7 +134,7 @@ const GIUpdate = (() => {
       };
       const runProbe=(overrides={},extraArg)=>{
         const g={}, names=[], seen=new Set();
-        const st={...state,levels:[...state.levels]};
+        const st={...state,moonlights,silkenEM,levels:[...state.levels]};
         if(source==='party:polestar'){st.polarConfigured=false;st.polarActive=false;}
         const pChoose=(name,max,initial=0,min=0)=>{
           if(!seen.has(name)){seen.add(name);names.push(name);}

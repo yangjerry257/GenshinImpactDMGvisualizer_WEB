@@ -108,6 +108,19 @@ const GIEquipment = (() => {
     }
   }
 
+  // The legacy "other" switch and equipped teammates may denote the same
+  // Gleaming Moon. Track its kind separately from the Silken EM grant.
+  function moonlight(state,id,add,em=0){
+    if(!state.moonlights?.[id]){
+      state.moonlights={...state.moonlights,[id]:true};
+      add('lunar',10);
+    }
+    if(em&&!state.silkenEM){
+      state.silkenEM=em;
+      add('em',em);
+    }
+  }
+
   function artifact(id, four, choose, add, state={}) {
     const on=label=>choose(label,1);
     const two={15039:'plunge',15040:'cryo',15041:'em',15042:'er',15043:'em',
@@ -144,10 +157,10 @@ const GIEquipment = (() => {
       case 15040: add('normal',60*on('零能量·普攻有效'));add('burst',60*on('零能量·爆发有效'));break;
       case 15041: case 15042:
         n=choose('月辉明光·初辉 / 满辉',2);
-        if(+id===15041)add('cr',n*15);else add('em',n*60);
-        m=on('另一种月辉明光');
-        state.hasMoonlight=+id===15041&&m||+id===15042&&n;
-        add('lunar',10*((n>0)+m));break;
+        if(+id===15041)add('cr',n*15);
+        if(n)moonlight(state,+id,add,+id===15042?n*60:0);
+        if(on('另一种月辉明光'))moonlight(state,+id===15041?15042:15041,add);
+        break;
       case 15043: add('lunar',[0,20,60][choose('后台 / 后台满辉',2)]);break;
       case 15044: n=on('命中'); add('atk',25*n); add('cr',20*n*on('完成魔女的课业')); break;
       case 15046: add('superconduct',80);add('starSuper',40);add('cr',16*on('超导影响'));break;
@@ -157,5 +170,5 @@ const GIEquipment = (() => {
       case 15050: add('skill burst',25);break;
     }
   }
-  return {weapon,artifact};
+  return {weapon,artifact,moonlight};
 })();

@@ -6,7 +6,7 @@ const GIParty = (() => {
   const toId=code=>typeof code==='string'&&!Number.isFinite(+code)?code:code<0?'10000005'+code:String(code<1000?10000000+code:code);
   const unlock={ '-1':1,97:4,99:2,100:4,101:2,105:6,108:4,121:1,128:4 };
   const groups=[
-    ['artifact',[15037,15042,15045,15048]],
+    ['artifact',[15037,15041,15042,15045,15048]],
     ['character',[
       'polestar','moonsign',
       95,97,99,100,101,103,105,106,107,
@@ -20,6 +20,7 @@ const GIParty = (() => {
     moonsign:['非月兆角色','月曜增伤','Non-Moonsign','Lunar DMG','月兆を持たないキャラ','月反応ダメージ'],
     polestar:['极星辉域','冰雷伤/物理抗性','Polestar Field','Cryo·Electro/Phys RES','極星領域','氷雷ダメージ/物理耐性'],
     15037:['烬城4','增伤','Scroll 4pc','DMG','絵巻4','ダメージ'],
+    15041:['穹境4','月曜','Night 4pc','Lunar','穹境4','月反応'],
     15042:['纺月4','精通/月曜','Silken Moon 4pc','EM/Lunar','紡月4','熟知/月反応'],
     15045:['天之美赐4','增伤','Celestial Gift 4pc','DMG','天からの贈り物4','ダメージ'],
     15048:['炉火4','星烁','Furnace 4pc','Stellar','炉炎4','星反応'],
@@ -86,7 +87,10 @@ const GIParty = (() => {
         const key=toId(code);
         // A character may not act as their own teammate. Prevent the same
         // named team-wide equipment effect from stacking with itself.
-        if(key===model.y||key===model.ay||(key===model.cx&&key===model.cy))continue;
+        if(key===model.y||key===model.ay)continue;
+        // A teammate can still trigger the wearer's inactive Moon set.
+        if(key===model.cx&&key===model.cy&&
+          (![15041,15042].includes(code)||state.moonlights?.[code]))continue;
         if(code<0&&model.y?.includes('-'))continue;
         group('party:'+key,(choose,add)=>apply(code,state,choose,add));
       }
@@ -242,9 +246,12 @@ const GIParty = (() => {
         if(value&&el&&el!=='physical'&&el!=='diy')add(el,value);
         break;
       }
+      case 15041:
+        if(on('启用'))GIEquipment.moonlight(s,code,add);
+        break;
       case 15042:
         m=choose('模式',2);
-        if(m){add('em',m===2?120:60);if(!s.hasMoonlight)add('lunar',10);}
+        if(m)GIEquipment.moonlight(s,code,add,m===2?120:60);
         break;
       case 15045:
         m=choose('模式',2);
@@ -603,6 +610,7 @@ const GIParty = (() => {
       {key:'触发对应元素反应',label:'烬城4',detail:'增伤 +12%',autoOff:'夜魂加持状态'},
       {key:'夜魂加持状态',label:'烬城4',detail:'增伤 +28%',autoOn:'触发对应元素反应',probeWith:{'触发对应元素反应':1}}
     ]},
+    15041:{controls:[{key:'启用',label:'穹境4·月辉明光',fallback:'同种月辉明光不叠加'}]},
     15042:{controls:[
       {key:'模式',mode:1,label:'纺月4(初辉)'},
       {key:'模式',mode:2,label:'纺月4(满辉)'}

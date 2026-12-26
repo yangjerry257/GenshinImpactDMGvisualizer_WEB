@@ -1,6 +1,8 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '穹境4·月辉明光':['Night 4pc · Gleaming Moon','穹境4・月輝明光'],
+  '同种月辉明光不叠加':['Same type does not stack','同種の月輝明光は重複しない'],
   '静养计数':['Convalescence stacks','休養カウント'],
   '后台战技每击消耗1层':['Off-field Skill uses 1 stack per hit','待機中のスキル命中ごとに1層消費'],
   '受益者在后台':['Recipient off-field','対象は待機中'],
