@@ -1034,6 +1034,7 @@ const GICombat = (() => {
     }
     uplift+=((v[group+'Base']||0)+(v[key+'Base']||0))/100;
     extra=(v[key+'Flat']||0)+(row.extra?base(row.extra,$):0);
+    if(key==='crystallize'&&!row.indirect)extra+=v.directCrystallizeFlat||0;
     if(key==='crystallize'&&id===130&&s.catalog)
       extra+=GIParty.catalogBonus($.cu,s.c6?6:0,s.catalog,row.hammer);
     if(key==='starSuper'&&row.el==='electro')extra+=v.starSuperElectroFlat||0;
@@ -1095,6 +1096,7 @@ const GICombat = (() => {
     hyperBloom:['超绽放','Hyperbloom','超開花'], burgeon:['烈绽放','Burgeon','烈開花'],
     lunar:['月曜','Lunar','月反応'], lunarCharged:['月感电','Lunar-Charged','月感電'],
     lunarBloom:['月绽放','Lunar-Bloom','月開花'], crystallize:['月结晶','Lunar-Crystallize','月結晶'],
+    directCrystallize:['直伤月结晶','Direct Lunar-Crystallize','月結晶の直接ダメージ'],
     stellar:['星烁','Stellar','星の反応'], starSuper:['星超导','Stellarconduct','星超電導'],
     starSuperElectro:['雷星超导','Electro Stellarconduct','雷の星超電導'],
     starSwirl:['星扩散','Stellar Swirl','星拡散'], projection:['奥迹造影','Arcane projection','奥義の投影']

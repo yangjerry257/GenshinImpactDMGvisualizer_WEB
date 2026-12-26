@@ -341,7 +341,7 @@ const GIParty = (() => {
           n=em(1000);r=burst();k=choose('水岩人数（至多3）',3,3,0);
           add('geoCR',c6?10:5);add('geoCD',c6?30:10);
           add('geoFlat',n*(data.q3[r]+[0,.07,.14,.24][k]));
-          add('crystallizeFlat',n*(data.q4[r]+[0,.48,.96,1.6][k]));
+          add('directCrystallizeFlat',n*(data.q4[r]+[0,.48,.96,1.6][k]));
         }
         if(full)add('em',c6?80:50);
         if(c4)add('flatDef',200);

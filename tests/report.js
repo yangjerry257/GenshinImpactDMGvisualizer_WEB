@@ -1,0 +1,59 @@
+// Run from the project root with node tests/report.js. No network or browser.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+for (const name of ['values','equipment','party','lang','combat','bridge']) {
+  const filename = 'update/'+name+'.js';
+  vm.runInThisContext(fs.readFileSync(filename,'utf8'),{filename});
+}
+const C = GICombat, U = GIUpdate, P = GIParty;
+const near = (a,b,tag='') => assert.ok(Number.isFinite(a) &&
+  Math.abs(a-b)<=Math.max(1e-6,Math.abs(b)*1e-9),tag+' '+a+' vs '+b);
+const elements = {ice:'cryo',rock:'geo',grass:'dendro',water:'hydro',fire:'pyro',wind:'anemo',electric:'electro'};
+const stats = {as:50000,bo:2500,cu:2000,ap:0,bs:0,bK:0,FQ:1,FR:1,ai4:1,ai5:1,vv:1,
+  zW:1,Tb:1,a7:100,bG:100,df:0,b8E:0,b8F:0,bj3:0,p9:0,kn:0,b2Z:0,rL:0,T2:0,T1:0,b3_:0,eW:0,vq:0,ahR:0,FG:0,fR:0,cd:0};
+const idOf = code => String(10000000+code);
+const ally = (code,options) => ({['party:'+idOf(code)]:options});
+function build(code,opts={},allies={},panel={},reaction={},cons=0) {
+  const id=idOf(code);
+  const json=fs.readFileSync('assets/assets/character/'+id+'.json','utf8');
+  const ch=JSON.parse(json);
+  U.character(json,{a:x=>x,at:()=>null,A:class{},aE:class{}},
+    {bj:{b:{},c:[],$ti:null},aC:[],cb:{h:()=>null}},{});
+  U.restore(JSON.stringify({[id]:opts,reaction,...allies}));
+  const m={y:id,ax:cons,z:90,as:10,at:10,Q:10,ay:'',cx:'',cy:'',fx:{p:()=>{}},aj:()=>10};
+  function recalc() {
+    const v=U.prepare(m,{bj:{h:()=>({h:(_,k)=>k==='element'?elements[ch.element]:80})}});
+    const $={...stats,...panel,l:id};
+    $.bo+=v.flatAtk||0;
+    $.ap+=v.em||0;
+    U.bonuses($,v);
+    return {v,$,m,recalc,hits:(slot,lang='CN')=>C.attacks(ch,slot,v,lang),
+      damage:row=>C.reaction(row,v,$)};
+  }
+  return recalc();
+}
+const parts=C.contributions({state:{element:'diy'}},1446.8535);
+const direct=(reaction,el)=>({reaction,el,terms:[['fix',1000]]});
+const delta=(row,a,b)=>a.damage(row)[0]-b.damage(row)[0];
+
+{
+  const song=ally(127,{'爆发':1,'队友元素精通':1000,'队友爆发等级':10,'水岩人数（至多3）':3});
+  const catalog=ally(130,{'1命':1,'队友防御力':2000});
+  const directGeo=direct('crystallize','geo'), indirect=parts[1];
+  const off=build(126);
+  const on=build(126,{},song);
+  near(U.flat('geo','skill',on.$),844.8);
+  near(delta(directGeo,on,off),5666.56);
+  near(delta(indirect,on,off),0,'01 reaction');
+  const both=build(126,{},{...catalog,...song},{ap:400});
+  const none=build(126,{},{},{ap:400});
+  near(delta(directGeo,both,none),7166.56);
+  near(delta(indirect,both,none),1500);
+  near(U.flat('geo','skill',none.$),0);
+  near(delta(indirect,build(126,{},catalog),off),1500);
+  near(delta(directGeo,build(126,{},song),off),5666.56);
+  near(delta(parts[0],on,off),0);
+  console.log('01 direct, reaction, Geo and stacked bonuses OK');
+}
