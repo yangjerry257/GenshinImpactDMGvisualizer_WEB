@@ -830,7 +830,10 @@ const GICombat = (() => {
       if(id===136&&s.c4)append('C4',[['allEM',300]],'other',{reaction:'starSuper'});
       if(id===143&&s.c6){
         append('C6',[['allatk',150]],'skill');
-        append('C6 · '+translate('灵剑',lang),[['allatk',200]],'skill',{factor:1+.1*(s.order||0)});
+        const blade=translate('灵剑',lang)+(wantSwirl?' · '+translate('星扩散',lang):'');
+        append('C6 · '+blade,[['allatk',200]],'skill',{
+          reaction:wantSwirl?'starSwirl':undefined,factor:1+.1*(s.order||0)
+        });
       }
       if(id===133){
         if(s.c4&&hasRadiance){

@@ -1310,7 +1310,10 @@ const GIUpdate = (() => {
               const oN=byName('冰风人数');
               const f=onOf('命座4')?3:1;
               const nv=Math.max(1,oN?.value||1);
-              addStack(oN,pick('理典·冬之凯风: 攻击力 +'+(nv*6*f)+'% & 精通 +'+((4-nv)*25*f),'Truth Prevails: ATK +'+(nv*6*f)+'% & EM +'+((4-nv)*25*f),'冬の凱旋: 攻撃 +'+(nv*6*f)+'% & 熟知 +'+((4-nv)*25*f)),[1,2,3,4],4);
+              const winter=active.state.radianceSwirl?
+                pick('理典·冬之凯风: 攻击力 +'+(nv*6*f)+'% & 精通 +'+((4-nv)*25*f),'Truth Prevails: ATK +'+(nv*6*f)+'% & EM +'+((4-nv)*25*f),'冬の凱旋: 攻撃 +'+(nv*6*f)+'% & 熟知 +'+((4-nv)*25*f)):
+                pick('理典·冬之凯风: 未生效（需要星扩散辉映）','Truth Prevails: Inactive (requires Stellar Swirl Radiance)','冬の凱旋: 無効（星拡散の輝映が必要）');
+              addStack(oN,winter,[1,2,3,4],4);
             }else{
               addToggle(byName('命座1'),pick('命座1: 巡风列装 星扩散伤害 +20%','C1: Wind Patrol Stellar Swirl DMG +20%','1凸: 巡風モード 星拡散ダメージ +20%'));
               addToggle(byName('命座2'),pick('命座2: 满层整肃 攻击力 +40%','C2: Max Discipline ATK +40%','2凸: 粛正最大 攻撃力 +40%'));

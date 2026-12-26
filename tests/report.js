@@ -358,3 +358,35 @@ const swirlLight={'触发辉映·星扩散':1};
   click('party',/达妮卡\(触发辉映·星超导\)/);near(x.v.flatAtk,500);
   console.log('08 C2 1.5, Sweep 2.545984/1, Guard 500/0, stance exit, recast, 5+2 hits OK');
 }
+
+{
+  const opts={'命座6':1,'整肃':6,'冰风人数':2,'命座4':1};
+  let x=build(143,opts,{},{bo:2500,bK:50,bs:100},swirlLight);
+  for(const lit of [true,false,true]){
+    const rows=x.hits(1);
+    const body=rows.find(r=>r.name==='C6'), sword=rows.find(r=>r.name.includes('C6')&&r.name.includes('灵剑'));
+    assert.equal(rows.filter(r=>r.name.includes('C6')).length,2);
+    assert.deepEqual(body.terms,[['allatk',150]]);
+    assert.equal(body.el,'anemo'); assert.equal(body.type,'skill');
+    assert.equal(body.reaction,undefined); near(body.factor||1,1);
+    assert.deepEqual(sword.terms,[['allatk',200]]);
+    assert.equal(sword.el,'anemo'); assert.equal(sword.reaction,lit?'starSwirl':undefined);
+    assert.equal(sword.indirect,undefined); near(sword.factor,1.6);
+    near(x.v.atk,lit?36:0); near(x.v.em,lit?150:0);
+    for(const [lang,rx,inactive] of [['zh',/冬之凯风/,/未生效/],['en',/Truth Prevails/,/Inactive/],['ja',/冬の凱旋/,/無効/]]){
+      const label=controls(x,'character',lang).get(rx).label;
+      assert.equal(inactive.test(label),!lit);
+      assert.equal(label.includes('+36%'),lit);
+    }
+    const out=display(x,1);
+    if(lit){
+      const raw=5000*1.14*(1+6*150/2150)*1.6*1.2;
+      out.totals.find(r=>r.title.includes('C6')).values.forEach((a,k)=>near(a,raw*[1,1.5,2][k]));
+    }else near(out.singles.find(r=>r.title.includes('灵剑')&&r.title.includes('C6')).values[0],8000);
+    near(out.singles.find(r=>r.title.startsWith('C6:')).values[0],3750);
+    x=controls(x,'reaction').get(/星扩散/).tap();
+  }
+  assert.ok(!build(143,{'命座6':0},{},{},swirlLight).hits(1).some(r=>r.name.includes('C6')));
+  near(build(143,{'命座6':1},{},{},swirlLight).hits(1).find(r=>r.name.includes('C6 ·')).factor,1);
+  console.log('09 direct spirit blade, ordinary body, Discipline, CN/EN/JP hints OK');
+}
