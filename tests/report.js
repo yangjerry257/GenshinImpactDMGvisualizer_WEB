@@ -485,10 +485,11 @@ function nativeReactions($){
     assert.equal(burn.length,fU?3:1);
     near(burn[1]??burn[0],fU?480:400);
     if(fU)near(burn[2],800);
-    near(x.v.lunarBloomCR||0,moon===2?10:0);
-    near(x.v.lunarBloomCD||0,moon===2?20:0);
+    const sources=Number(moon===2)+Number(fU);
+    near(x.v.lunarBloomCR||0,10*sources);
+    near(x.v.lunarBloomCD||0,20*sources);
     const lunar=x.damage(direct('lunarBloom','dendro'));
-    near(lunar[1]/lunar[0],moon===2?1.02:1);
+    near(lunar[1]/lunar[0],[1,1.02,1.08][sources]);
   }
   assert.equal(mainSource.split('const extra=GIUpdate.prepare(h2,B)').length,2);
   assert.equal(fs.readFileSync('update/bridge.js','utf8').split('active=stats;').length,2);
@@ -641,4 +642,39 @@ function nativeReactions($){
     near(C.base(row.terms,$),375);
   }
   console.log('14 source-specific conversion, two fixed grants, full ATK readers, native Bennett OK');
+}
+
+{
+  // Both native switches control the same persisted flag. The Quicken switch is separate.
+  assert.ok(mainSource.includes('"nahidaconstellation2On2",$.fU'));
+  assert.ok(mainSource.includes('r=c1.h(c0,"nahidaconstellation2On2")\n$.fU=r==null?$.fU:r'));
+  for(const [code,handler] of [[73,'atw'],[119,'aN0'],[122,'aN0']]){
+    const panel={bK:50,bs:100,pB:true};
+    const start='A.'+handler+'.prototype={\n$1(a){';
+    assert.equal(mainSource.split(start).length,2);
+    const body=mainSource.split(start)[1].split('},')[0];
+    const setC2=value=>vm.runInNewContext('(function(a){'+body+'}).call(view,enable)',
+      {$:panel,view:{a:{d:{q(){}}}},enable:value});
+    for(const [moon,c2,avg,crit] of [[0,0,1.50,2],[0,1,1.72,2.2],[1,1,1.72,2.2],
+      [2,0,1.72,2.2],[2,1,1.98,2.4],[0,0,1.50,2]]){
+      setC2(!!c2);
+      const x=build(code,{'月兆·初辉 / 满辉':moon},ally(119,{'月兆':moon}),panel);
+      const row=direct('lunarBloom','dendro'), [raw,expected,critical]=x.damage(row);
+      near(expected/raw,avg,'11b '+code+' moon '+moon+' C2 '+c2);
+      near(critical/raw,crit);
+      for(const r of [...parts,direct('starSuper','cryo'),direct('starSwirl','anemo')]){
+        const [a,b,c]=x.damage(r);
+        near(b/a,1.5);near(c/a,2);
+      }
+      if(moon===2&&c2){
+        const save=U.serialize();
+        U.restore(save);
+        panel.bK=95;
+        const [a,b,c]=x.recalc().damage(row);
+        near(b/a,2.4);near(c/a,2.4);
+        panel.bK=50;
+      }
+    }
+  }
+  console.log('11b Nahida self/ally, Nascent, Ascendant, 1.50/1.72/1.72/1.98 and CR cap OK');
 }

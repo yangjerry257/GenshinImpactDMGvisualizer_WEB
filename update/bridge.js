@@ -198,6 +198,12 @@ const GIUpdate = (() => {
       if(!n||!group)return;
       group.gains[key]=(group.gains[key]||0)+n;
     }
+    // Both native Nahida C2 (Bloom) controls write fU. It also applies
+    // to Lunar-Bloom independently of Lauma's Moonsign.
+    if($.fU){
+      v.lunarBloomCR=(v.lunarBloomCR||0)+10;
+      v.lunarBloomCD=(v.lunarBloomCD||0)+20;
+    }
     if(s.code===131)s.giftPaid=GIParty.nicoleGrant(s.gift,s.c2,
       conversionAtk(s,$.bo,'nicoleGift'),s.giftScale,s.giftCap);
     const gift=s.giftPaid?.total??(s.gift?Math.min(s.giftCap,$.bo*s.giftScale):0);
@@ -472,6 +478,12 @@ const GIUpdate = (() => {
   function options(out,A,B,t,$,ctx,section){
     if(!groups.length)return;
     const lang=locale(A,ctx);
+    if($.fU&&(section==='party'||section==='constellation'&&$.l==='10000073')){
+      const note=lang==='CN'?'纳西妲 C2 · 月绽放暴率 +10% / 暴伤 +20%':
+        lang==='JP'?'ナヒーダ 2凸 · 月開花 会心率 +10% / 会心ダメージ +20%':
+        'Nahida C2 · Lunar-Bloom CR +10% / CD +20%';
+      out.push(A.a2(note,headerStyle(A,B)));
+    }
     if(section==='reaction'){
       const rGrp=groups.find(g=>g.source==='reaction');
       if(!rGrp)return;
