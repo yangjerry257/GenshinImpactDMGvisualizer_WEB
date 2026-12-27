@@ -851,7 +851,7 @@ const GICombat = (() => {
       if(id===119&&s.c6)append('C6',[['allEM',185]],'other',{
         reaction:'lunarBloom',receivesHymn:true,consumesHymn:false
       });
-      if(id===122&&s.c6)append('C6',[['allEM',180]],'other',{reaction:'lunarBloom',factor:1+.08*s.veils});
+      if(id===122&&s.c6)append('C6',[['allEM',s.c1?180:120]],'other',{reaction:'lunarBloom',factor:1+.08*s.veils});
       if(id===125&&s.c1)append('C1',[['allHP',12]],'other',{utility:'shield'});
       if(id===128&&s.c2)append('C2',[['allatk',800]]);
       if(id===129&&s.c2)append('C2',[['allatk',500]]);

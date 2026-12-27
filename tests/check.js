@@ -948,6 +948,27 @@ assert.equal(GICombat.amplify('cryo',{state:{amplify:2}},{a7:125}),1.875);
     GIUpdate.restore(JSON.stringify({'10000129':{'命座6':1}}));
     let lSt=GIUpdate.prepare(model,fullB);
     assert.equal(GICombat.attacks(chars['10000129'],2,lSt,'CN')[0].cd,175);
+    // Independent constellation toggles at C0, including cap and threshold changes.
+    for(const c1 of [0,1]){
+      for(const c4 of [0,1])for(const points of [49,50,149,150]){
+        GIUpdate.restore(JSON.stringify({'10000129':{'命座1':c1,'命座4':c4,'争胜':points,'魔导·秘仪':1}}));
+        const v=GIUpdate.prepare(model,fullB),cap=c1?300:100;
+        approx(v.normal||0,points>=cap/2?40:0);
+        approx(v.charged||0,points>=cap/2?40:0);
+        approx(GICombat.attacks(chars[model.y],2,v,'CN')[0].factor,1+.004*(c4?cap:Math.min(points,cap)));
+      }
+    }
+    model.y=$.l='10000122';
+    for(const c1 of [0,1])for(const c6 of [0,1]){
+      GIUpdate.restore(JSON.stringify({'10000122':{'命座1':c1,'命座6':c6}}));
+      const rows=GICombat.attacks(chars[model.y],1,GIUpdate.prepare(model,fullB),'CN');
+      assert.equal(rows.filter(r=>r.name==='C6').length,c6);
+      if(c6){
+        const em=r=>GICombat.base(r.terms,{ap:100});
+        approx(em(rows.find(r=>r.name==='幻戏自身二段伤害')),c1?145:85);
+        approx(em(rows.find(r=>r.name==='C6')),c1?180:120);
+      }
+    }
     // Kinich C1/C2/C4/C6 at C0
     model.y='10000101';$.l='10000101';model.ax=0;
     GIUpdate.restore(JSON.stringify({'10000101':{'命座1':1,'命座2·草抗':1,'命座2·首次贯鳞炮':1,'命座4':1,'命座6':1,'猎人心得':2}}));

@@ -1241,3 +1241,32 @@ function switchTo(x,code,element){
   near(extra.v.lunar,95);
   console.log('25 0/10/20 by type, 15043 + both = 80%, duplicates, independent EM/CR, controls and reload OK');
 }
+
+{
+  for(const c6 of [1,0])for(const c1 of [0,1])for(const [c2,veils] of [[0,0],[0,2],[0,3],[1,5]]){
+    const cfg={'命座1':c1,'命座2':c2,'命座6':c6,'伪秘之帷':veils};
+    const x=build(122,cfg,{},{ap:1000,bK:50,bs:100});
+    const rows=x.hits(1),second=rows.find(r=>r.name==='幻戏自身二段伤害');
+    const last=rows.filter(r=>r.name==='C6'),total=rows.find(r=>r.name==='幻戏全部伤害');
+    assert.equal(last.length,c6);
+    assert.equal(total.parts.length,5+c6);
+    assert.equal(total.parts.filter(p=>p.row===last[0]).length,c6);
+    if(c6){
+      for(const [row,em] of [[second,85+60*c1],[last[0],120+60*c1]]){
+        assert.equal(row.reaction,'lunarBloom');
+        near(C.base(row.terms,{ap:100}),em,'26 '+row.name);
+        near(row.factor,1+.08*veils);
+        const base=x.$.ap*em/100*1.14*(1+6*x.$.ap/(x.$.ap+2000))*(1+.08*veils);
+        x.damage(row).forEach((n,i)=>near(n,base*[1,1.5,2][i]));
+      }
+    }else assert.ok(!second.reaction);
+    const view=display(x,1);
+    const hits=[...view.singles,...view.totals].filter(r=>/^幻戏(自身|虚影)|^C6:/.test(r.title));
+    assert.equal(hits.length,5+c6);
+    const result=view.totals.find(r=>r.title==='幻戏全部伤害:');
+    result.values.forEach((n,i)=>near(n,hits.reduce((sum,r)=>sum+r.values[i],0),'26 total'));
+    const saved=U.serialize();U.restore(saved);
+    assert.deepEqual(x.recalc().hits(1),rows);
+  }
+  console.log('26 Nefer C1/C6 independent, 85/145 and 120/180 EM, veils, three columns and one finisher OK');
+}
