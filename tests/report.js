@@ -1270,3 +1270,74 @@ function switchTo(x,code,element){
   }
   console.log('26 Nefer C1/C6 independent, 85/145 and 120/180 EM, veils, three columns and one finisher OK');
 }
+
+{
+  const layers='命座6·爆发消耗层数',spent='末次引爆·消耗信标';
+  for(const n of [3,2,1,0,4])for(const river of [0,3]){
+    const x=build(114,{'命座6':1,[layers]:n,'死河渡断':river},{},{bo:2000,bK:50,bs:100});
+    const count=Math.min(3,n),view=display(x,2),extra=view.singles.find(h=>h.title.includes('协同'));
+    assert.equal(extra?.count||0,count,'27 Burst cooperation');
+    const main=view.totals.find(h=>h.title.includes('主爆发合计'));
+    const all=view.totals.find(h=>h.title.includes('含C6协同合计'));
+    assert.equal(!!all,!!count);
+    if(count)assert.ok(extra.title.includes(750*count+'%'));
+    for(const [i,factor] of [1,1.5,2].entries()){
+      const base=2000*(2.20968*5+3.6828)*(river?1.6:1)*factor;
+      near(main.values[i],base);
+      if(count){
+        near(extra.values[i],15000*count*factor);
+        near(all.values[i],base+extra.values[i]);
+      }
+    }
+    const normal=display(x,1).singles.filter(h=>h.title.startsWith('C6'));
+    assert.deepEqual(normal.map(h=>h.type),['normal','charged']);
+    for(const hit of normal){
+      assert.equal(hit.count,3);near(hit.values[0],2000*1.8*3);
+    }
+    const saved=U.serialize();U.restore(saved);assert.deepEqual(display(x.recalc(),2),view);
+  }
+  assert.equal(build(114,{'命座6':1}).v.state.severStacks,1);
+  assert.ok(!build(114,{[layers]:3}).hits(2).some(h=>h.sever));
+  for(const c1 of [0,1])for(const n of [4,5,0,1,2,3,8])for(const c6 of [0,1]){
+    const x=build(136,{'命座1':c1,'命座6':c6,'稳态·信标':2,[spent]:n},{},{ap:940,bK:50,bs:100});
+    const count=Math.min(n,c1?5:4),rows=x.hits(1);
+    near(x.$.ap,1000);
+    const blast=rows.find(h=>h.name.includes('末次引爆'));
+    assert.equal(!!blast,!!count);
+    const single=rows.find(h=>h.name==='信标溢出·每枚');
+    near(single.terms[0][1],144);
+    const values=()=>display(x,1).totals;
+    const before=values();
+    x.v.starSuperFlat=1234;
+    const after=values();
+    if(count){
+      assert.equal(blast.count,1);
+      near(blast.terms[0][1],165.6*count);
+      assert.equal(blast.reaction,'starSuper');
+      near(blast.factor||1,c6?1.15:1);
+    }
+    const get=(list,token,i)=>list.find(h=>h.title.includes(token)).values[i];
+    [1,1.5,2].forEach((f,i)=>{
+      for(const list of [before,after])near(get(list,'溢出2枚',i),2*get(list,'溢出·每枚',i));
+      const delta=token=>get(after,token,i)-get(before,token,i);
+      const flat=1234*(c6?1.2:1)*f;
+      near(delta('溢出2枚'),flat*2);
+      if(count)near(delta('末次引爆'),flat,'27 one flat per blast');
+    });
+    const save=U.serialize();U.restore(save);
+    assert.deepEqual(x.recalc().hits(1),rows);
+  }
+  near(build(136,{'稳态·信标':4}).v.state.beaconsSpent,4);
+  let a=build(114,{'命座6':1,[layers]:2});
+  for(const [loc,rx] of [['zh',/爆发消耗/],['en',/Burst stacks/],['ja',/消費層数/]])
+    assert.match(controls(a,'constellation',loc).get(rx).label,/1500%/);
+  a=controls(a,'constellation').get(/^3$/).tap();near(a.v.state.severStacks,3);
+  a=controls(a,'constellation').get(/普攻\/重击/).tap();near(a.v.state.severStacks,0);
+  let b=build(136,{'命座1':1,'稳态·信标':2,[spent]:5});
+  for(const [loc,rx] of [['zh',/末次引爆/],['en',/Final blast/],['ja',/最終爆破/]])
+    assert.match(controls(b,'character',loc).get(rx).label,/165\.6%EM ×5/);
+  b=controls(b,'constellation').get(/^命座1/).tap();near(b.v.state.beaconsSpent,4);
+  b=controls(b,'character').get(/末次引爆/).tap();near(b.v.state.beaconsSpent,0);near(b.v.em,60);
+  switchTo(b,114,'cryo');near(switchTo(b,136,'electro').state.beaconsSpent,2);
+  console.log('27 Skirk 750/1500/2250, main and inclusive totals, 180 x3. Mitya one 662.4/828 hit vs two 144 hits, flat grants and saves OK');
+}

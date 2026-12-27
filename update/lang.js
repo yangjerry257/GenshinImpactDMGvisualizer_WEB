@@ -1,6 +1,15 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '命座6·普攻/重击180%×3，爆发每层750%':['C6 · NA/CA 180%×3, Burst 750% per stack','6凸・通常/重撃180%×3、爆発は1層につき750%'],
+  '命座6·爆发消耗层数':['C6 · Burst stacks spent','6凸・爆発の消費層数'],
+  'C6 · 爆发协同':['C6 · Coordinated Burst','6凸・爆発の連携攻撃'],
+  '主爆发合计':['Burst only','爆発のみ合計'],
+  '含C6协同合计':['Total with C6','6凸連携を含む合計'],
+  '末次引爆·消耗信标':['Final blast · Beacons spent','最終爆破・ビーコン消費数'],
+  '末次引爆·单次':['Final blast · One hit','最終爆破・1回'],
+  '信标溢出·每枚':['Beacon overflow · Per hit','ビーコン超過・1個分'],
+  '溢出2枚·两次合计':['2 overflow · Two-hit total','2個超過・2回合計'],
   '穹境4·月辉明光':['Night 4pc · Gleaming Moon','穹境4・月輝明光'],
   '同种月辉明光不叠加':['Same type does not stack','同種の月輝明光は重複しない'],
   '静养计数':['Convalescence stacks','休養カウント'],

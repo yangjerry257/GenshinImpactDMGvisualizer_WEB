@@ -80,8 +80,10 @@ const GIUpdate = (() => {
     '15041','15042','15043','party:15041','party:15042']);
   function prepare(model,B) {
     const id=model.y, ch=characters[id];
-    if(lastCharacter&&lastCharacter!==id)
+    if(lastCharacter&&lastCharacter!==id){
       for(const source of resetOnSwitch)delete choices[source];
+      delete choices['10000136']?.['末次引爆·消耗信标'];
+    }
     lastCharacter=id;
     const state={id,moonsignBearer:!!ch?.talentdata.some(t=>t.CNname?.startsWith('月兆祝赐')),
       level:model.z,cons:model.ax,levels:[model.Q,model.as,model.at],
@@ -1073,7 +1075,9 @@ const GIUpdate = (() => {
                 'C2: extra Subtlety cap 12→22, enables post-Extinction ATK during Flash',
                 '2凸: 超過分の上限12→22、七相一閃中に尽の後の攻撃力強化が可能'));
               addToggle(byName('命座4'),pick('命座4: 死河渡断 攻击力 +10%/20%/40%','C4: Death\'s Crossing ATK +10%/20%/40%','4凸: 死河渡断 攻撃力 +10%/20%/40%'));
-              addToggle(byName('命座6'),pick('命座6: 极恶技·斩 协同攻击 普攻/重击180%×3 & 爆发750%','C6: Havoc: Sever NA/CA 180%×3 & Burst 750%','6凸: 極悪技・斬 通常/重撃180%×3 & 爆発750%'));
+              addToggle(byName('命座6'),GICombat.translate('命座6·普攻/重击180%×3，爆发每层750%',lang));
+              const spent=byName('命座6·爆发消耗层数');
+              if(spent)addStack(spent,GICombat.translate(spent.name,lang)+' '+spent.value+' · '+750*spent.value+'%',[0,1,2,3],1);
             }
             break;
           case 116: // Ineffa
@@ -1441,6 +1445,10 @@ const GIUpdate = (() => {
               const sv=Math.min(oS?.value||0,sMax);
               addStack(oS,pick('基准承压测验: 稳态 元素精通 +'+(sv*30),'Baseline Stress Test: EM +'+(sv*30),'基準耐圧テスト: 元素熟知 +'+(sv*30)),
                 sMax===5?[0,1,2,3,4,5]:[0,1,2,3,4],sMax);
+              const spent=byName('末次引爆·消耗信标');
+              const per=fmt(tParams(1)[4]*100,2);
+              addStack(spent,GICombat.translate(spent.name,lang)+' '+spent.value+' · '+per+'%EM ×'+spent.value,
+                Array.from({length:sMax+1},(_,i)=>i),sMax);
               const oC=byName('创造信标');
               addStack(oC,pick('超限易爆试剂: 暴击率 +'+((oC?.value||0)*5)+'%','Explosive Reagent: CRIT Rate +'+((oC?.value||0)*5)+'%','臨界爆発性試薬: 会心率 +'+((oC?.value||0)*5)+'%'),[0,1,2,3,4],4);
             }else{

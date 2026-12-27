@@ -197,6 +197,7 @@ const GICombat = (() => {
         if(s.flashBoost)add('atk',70);
         s.c4=on('命座4');
         s.c6=on('命座6');
+        s.severStacks=s.c6?choose('命座6·爆发消耗层数',3,1):0;
         s.extra=choose('蛇之狡谋·超过50',s.c2?22:12);
         s.rifts=choose('凋尽 1至4档',4);
         s.river=a4?choose('死河渡断',3):0;
@@ -385,7 +386,11 @@ const GICombat = (() => {
         s.c1=on('命座1');
         s.c4=on('命座4');
         s.c6=on('命座6');
-        if(a1)add('em',30*choose('稳态·信标',s.c1?5:4));
+        const cap=s.c1?5:4;
+        const stable=a1?choose('稳态·信标',cap):0;
+        if(a1)add('em',30*stable);
+        // Old builds only stored the EM count. A separate choice can override it, including zero.
+        s.beaconsSpent=choose('末次引爆·消耗信标',cap,stable);
         if(a4)add('cr',5*choose('创造信标',4));
         if(s.c1)add('cd',40);
         const core=choose('命座2',2);
@@ -772,7 +777,16 @@ const GICombat = (() => {
             if(slot===1&&s.power&&reaction)row.factor=4;
             if(slot===2&&reaction&&s.tactics)row.factor=1+.1*s.tactics;
           }
-          if(id===136&&s.c6&&slot===1&&n>=3)row.factor=1.15;
+          if(id===136&&slot===1){
+            if(n===4)row.name=translate('信标溢出·每枚',lang);
+            if(n===5){
+              if(!s.beaconsSpent)return;
+              // One detonation: only its EM coefficient scales with the number spent.
+              row.terms[0][1]*=s.beaconsSpent;
+              row.name=translate('末次引爆·单次',lang)+' ('+s.beaconsSpent+')';
+            }
+            if(s.c6&&n>=3)row.factor=1.15;
+          }
           if(id===137&&c>=6&&(slot===0&&n===5||slot===2&&n===2))row.bonus=100;
           if(id===137&&slot===1&&utility&&s.overflow)plus('allatk',s.overflow*8);
           if(id===140&&slot===1&&s.lowHeal&&utility==='heal')row.factor=1.5;
@@ -919,7 +933,9 @@ const GICombat = (() => {
         [['allatk',100*(s.nightsoul>=42?burst[1]:burst[2]*s.nightsoul)]],'other',{utility:'buff',cap:burst[3]});
       if(id===110&&s.a4)append(translate('热身效应',lang),[['allatk',60]],'other',{utility:'heal'});
       if(id===112&&s.a1)append(translate('康复食疗',lang),[['allatk',138.24]],'other',{utility:'heal'});
-      if(id===114&&s.c6)append('C6',[['allatk',750]],'burst');
+      if(id===114&&s.severStacks)
+        append(translate('C6 · 爆发协同',lang)+' '+750*s.severStacks+'%',[['allatk',750]],'burst',
+          {count:s.severStacks,sever:true});
       if(id===115&&s.a4)append(translate('西风之眷·攻速%',lang),[['allHP',.05]],'other',{utility:'buff',cap:20});
       if(id===115&&c>=6)append('C6 · '+translate('西风之眷·攻速%',lang),[['fix',10]],'other',{utility:'buff'});
       if(id===116&&s.c2)append('C2',[['allatk',300]],'other',{reaction:'lunarCharged'});
@@ -993,7 +1009,18 @@ const GICombat = (() => {
       }
       const slash=result.find(r=>r._cn==='斩击伤害');
       const finalHit=result.find(r=>r._cn==='斩击最终段伤害');
-      if(slash&&finalHit)insertAfter(r=>r===finalHit,makeTotal(wholeName(tName,lang),'cryo','burst',[slash,finalHit]));
+      if(slash&&finalHit){
+        const sever=result.find(r=>r.sever);
+        const main=s.c6?tName+' · '+translate('主爆发合计',lang):wholeName(tName,lang);
+        insertAfter(r=>r===finalHit,makeTotal(main,'cryo','burst',[slash,finalHit]));
+        if(sever)insertAfter(r=>r===sever,
+          makeTotal(tName+' · '+translate('含C6协同合计',lang),'cryo','burst',[slash,finalHit,sever]));
+      }
+    }
+    if(id===136&&slot===1){
+      const overflow=result.find(r=>r._n===4);
+      if(overflow)insertAfter(r=>r===overflow,
+        makeTotal(translate('溢出2枚·两次合计',lang),el,'skill',[{row:overflow,mult:2}]));
     }
     if(id===119&&slot===1&&s.dew>0){
       const h1=result.find(r=>r._cn==='长按一段伤害');
