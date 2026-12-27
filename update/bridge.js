@@ -74,7 +74,7 @@ const GIUpdate = (() => {
   let active={}, groups=[], lastCharacter;
   // Simulated triggers belong to the current build. Explicit restores below
   // are authoritative, even when the save selects another character.
-  const resetOnSwitch=new Set(['party:moonsign','10000109','party:10000109',
+  const resetOnSwitch=new Set(['reaction','party:polestar','party:moonsign','10000109','party:10000109',
     '10000005-2','10000007-2','party:10000129','party:10000120','party:10000148','party:10000132',
     'party:10000127','party:10000137','party:10000140','10000140','10000114','party:10000114','party:10000095',
     '15041','15042','15043','party:15041','party:15042']);
@@ -114,6 +114,8 @@ const GIUpdate = (() => {
       const choose=(name,max,initial=0,min=0)=>{
         const value=Math.max(min,Math.min(max,selected[name]??initial));
         options.push({name,value,max,min,init:initial,change:(n=value===max?min:value+1)=>{
+          // Freeze the enemy's prior state before changing a legacy combined switch.
+          if(source==='reaction'&&name==='触发辉映·星超导')selected['极星辉域内']??=value;
           selected[name]=Math.max(min,Math.min(max,Math.round(n)));
           if(source==='10000147'&&name==='护持之志 / 荡除之志'&&selected[name]!==value)
             selected['施放爆发']=0;
@@ -139,7 +141,10 @@ const GIUpdate = (() => {
       const runProbe=(overrides={},extraArg)=>{
         const g={}, names=[], seen=new Set();
         const st={...state,moonlights,silkenEM,levels:[...state.levels]};
-        if(source==='party:polestar'){st.polarConfigured=false;st.polarActive=false;}
+        if(source==='party:polestar'||source==='reaction'){
+          st.polarConfigured=st.radianceSwirlConfigured=false;
+          st.polarActive=st.radianceSwirl=st.enemyInField=false;
+        }
         const pChoose=(name,max,initial=0,min=0)=>{
           if(!seen.has(name)){seen.add(name);names.push(name);}
           const raw=Object.hasOwn(overrides,name)?overrides[name]:(selected[name]??initial);
@@ -159,6 +164,13 @@ const GIUpdate = (() => {
       });
     }
     if(['cryo','electro','anemo','diy'].includes(state.element)){
+      // The field is presented in one place only. Also accept the party form in an imported build.
+      const field=choices['party:polestar'];
+      if(state.element!=='anemo'&&field?.['启用']){
+        const rx=choices.reaction??={};
+        rx['极星辉域内']??=1;
+        rx['极星辉域层数']??=field['极星辉域层数']??0;
+      }
       const applyReaction=(st,choose,add)=>{
         if(['cryo','electro','diy'].includes(st.element))GICombat.polestar(st,choose,add);
         if(['cryo','anemo','diy'].includes(st.element))GICombat.stellarSwirl(st,choose);
@@ -180,7 +192,8 @@ const GIUpdate = (() => {
         stats.innate.cr=100*((row.critical??.05)-.05);
         stats.innate.cd=100*((row.critical_hurt??.5)-.5);
         stats.heal=100*(row.heal_add||0);
-        for(const [key,el] of Object.entries(element))stats[el]=100*(row[key+'_add_hurt']||0);
+        // Personal Radiance is resolved above, before the innate element bonus.
+        for(const [key,el] of Object.entries(element))stats[el]=(stats[el]||0)+100*(row[key+'_add_hurt']||0);
       }
       group(id,(choose,add)=>GICombat.configure(ch,state,choose,add),
         (st,choose,add,consOverride)=>{
@@ -394,8 +407,8 @@ const GIUpdate = (() => {
     })[String(id)]||[B.bb,B.c6];
   }
   function filterChip(text,tip,bg,selColor,selected,onTap,A,B,$){
-    const cb=new A.amY(null);
-    cb.$1=()=>{onTap();$.mm().q()};
+    const cb=onTap?new A.amY(null):null;
+    if(cb)cb.$1=()=>{onTap();$.mm().q()};
     const chipLabel=A.d(text,null,null,null,null,null,null,null,null,null,null,null,null);
     return A.D(bg,A.C(chipLabel,tip||text,false),cb,selected,selColor);
   }
@@ -536,19 +549,28 @@ const GIUpdate = (() => {
     if(section==='reaction'){
       const rGrp=groups.find(g=>g.source==='reaction');
       if(!rGrp)return;
-      const zeroMap=Object.fromEntries(rGrp.options.map(o=>[o.name,o.min]));
-      const maxMap=Object.fromEntries(rGrp.options.map(o=>[o.name,o.max]));
-      for(const o of rGrp.options){
-        if(o.name==='触发辉映·星超导'){
-          const {text:dt}=optionDeltaText(rGrp,o,zeroMap,maxMap,false,lang);
-          const lbl=GICombat.translate(o.name,lang);
-          out.push(filterChip(lbl,dt?lbl+': '+dt:'',B.bb,B.z,o.value>0,()=>o.change(),A,B,$));
-        }else if(o.name==='触发辉映·星扩散'){
-          out.push(filterChip(GICombat.translate(o.name,lang),'',B.fk,B.at,o.value>0,()=>o.change(),A,B,$));
-        }
+      const s=active.state, tr=key=>GICombat.translate(key,lang);
+      const option=key=>rGrp.options.find(o=>o.name===key);
+      const light=(key,can,lit,bg,color)=>{
+        const o=option(key);
+        if(!o)return;
+        const paused=can&&o.value&&!lit;
+        const text=tr(key)+(paused?' · '+tr('星超导优先，暂不生效'):'');
+        const tip=!can?tr('此角色无对应辉映资格'):key==='触发辉映·星超导'?
+          GICombat.summary({cryo:s.polar?28+s.polar:20,electro:s.polar?28+s.polar:20},lang):text;
+        out.push(filterChip(text,tip,can?bg:null,color,!!lit,can?()=>o.change():null,A,B,$));
+      };
+      light('触发辉映·星超导',s.canSuper,s.polarActive,B.bb,B.z);
+      light('触发辉映·星扩散',s.canSwirl,s.radianceSwirl,B.fk,B.at);
+      if(!s.canSuper&&!s.canSwirl)out.push(A.a2(tr('此角色无对应辉映资格'),null));
+      const field=option('极星辉域内');
+      if(field){
+        const label=tr('敌人在极星辉域内')+' · '+GICombat.summary({physicalShred:40},lang);
+        const chip=filterChip(label,label,null,B.z,s.enemyInField,()=>field.change(),A,B,$);
+        out.push(A.G(B.be,A.a([chip],t.p),B.aK,10,10));
       }
-      const polarSlider=rGrp.options.find(o=>o.name==='极星辉域层数');
-      if(polarSlider){
+      const polarSlider=option('极星辉域层数');
+      if(polarSlider&&(s.enemyInField||s.polarActive)){
         out.push(sliderRow(GICombat.translate(polarSlider.name,lang),polarSlider.value,polarSlider.min,polarSlider.max,B.z,B.bb,n=>polarSlider.change(n),A,B,t,$));
       }
       return;
@@ -1612,12 +1634,17 @@ const GIUpdate = (() => {
       for(const row of entries){
         const colors=B.cb.h(0,row.el);
         const shades=[500,700,900].map(i=>colors.b.h(0,i));
-        const values=GICombat.reaction(row,v,$);
+        // The expandable Melt line always starts from an unamplified contribution.
+        const values=GICombat.reaction(row,v,$,false);
         const mainRow=view.hk(B.c,GICombat.translate(row.name,lang),...shades,...values);
         if(row.reaction==='starSwirl'&&row.el==='cryo'){
-          const pct=Number((1.5*$.bG).toFixed(1));
-          const meltRow=view.hk(B.n,A.b('Melt')+':('+pct+'%)',...shades,...values.map(n=>n*1.5*$.bG/100));
-          out.push(A.e(null,10,null),A.aO(A.a([meltRow,A.e(null,10,null)],listType),new A.z(0,0,0,0),false,new A.z(0,0,0,0),mainRow));
+          const factor=GICombat.amplify('cryo',{state:{amplify:2}},$);
+          const pct=Number((100*factor).toFixed(1));
+          const meltRow=view.hk(B.n,A.b('Melt')+':('+pct+'%)',...shades,...values.map(n=>n*factor));
+          const source=GICombat.translate('伤害源为本次风旋最后一次反应星扩散·风的触发者',lang);
+          const note=GICombat.translate('仅当前角色为伤害源或两者系数相同时可等价拆分',lang);
+          const children=[meltRow,A.a2(source,null),A.a2(note,null),A.e(null,10,null)];
+          out.push(A.e(null,10,null),A.aO(A.a(children,listType),new A.z(0,0,0,0),false,new A.z(0,0,0,0),mainRow));
         }else{
           out.push(A.e(null,10,null),mainRow);
         }

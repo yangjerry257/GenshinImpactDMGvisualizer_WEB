@@ -1396,3 +1396,94 @@ function switchTo(x,code,element){
   m=controls(m,'character').get(/^其他角色$/).tap();near(healing(m)[0].value,base);
   console.log('28 Lauma E/Q 20s and 1.9s gate, 5000 plus both bonuses. Mizuki snack other/self, one bar, no extra C4 heal OK');
 }
+
+{
+  const field='极星辉域内',layers='极星辉域层数',dual={...radiation,...swirlLight};
+  const lumine='10000007-2',aether='10000005-2';
+  const both=build(lumine,{}, {},{},dual);
+  assert.equal(both.hits(2).filter(r=>r.reaction==='starSwirl').length,0,'29 one effective Radiance');
+  // Old saves have a single combined switch. Ineligible characters keep only the enemy effect.
+  for(const id of [37,107,112,114,116,120,129,111]){
+    const clean=build(id);
+    for(const inside of [0,1])for(const n of [0,1,12]){
+      const x=build(id,{}, {},{},{...dual,[field]:inside,[layers]:n});
+      assert.ok(!x.v.state.polarActive&&!x.v.state.radianceSwirl);
+      near(x.v.physicalShred||0,inside*40);
+      for(const k of ['cryo','electro'])near(x.v[k]||0,clean.v[k]||0);
+    }
+  }
+  const partyField={'party:polestar':{'启用':1,[layers]:12}};
+  for(const id of [37,106,109,133,143]){
+    const x=build(id,{},partyField);
+    near(x.v.physicalShred,40);assert.ok(!x.v.state.polarActive);
+    const clean=build(id);
+    for(const k of ['cryo','electro'])near(x.v[k]||0,clean.v[k]||0);
+  }
+  for(const id of [133,136,147,149,150,aether,lumine]){
+    const clean=build(id);
+    for(const inside of [0,1])for(const lit of [0,1])for(let n=0;n<=12;n++){
+      const x=build(id,{},partyField,{},{'触发辉映·星超导':lit,[field]:inside,[layers]:n});
+      assert.equal(x.v.state.polarActive,!!lit);
+      near(x.v.physicalShred||0,inside*40,'29 field');
+      const gain=lit?(n?28+n:20):0;
+      for(const k of ['cryo','electro'])near((x.v[k]||0)-(clean.v[k]||0),gain,'29 '+id+' '+k);
+      const directHit=direct('starSuper','cryo');
+      near(x.damage(directHit)[0]/clean.damage(directHit)[0],lit&&n?1.4+.05*n:1);
+    }
+  }
+  for(const id of [aether,lumine,133,149,150]){
+    const options={'寒辉':8,'凝冰之刃':3,'命座1':1,'命座4':1,'命座6':1};
+    const make=rx=>build(id,options,{},{bo:2500,ap:300,bK:50,bs:100},rx);
+    const expected=make(radiation), x=make(dual);
+    for(const lang of ['CN','EN','JP'])for(const slot of [0,1,2]){
+      const hits=x.hits(slot,lang);
+      assert.deepEqual(hits,expected.hits(slot,lang));
+      assert.ok(!hits.some(r=>r.reaction==='starSwirl'||r.parts?.some(p=>p.row.reaction==='starSwirl')));
+    }
+    assert.ok(C.contributions(x.v,1446.8535).some(r=>r.indirect===.75&&r.el==='anemo'));
+    if(typeof id==='string'){
+      const rows=x.hits(2);
+      assert.equal(rows.length,2);assert.equal(rows[0].reaction,'starSuper');
+      assert.equal(rows[1].parts.length,1);assert.equal(rows[1].parts[0].mult,5);
+      const shown=display(x,2).totals;
+      assert.equal(shown.length,2);
+      shown[0].values.forEach((v,i)=>near(shown[1].values[i],5*v));
+    }
+    const save=U.serialize();U.restore(save);assert.deepEqual(x.recalc().hits(2),expected.hits(2));
+  }
+  let x=build(lumine,{}, {},{},dual);
+  const tap=rx=>{x=controls(x,'reaction').get(rx).tap()};
+  for(const loc of ['zh','en','ja'])assert.ok(controls(x,'reaction',loc).buttons.some(b=>/优先|priority|優先/.test(b.label)));
+  tap(/^触发辉映·星超导/);assert.equal(x.hits(2)[0].reaction,'starSwirl');near(x.v.physicalShred,40);
+  tap(/^敌人在/);near(x.v.physicalShred||0,0);assert.ok(x.v.state.radianceSwirl);
+  tap(/^触发辉映·星超导/);assert.equal(x.hits(2)[0].reaction,'starSuper');near(x.v.physicalShred||0,0);
+  const saved=U.serialize();U.restore(saved);x=x.recalc();
+  assert.equal(x.v.state.enemyInField,false);assert.equal(x.v.state.radianceSwirl,false);
+  tap(/^触发辉映·星扩散/);tap(/^触发辉映·星超导/);assert.ok(!x.hits(2)[0].reaction);
+  tap(/^敌人在/);near(x.v.physicalShred,40);assert.ok(!x.v.state.polarActive);
+  near(switchTo(x,133,'cryo').physicalShred||0,0);
+  U.restore(saved);assert.equal(switchTo(x,lumine,'cryo').state.polarActive,true);
+  const noField=build(136,{'命座2':1},{},{},{...radiation,[field]:0});
+  near(noField.v.cryoShred||0,0);
+  near(build(136,{'命座2':1},{},{},{[field]:1}).v.cryoShred,20);
+  // Simulate a legacy amplifier in the model and unequal native percentages.
+  // The fold's parent is unamplified and its child applies exactly one Melt.
+  for(const [locale,pattern] of [['zh',/仅当前角色为伤害源或两者系数相同时可等价拆分/],
+    ['en',/both Melt multipliers match/],['ja',/両者の溶解倍率/]]){
+    const v=build(lumine,{},{},{a7:135,bG:120,bK:50,bs:100},dual);
+    const expected=C.contributions(v.v,1446.8535).map(r=>v.damage(r));
+    v.v.state.amplify=2;
+    const notes=[],parents=[],children=[];
+    const A={cj:()=>locale,a:v=>v,b:v=>v,a2:text=>notes.push(text),e:()=>{},aO:()=>{},z:class{}};
+    const B={c:1,n:2,cb:{h:()=>({b:{h:()=>0}})}};
+    U.reactions([],{hk:(tag,name,a,b,c,...values)=>(tag===1?parents:children).push(values)}, {},A,B,v.$,{});
+    assert.deepEqual(parents,expected);
+    assert.equal(children.length,2);
+    children.forEach((values,j)=>values.forEach((n,i)=>near(n,parents[j+1][i]*1.5*1.2)));
+    assert.equal(notes.filter(t=>pattern.test(t)).length,2);
+    for(const [i,r] of parts.slice(2).entries())near(v.damage(r)[0],expected[i][0]*(i?1.8:1));
+    near(C.amplify('hydro',{state:{amplify:1}},v.$),2.7);
+    near(C.amplify('cryo',v.v,v.$),1.8);
+  }
+  console.log('29 Field vs personal Radiance, 0-12 stacks, dual priority and totals, separate Swirl contributions, single Melt and reload OK');
+}

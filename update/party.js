@@ -18,7 +18,7 @@ const GIParty = (() => {
   ];
   const meta={
     moonsign:['非月兆角色','月曜增伤','Non-Moonsign','Lunar DMG','月兆を持たないキャラ','月反応ダメージ'],
-    polestar:['极星辉域','冰雷伤/物理抗性','Polestar Field','Cryo·Electro/Phys RES','極星領域','氷雷ダメージ/物理耐性'],
+    polestar:['极星辉域','物理抗性','Polestar Field','Physical RES','極星領域','物理耐性'],
     15037:['烬城4','增伤','Scroll 4pc','DMG','絵巻4','ダメージ'],
     15041:['穹境4','月曜','Night 4pc','Lunar','穹境4','月反応'],
     15042:['纺月4','精通/月曜','Silken Moon 4pc','EM/Lunar','紡月4','熟知/月反応'],
@@ -176,15 +176,12 @@ const GIParty = (() => {
     const burst=()=>talent('队友爆发等级');
     let n,m,c,r,k;
     if(code==='polestar'){
-      if(!on('启用'))return;
-      const layers=choose('极星辉域层数',12,0,0);
-      if(!s.polarConfigured){
-        s.polarConfigured=true;
-        s.polarActive=true;
-        s.polar=layers;
-        add('cryo electro',layers?28+layers:20);
-        add('physicalShred',40);
-      }
+      if(s.polarConfigured)return;
+      s.polarConfigured=true;
+      s.enemyInField=!!on('启用');
+      const layers=choose('极星辉域层数',12);
+      s.polar=s.enemyInField?layers:0;
+      if(s.enemyInField)add('physicalShred',40);
       return;
     }
     if(code==='moonsign'){

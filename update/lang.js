@@ -1,6 +1,11 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '敌人在极星辉域内':['Enemy in Polestar Field','敵が極星領域内'],
+  '此角色无对应辉映资格':['Radiance unavailable for this character','このキャラは対応する輝映を獲得できない'],
+  '星超导优先，暂不生效':['Inactive while Stellarconduct takes priority','星超電導優先のため無効'],
+  '伤害源为本次风旋最后一次反应星扩散·风的触发者':['The source is the last character to trigger a Stellar Swirl (Anemo) reaction in this vortex.','この風渦で最後に星拡散反応・風を起こしたキャラがダメージ源。'],
+  '仅当前角色为伤害源或两者系数相同时可等价拆分':['This split is valid only if the current character is the source or both Melt multipliers match.','現在のキャラがダメージ源か、両者の溶解倍率が同じ場合のみ分けて計算できる。'],
   '点心·本人拾取':['Snack · Picked up by Mizuki','お菓子・自身が拾う'],
   '点心·本人治疗 +100%':['Snack · Self-healing +100%','お菓子・自身の回復量 +100%'],
   '点心·其他角色治疗':['Snack · Heal another character','お菓子・他のキャラの回復'],

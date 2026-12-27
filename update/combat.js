@@ -22,22 +22,33 @@ const GICombat = (() => {
     return text.includes('元素爆发')||text.includes(ch.talentdata[2].CNname)?2:
       text.includes('元素战技')||text.includes(ch.talentdata[1].CNname)?1:0;
   }
+  // The element determines which reactions can be previewed. Radiance is personal.
+  const superCodes=new Set([-2,133,136,137,147,149,150]);
+  const swirlCodes=new Set([-2,109,133,143,149,150]);
+  const codeOf=id=>id.includes('-')?-Number(id.split('-')[1]):Number(id)-10000000;
+  const eligible=(s,codes)=>s.element==='diy'||codes.has(s.code??codeOf(String(s.id)));
   function polestar(s,choose,add){
     if(s.polarConfigured)return;
     s.polarConfigured=true;
-    if(!choose('触发辉映·星超导',1))return;
-    s.polarActive=true;
-    s.polar=choose('极星辉域层数',12);
-    add('cryo electro',s.polar?28+s.polar:20);
-    add('physicalShred',40);
+    const trigger=choose('触发辉映·星超导',1);
+    s.canSuper=eligible(s,superCodes);
+    s.polarActive=s.canSuper&&!!trigger;
+    // The old switch also put the enemy in the field. An explicit zero overrides it.
+    s.enemyInField=!!choose('极星辉域内',1,trigger);
+    const layers=choose('极星辉域层数',12);
+    s.polar=s.enemyInField||s.polarActive?layers:0;
+    if(s.enemyInField)add('physicalShred',40);
+    if(s.polarActive)add('cryo electro',s.polar?28+s.polar:20);
   }
   function stellarSwirl(s,choose){
     if(s.radianceSwirlConfigured)return;
     s.radianceSwirlConfigured=true;
-    s.radianceSwirl=Boolean(choose('触发辉映·星扩散',1));
+    s.canSwirl=eligible(s,swirlCodes);
+    const trigger=choose('触发辉映·星扩散',1);
+    s.radianceSwirl=s.canSwirl&&!!trigger&&!s.polarActive;
   }
   function configure(ch,s,choose,add){
-    const id=s.code=ch.id.includes('-')?-Number(ch.id.split('-')[1]):Number(ch.id)-10000000;
+    const id=s.code=codeOf(ch.id);
     const on=name=>choose(name,1);
     const a1=s.a1=s.level>20, a4=s.a4=s.level>60;
     const cons=s.cons;
@@ -47,8 +58,8 @@ const GICombat = (() => {
     const night=()=>on('夜魂迸发');
     const conversion=()=>infusions[choose('转化元素',4)];
     const full=()=>on('月兆·满辉');
-    if([-2,133,136,137,147,149,150].includes(id))polestar(s,choose,add);
-    if([-2,133,143,149,150].includes(id))stellarSwirl(s,choose);
+    if(superCodes.has(id)||ch.id in GIValues.energy&&['ice','electric'].includes(ch.element))polestar(s,choose,add);
+    if(swirlCodes.has(id))stellarSwirl(s,choose);
     switch(id){
       case -1: {
         s.fireBite=on('圣火之刃·火噬');
@@ -398,7 +409,7 @@ const GICombat = (() => {
         if(s.c1)add('cd',40);
         const core=choose('命座2',2);
         add('em',[0,123,234][core]);
-        if(core&&s.polarActive)add('cryoShred electroShred',20);
+        if(core&&s.enemyInField)add('cryoShred electroShred',20);
         if(s.c6)add('starSuperElevation',20);
         break;
       }
@@ -568,9 +579,8 @@ const GICombat = (() => {
     const s=v.state,id=s.code,c=s.cons,el=s.element||elements[ch.element],result=[];
     const rank=level(ch,s,slot), burst=level(ch,s,2).params;
     const text=rank['Description'+lang]||rank.DescriptionCN;
-    const wantSuper=Boolean(s.polarActive), wantSwirl=Boolean(s.radianceSwirl);
+    const wantSuper=Boolean(s.polarActive), wantSwirl=!wantSuper&&Boolean(s.radianceSwirl);
     const hasRadiance=wantSuper||wantSwirl;
-    const singleStellar=wantSuper!==wantSwirl;
     const allowConvert=rx=>rx==='starSuper'?wantSuper:rx==='starSwirl'?wantSwirl:true;
     const allowInherent=rx=>rx==='starSuper'?(wantSuper||!wantSwirl):rx==='starSwirl'?wantSwirl:true;
     const tName=ch.talentdata[slot][lang==='JP'?'JAname':lang+'name'];
@@ -981,7 +991,7 @@ const GICombat = (() => {
       for(const k of keys){
         const grp=result.filter(r=>r._cn&&r._cn.startsWith(k));
         ordered.push(...grp);
-        if(singleStellar&&['苍星圣冕','二段','四段','五段'].includes(k)&&grp.length===2){
+        if(hasRadiance&&['苍星圣冕','二段','四段','五段'].includes(k)&&grp.length===2){
           const tot=makeTotal(wholeName(translate(k,lang),lang),'cryo',grp[0].type,grp);
           if(tot)ordered.push(tot);
         }
@@ -997,7 +1007,7 @@ const GICombat = (() => {
       if(idx>=0)result.splice(idx+1,0,total);
       else result.push(total);
     };
-    if(id===-2&&slot===2&&!(wantSuper&&wantSwirl)){
+    if(id===-2&&slot===2){
       const jav=result.find(r=>r._cn&&r._cn.includes('投矛单段'));
       if(jav){
         const count=Math.round(burst[2])+(s.cold>=8?Math.round(burst[3]):0);
@@ -1081,10 +1091,10 @@ const GICombat = (() => {
       const shot2=result.find(r=>r._cn&&r._cn.startsWith('棱晶弹')&&r.reaction);
       if(shot1&&!hasRadiance)
         insertAfter(r=>r===shot1,makeTotal(wholeName(translate('棱晶弹',lang),lang),'cryo','skill',[{row:shot1,mult:2}]));
-      else if(shot1&&singleStellar&&shot2)
+      else if(shot1&&hasRadiance&&shot2)
         insertAfter(r=>r===shot2,makeTotal(wholeName(translate('棱晶弹',lang),lang),'cryo','skill',[shot1,shot2]));
     }
-    if(id===133&&slot===2&&!(wantSuper&&wantSwirl)){
+    if(id===133&&slot===2){
       const bomb=result.find(r=>r._cn==='轰炸伤害');
       const beam=result.find(r=>r._cn&&r._cn.includes('聚能光束'));
       if(bomb&&beam)insertAfter(r=>r===beam,makeTotal(wholeName(tName,lang),'cryo','burst',[bomb,beam]));
@@ -1100,7 +1110,7 @@ const GICombat = (() => {
       if(burstParts.length>=2&&lastBurst)
         insertAfter(r=>r===lastBurst,makeTotal(wholeName(tName,lang),'electro','burst',burstParts));
     }
-    if(id===149&&slot===2&&!(wantSuper&&wantSwirl)){
+    if(id===149&&slot===2){
       const d1c=result.find(r=>r._cn==='裁灭一段冰元素伤害');
       const d1s=result.find(r=>r._cn&&r._cn.startsWith('裁灭一段')&&r.reaction);
       const d2s=result.find(r=>r._cn&&r._cn.startsWith('裁灭二段')&&r.reaction);
@@ -1117,7 +1127,7 @@ const GICombat = (() => {
     return result;
   }
 
-  function reaction(row,v,$){
+  function reaction(row,v,$,applySelected=true){
     const s=v.state,id=s.code,key=row.reaction;
     const group=lunarElement[key]?'lunar':'stellar';
     const mult={lunarCharged:3,lunarBloom:1,crystallize:1.6,
@@ -1152,7 +1162,8 @@ const GICombat = (() => {
     const bonus=1+6*em/(em+2000)+((v[group]||0)+(v[key]||0)+(row.bonus||0))/100;
     const baseMult=row.indirect?row.indirect*(key==='starSwirl'?mult:1):mult;
     let raw=(base(row.terms,$)*baseMult*(1+uplift)*bonus*(row.factor||1)*odetteA4+extra)*(1+elevation)*resistance;
-    if(row.indirect&&key==='starSwirl'&&row.el==='cryo'&&s.amplify===2)raw*=1.5*($.a7||100)/100;
+    if(applySelected&&row.indirect&&key==='starSwirl'&&row.el==='cryo'&&s.amplify===2)
+      raw*=amplify(row.el,v,$);
     const crit=stat=>((v[group+stat]||0)+(v[key+stat]||0)+(v[row.el+stat]||0))/100;
     const cr=Math.min(1,Math.max(0,($.bK+(row.cr||0)+
       (group==='stellar'&&row.el==='cryo'?v.stellarCryoCR||0:0))/100+crit('CR')));
@@ -1177,9 +1188,11 @@ const GICombat = (() => {
   }
   function amplify(el,v,$){
     const selected=v.state.amplify;
-    if(selected===1)return (el==='pyro'?1.5:el==='hydro'?2:0)*$.bG/100||1;
-    if(selected===2)return (el==='pyro'?2:el==='cryo'?1.5:0)*$.a7/100||1;
-    return 1;
+    const mult=selected===1?(el==='pyro'?1.5:el==='hydro'?2:0):
+      selected===2?(el==='pyro'?2:el==='cryo'?1.5:0):0;
+    // Legacy single-field callers supply one shared percentage. A full panel has both.
+    const pct=selected===1?$.a7:$.bG;
+    return mult?mult*(pct??$.a7??$.bG??100)/100:1;
   }
   // A suffix denotes the part of the formula being modified. An additive
   // damage term is a flat amount, while e.g. a CRIT modifier is a percentage.

@@ -446,14 +446,32 @@ assert.equal(GICombat.amplify('cryo',{state:{amplify:2}},{a7:125}),1.875);
   assert.ok(!con133Nodes.some(n=>n.kind==='chip'&&chipText(n).includes('命座等级加成')),'no constellation level toggle in Sandrone constellation');
   assert.ok(con133Nodes.filter(n=>n.kind==='chip').every(c=>c.bg===null&&c.selColor===B.x),'Sandrone native Cryo chip style');
 
-  // Native Cryo character (10000037 Ganyu) also shows Stellar triggers & polestar slider above Talents
+  // Ganyu can put the enemy in the field. Neither personal Radiance is available.
   model.y='10000037';
-  GIUpdate.restore(JSON.stringify({reaction:{'触发辉映·星超导':1}}));
-  GIUpdate.prepare(model,B);
+  GIUpdate.restore(JSON.stringify({reaction:{'触发辉映·星超导':1,'触发辉映·星扩散':1}}));
+  const ganyu=GIUpdate.prepare(model,B);
+  assert.equal(ganyu.physicalShred,40);
+  assert.equal(ganyu.state.polarActive,false);assert.equal(ganyu.state.radianceSwirl,false);
+  assert.equal(ganyu.cryo||0,0);assert.equal(ganyu.electro||0,0);
   const r037=[];GIUpdate.options(r037,A,B,t,$,{},'reaction');
+  const triggers=r037.filter(n=>n.kind==='chip');
+  assert.equal(triggers.length,2);
+  assert.ok(triggers.every(n=>!n.selected&&n.cb===null),'ineligible triggers disabled');
+  const field=r037.flatMap(flatten).find(n=>n.kind==='chip'&&chipText(n).includes('极星辉域'));
+  assert.ok(field.selected&&chipText(field).includes('物理抗性 -40%'));
   assert.ok(r037.flatMap(flatten).some(n=>n.kind==='slider'&&n.max===12),'Ganyu polestar slider in reaction above Talents');
   const c037=[];GIUpdate.options(c037,A,B,t,$,{},'character');
   assert.ok(!c037.flatMap(flatten).some(n=>n.kind==='slider'&&n.max===12),'Ganyu polestar slider not duplicated in character');
+  field.cb.$1();
+  assert.equal(GIUpdate.prepare(model,B).physicalShred||0,0);
+  model.y='10000133';
+  GIUpdate.restore(JSON.stringify({reaction:{'极星辉域内':1,'极星辉域层数':0}}));
+  const fieldOnly=GIUpdate.prepare(model,B);
+  assert.equal(fieldOnly.physicalShred,40);assert.equal(fieldOnly.state.polarActive,false);
+  GIUpdate.restore(JSON.stringify({reaction:{'极星辉域内':1,'触发辉映·星超导':1,'极星辉域层数':0}}));
+  const personal=GIUpdate.prepare(model,B);
+  assert.equal(personal.state.polarActive,true);assert.equal(personal.physicalShred,40);
+  approx(personal.cryo-fieldOnly.cryo,20);approx(personal.electro-fieldOnly.electro,20);
 
   model.y='10000149';
   GIUpdate.prepare(model,B);
@@ -1102,8 +1120,15 @@ assert.equal(GICombat.amplify('cryo',{state:{amplify:2}},{a7:125}),1.875);
 {
   const v={state:{code:149,a4:true,element:'cryo',amplify:2}};
   const row={el:'cryo',reaction:'starSwirl',terms:[['fix',1000]],indirect:3};
-  const m={...mock,a7:120};
-  approx(GICombat.reaction(row,v,m)[0],1000*3*1.1*1.14*(1+6*711/2711)*.9*1.5*1.2);
+  const m={...mock,a7:135,bG:120};
+  const base=1000*3*1.1*1.14*(1+6*711/2711)*.9;
+  approx(GICombat.amplify('hydro',{state:{amplify:1}},m),2*1.35);
+  approx(GICombat.amplify('pyro',{state:{amplify:1}},m),1.5*1.35);
+  approx(GICombat.amplify('pyro',v,m),2*1.2);
+  approx(GICombat.amplify('cryo',v,m),1.5*1.2);
+  approx(GICombat.reaction(row,v,m,false)[0],base);
+  approx(GICombat.reaction(row,v,m)[0],base*1.5*1.2);
+  approx(GICombat.reaction(row,v,{...m,a7:175})[0],base*1.5*1.2);
 }
 
 // Danica Q clean slash titles + Radiance switching, C1 purge factor, C2 order & hymn, C6 guard starSuper cap.
