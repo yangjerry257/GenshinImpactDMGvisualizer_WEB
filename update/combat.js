@@ -162,6 +162,7 @@ const GICombat = (() => {
           s.dreamExcluded=choose('不可转化精通',3000);
           s.dreamHit=on('廓然梦生·下次周期命中');
         }
+        s.snackSelf=on('点心·本人拾取');
         s.swirlMark=on('命座1');
         if(on('命座6')){s.swirlCrit=true;add('starSwirlCR',10);add('starSwirlCD',20);}
         break;
@@ -213,6 +214,8 @@ const GICombat = (() => {
         s.c6=on('命座6');
         break;
       case 119:
+        s.c1=on('命座1');
+        s.bloomHeal=s.c1&&choose('命座1·本次月绽放治疗',1,1);
         s.c2=on('命座2');
         s.c6=on('命座6');
         s.dew=choose('草露',3,1);
@@ -702,6 +705,10 @@ const GICombat = (() => {
           if(id===107&&s.a4&&slot===1&&n===5)plus('allEM',90);
           if(id===107&&s.a4&&slot===2&&n===1)plus('allEM',1200);
           if(id===109&&slot===1&&n===1&&s.dreamHit)plus('allEM',1000);
+          if(id===109&&slot===2&&utility==='heal'&&n===3){
+            row.name=translate(s.snackSelf?'点心·本人治疗 +100%':'点心·其他角色治疗',lang);
+            if(s.snackSelf)row.factor=2;
+          }
           if(id===108&&slot&&s.a4&&!utility)plus('allEM',slot===1?309:774);
           if(id===113&&slot===2&&n===2){
             if(s.convert==='anemo')return;
@@ -942,6 +949,8 @@ const GICombat = (() => {
       if(id===119){
         append(translate('苍色祷歌·绽放',lang),[['allEM',100*s.hymnBloom]],'other',{utility:'buff'});
         append(translate('苍色祷歌·月绽放',lang),[['allEM',100*s.hymnLunar]],'other',{utility:'buff'});
+        // E and Q share the same healing window. Preview the trigger once, in the Burst panel.
+        if(s.bloomHeal)append(translate('C1 · 月绽放前台治疗',lang),[['allEM',500]],'other',{utility:'heal'});
       }
       if(id===121&&c>=2)append('C2',[['allatk',25],['allEM',s.a4?150:100]],'burst');
       if(id===127){

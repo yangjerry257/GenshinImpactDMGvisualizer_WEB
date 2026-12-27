@@ -83,6 +83,8 @@ const GIUpdate = (() => {
     if(lastCharacter&&lastCharacter!==id){
       for(const source of resetOnSwitch)delete choices[source];
       delete choices['10000136']?.['末次引爆·消耗信标'];
+      delete choices['10000119']?.['命座1'];
+      delete choices['10000119']?.['命座1·本次月绽放治疗'];
     }
     lastCharacter=id;
     const state={id,moonsignBearer:!!ch?.talentdata.some(t=>t.CNname?.startsWith('月兆祝赐')),
@@ -1018,6 +1020,8 @@ const GIUpdate = (() => {
                   addStatic(GICombat.translate('廓然梦生·直伤星扩散',lang)+pick(' · 1000%精通',' · 1000% EM',' · 熟知の1000%'));
               }
               addToggle(byName('梦浮·队友命中'),pick('昼想夜梦: 元素精通 +100','Thoughts by Day: EM +100','昼想夜夢: 元素熟知 +100'));
+              addModes(byName('点心·本人拾取'),GICombat.translate('点心·本人治疗 +100%',lang),
+                [[0,GICombat.translate('其他角色',lang)],[1,GICombat.translate('本人',lang)]]);
             }else{
               const mark=choices[source].markEM;
               addToggle(byName('命座1'),pick('命座1: 二十三夜待 扩散+1100% / 反应星扩散·风+550% 标记时精通',
@@ -1112,6 +1116,8 @@ const GIUpdate = (() => {
               addModes(oMoon,pick('奉向霜夜的明光·队伍月兆: '+mTxt,'Light for the Frosty Night · Team Moonsign: '+mTxt,'霜夜に捧ぐ光・チームの月兆: '+mTxt),
                 [[1,pick('初辉','Nascent','初照')],[2,pick('满辉','Ascendant','満照')]],2);
             }else{
+              addToggle(byName('命座1'),GICombat.translate('命座1·前台治疗500%精通',lang));
+              addToggle(byName('命座1·本次月绽放治疗'),GICombat.translate('命座1·E或Q后20秒内触发月绽放，间隔≥1.9秒',lang));
               addToggle(byName('命座2'),pick('命座2: 苍色祷歌加强 & 满辉月绽放 +40%','C2: Pale Hymn enhanced & Ascendant LB +40%','2凸: 蒼の祈り強化 & 満照月開花 +40%'));
               addToggle(byName('命座6'),pick('命座6: 月绽放额外伤害 & 满辉月绽放擢升 +25%','C6: Extra Lunar-Bloom DMG & Ascendant elevation +25%','6凸: 月開花追加ダメージ & 満照引き上げ +25%'));
             }

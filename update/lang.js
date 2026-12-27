@@ -1,6 +1,14 @@
 // Only new controls live here. Talent names and hit labels come from the
 // English, Chinese and Japanese columns in assets/assets/character/*.json.
 const GIText = {
+  '点心·本人拾取':['Snack · Picked up by Mizuki','お菓子・自身が拾う'],
+  '点心·本人治疗 +100%':['Snack · Self-healing +100%','お菓子・自身の回復量 +100%'],
+  '点心·其他角色治疗':['Snack · Heal another character','お菓子・他のキャラの回復'],
+  '其他角色':['Other character','他のキャラ'],
+  '命座1·本次月绽放治疗':['C1 · Lunar-Bloom heal active','1凸・今回の月開花で回復'],
+  '命座1·前台治疗500%精通':['C1 · Heal active character for 500% EM','1凸・出場キャラを熟知の500%分回復'],
+  '命座1·E或Q后20秒内触发月绽放，间隔≥1.9秒':['C1 · Lunar-Bloom within 20s of E/Q, ≥1.9s apart','1凸・EかQの後20秒以内に月開花、間隔1.9秒以上'],
+  'C1 · 月绽放前台治疗':['C1 · Lunar-Bloom heal on-field','1凸・月開花で出場キャラを回復'],
   '命座6·普攻/重击180%×3，爆发每层750%':['C6 · NA/CA 180%×3, Burst 750% per stack','6凸・通常/重撃180%×3、爆発は1層につき750%'],
   '命座6·爆发消耗层数':['C6 · Burst stacks spent','6凸・爆発の消費層数'],
   'C6 · 爆发协同':['C6 · Coordinated Burst','6凸・爆発の連携攻撃'],

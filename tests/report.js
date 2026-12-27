@@ -1341,3 +1341,58 @@ function switchTo(x,code,element){
   switchTo(b,114,'cryo');near(switchTo(b,136,'electro').state.beaconsSpent,2);
   console.log('27 Skirk 750/1500/2250, main and inclusive totals, 180 x3. Mitya one 662.4/828 hit vs two 144 hits, flat grants and saves OK');
 }
+
+{
+  // Check the actual healing bar value, including the native outgoing/incoming fields.
+  function healing(x,locale='zh'){
+    const bars=[];
+    const A={cj:()=>locale,a:v=>v,b:v=>v,j:()=>{},a2:()=>{},e:()=>{},f:class{j(){}},
+      m7:(_,text,color,value)=>{assert.equal(color,'heal');bars.push({text,value})}};
+    U.rows([],2,{wi:()=>{}},{},A,{c:'main',cq:'heal'},{},x.$);
+    return bars;
+  }
+  const window='命座1·本次月绽放治疗',snack='点心·本人拾取';
+  for(const [df,eN] of [[0,0],[20,0],[0,15],[20,15]]){
+    const panel={ap:1000,df,eN,bK:100,bs:300};
+    const scale=1+(df+eN)/100;
+    for(const c1 of [0,1])for(const trigger of [1,0]){
+      const x=build(119,{'命座1':c1,[window]:trigger,'命座2':1,'命座6':1}, {},panel);
+      const bars=healing(x);
+      assert.equal(bars.length,c1*trigger,'28 C1 window');
+      assert.equal([0,1,2].flatMap(slot=>x.hits(slot)).filter(h=>h.utility==='heal').length,c1*trigger);
+      if(c1&&trigger){
+        near(bars[0].value,5000*scale);
+        assert.match(bars[0].text,/前台治疗.*500%EM/);
+      }
+      const save=U.serialize();U.restore(save);assert.deepEqual(healing(x.recalc()),bars);
+    }
+    for(const self of [0,1]){
+      const x=build(109,{[snack]:self,'命座4':1},{},panel,{},4);
+      const bars=healing(x);
+      assert.equal(bars.length,1);
+      near(bars[0].value,(2350.08+692.10645)*scale*(1+self));
+      assert.match(bars[0].text,self?/本人治疗 \+100%/:/其他角色治疗/);
+      const saved=U.serialize();U.restore(saved);
+      assert.deepEqual(healing(x.recalc()),bars);
+    }
+  }
+  let a=build(119,{'命座1':1},{},{ap:1000});
+  near(healing(a)[0].value,5000);
+  for(const loc of ['zh','en','ja']){
+    const opts=controls(a,'constellation',loc);
+    assert.match(opts.get(/1\.9/).label,/20/);
+    assert.ok(opts.get(/500%/).selected);
+    assert.match(healing(a,loc)[0].text,/5000/);
+  }
+  a=controls(a,'constellation').get(/1\.9/).tap();assert.equal(healing(a).length,0);
+  a=controls(a,'constellation').get(/1\.9/).tap();near(healing(a)[0].value,5000);
+  switchTo(a,109,'anemo');assert.ok(!switchTo(a,119,'dendro').state.bloomHeal);
+  let m=build(109,{},{},{ap:1000}),base=healing(m)[0].value;
+  near(base,3042.18645);
+  const original=m.hits(2).filter(r=>!r.utility);
+  for(const loc of ['zh','en','ja'])assert.ok(controls(m,'character',loc).get(/100%/).label);
+  m=controls(m,'character').get(/^本人$/).tap();near(healing(m)[0].value,2*base);
+  assert.deepEqual(m.hits(2).filter(r=>!r.utility),original);
+  m=controls(m,'character').get(/^其他角色$/).tap();near(healing(m)[0].value,base);
+  console.log('28 Lauma E/Q 20s and 1.9s gate, 5000 plus both bonuses. Mizuki snack other/self, one bar, no extra C4 heal OK');
+}
