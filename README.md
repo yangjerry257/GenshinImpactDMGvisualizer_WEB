@@ -1,5 +1,11 @@
 # GenshinImpactDMGvisualizer_WEB
 
+## 本分支说明
+
+本项目基于 [neverlandwxy/GenshinImpactDMGvisualizer_WEB](https://github.com/neverlandwxy/GenshinImpactDMGvisualizer_WEB)（[原站点](https://genshin.yunlu18.net/)）二次开发。
+
+本分支修正了物理及七元素抗性在 75% 处的分段边界；新增可计算角色、武器和圣遗物，支持角色 95/100 级、队友及装备效果，并提供本地运行方式。数据取自 2026-12-22 的 Yatta 公开资料快照；完整清单、使用方法和限制详见 [UPDATE.md](UPDATE.md)。
+
 [本地更新说明、完整新增清单和运行方法](UPDATE.md) · `python run_local.py --open`
 
 ![](https://yunlu18.net/wp-content/uploads/2021/05/captureganyu0.9-2000x766.png)
