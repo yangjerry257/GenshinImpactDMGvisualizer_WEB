@@ -32579,35 +32579,35 @@ c=c.gM(c)==="14425"&&$.eX?(1.5+m*0.5)*$.dV:0
 $.b3_=g8+g9+g7+h0+h1+h3+s+r+q+e+f+d+c
 GIUpdate.bonuses($,extra)
 if(h2.aj(B.c8)<0)$.dU=1-h2.aj(B.c8)/2/100
-else if(h2.aj(B.c8)<76)$.dU=1-h2.aj(B.c8)/100
+else if(h2.aj(B.c8)<75)$.dU=1-h2.aj(B.c8)/100
 else if(h2.aj(B.c8)<800)$.dU=1/(4*h2.aj(B.c8)/100+1)
 else $.dU=0
 if(h2.aj(B.bt)<0)$.zW=1-h2.aj(B.bt)/2/100
-else if(h2.aj(B.bt)<76)$.zW=1-h2.aj(B.bt)/100
+else if(h2.aj(B.bt)<75)$.zW=1-h2.aj(B.bt)/100
 else if(h2.aj(B.bt)<800)$.zW=1/(4*h2.aj(B.bt)/100+1)
 else $.zW=0
 if(h2.aj(B.bh)<0)$.Tb=1-h2.aj(B.bh)/2/100
-else if(h2.aj(B.bh)<76)$.Tb=1-h2.aj(B.bh)/100
+else if(h2.aj(B.bh)<75)$.Tb=1-h2.aj(B.bh)/100
 else if(h2.aj(B.bh)<800)$.Tb=1/(4*h2.aj(B.bh)/100+1)
 else $.Tb=0
 if(h2.aj(B.cs)<0)$.vv=1-h2.aj(B.cs)/2/100
-else if(h2.aj(B.cs)<76)$.vv=1-h2.aj(B.cs)/100
+else if(h2.aj(B.cs)<75)$.vv=1-h2.aj(B.cs)/100
 else if(h2.aj(B.cs)<800)$.vv=1/(4*h2.aj(B.cs)/100+1)
 else $.vv=0
 if(h2.aj(B.bD)<0)$.FR=1-h2.aj(B.bD)/2/100
-else if(h2.aj(B.bD)<76)$.FR=1-h2.aj(B.bD)/100
+else if(h2.aj(B.bD)<75)$.FR=1-h2.aj(B.bD)/100
 else if(h2.aj(B.bD)<800)$.FR=1/(4*h2.aj(B.bD)/100+1)
 else $.FR=0
 if(h2.aj(B.ct)<0)$.ai4=1-h2.aj(B.ct)/2/100
-else if(h2.aj(B.ct)<76)$.ai4=1-h2.aj(B.ct)/100
+else if(h2.aj(B.ct)<75)$.ai4=1-h2.aj(B.ct)/100
 else if(h2.aj(B.ct)<800)$.ai4=1/(4*h2.aj(B.ct)/100+1)
 else $.ai4=0
 if(h2.aj(B.cg)<0)$.FQ=1-h2.aj(B.cg)/2/100
-else if(h2.aj(B.cg)<76)$.FQ=1-h2.aj(B.cg)/100
+else if(h2.aj(B.cg)<75)$.FQ=1-h2.aj(B.cg)/100
 else if(h2.aj(B.cg)<800)$.FQ=1/(4*h2.aj(B.cg)/100+1)
 else $.FQ=0
 if(h2.aj(B.ch)<0)$.ai5=1-h2.aj(B.ch)/2/100
-else if(h2.aj(B.ch)<76)$.ai5=1-h2.aj(B.ch)/100
+else if(h2.aj(B.ch)<75)$.ai5=1-h2.aj(B.ch)/100
 else if(h2.aj(B.ch)<800)$.ai5=1/(4*h2.aj(B.ch)/100+1)
 else $.ai5=0
 $.bjV=$.bjW=$.bjX=0
@@ -105078,7 +105078,7 @@ q.U(new A.aTP())}else{$.b8w="0"
 $.b8v="-"}return A.M(null,r)}})
 return A.N($async$Ci,r)},
 bI(a){if(a<0)return 1-a/2/100
-else if(a<76)return 1-a/100
+else if(a<75)return 1-a/100
 else if(a<800)return 1/(4*a/100+1)
 else return 0},
 BA(a,b,c,d,e,f){var s,r,q,p=null,o="exp",n=A.d(A.b("ATK")+"+10%",p,p,p,p,p,p,p,A.j(p,p,B.c,p,p,p,p,p,p,p,p,15,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p,p),m=A.e(p,p,10),l=A.d(A.b("DMG")+"+"+(B.b.l(A.cD(a,b,c,d,o,e,f,"atk10",0,!1)/A.cD(a,b,c,d,o,e,f,"",0,!1)*100-100,1)+"%"),p,p,p,p,p,p,p,A.j(p,p,B.c,p,p,p,p,p,p,p,p,15,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p,p,p),k=A.e(p,p,10),j=A.b("ATK"),i=this.c

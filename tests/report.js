@@ -1487,3 +1487,36 @@ function switchTo(x,code,element){
   }
   console.log('29 Field vs personal Radiance, 0-12 stacks, dual priority and totals, separate Swirl contributions, single Melt and reload OK');
 }
+
+{
+  // Exercise the compiled eight-way RES block itself, with distinct inputs
+  // to detect swapped element keys as well as a shifted threshold.
+  const start='GIUpdate.bonuses($,extra)\n',end='$.bjV=$.bjW=$.bjX=0';
+  assert.equal(mainSource.split(start).length,2);
+  const from=mainSource.indexOf(start)+start.length,to=mainSource.indexOf(end,from);
+  assert.ok(to>from&&to-from<2000);
+  const calc=new vm.Script(mainSource.slice(from,to));
+  const outputs={c8:'dU',bt:'zW',bh:'Tb',cs:'vv',bD:'FR',ct:'ai4',cg:'FQ',ch:'ai5'};
+  const keys=Object.keys(outputs),B=Object.fromEntries(keys.map(k=>[k,k]));
+  const points=[[-20,1.10],[0,1],[74.9,.251],[74.9999,.250001],[75,.25],
+    [75.5,1/4.02],[76,1/4.04],[100,.2],[799.9,1/32.996],[800,0],[1000,0]];
+  for(let shift=0;shift<points.length;shift++){
+    const $={},input={};
+    keys.forEach((key,j)=>input[key]=points[(j+shift)%points.length]);
+    calc.runInNewContext({B,$,h2:{aj:key=>input[key][0]}});
+    assert.deepEqual(Object.keys($).sort(),Object.values(outputs).sort());
+    for(const [key,out] of Object.entries(outputs)){
+      const [pct,expected]=input[key];
+      near($[out],expected,'30 '+out+' at '+pct+'%');
+      if(pct>=800)assert.equal($[out],0,'immunity');
+    }
+  }
+  // The native RES -10 preview uses a separate helper on both sides of its ratio.
+  const helper=mainSource.match(/bI\(a\)\{if\(a<0\)return 1-a\/2\/100\n[^}]+\}/g);
+  assert.equal(helper?.length,1);
+  const preview=vm.runInNewContext('({'+helper[0]+'}).bI');
+  for(const [pct,expected] of points)near(preview(pct),expected,'30 preview '+pct);
+  near(preview(65.5)/preview(75.5)-1,.3869,'30 RES -10');
+  near(preview(75.5)/preview(85.5)-1,4.42/4.02-1,'30 RES -10 to high branch');
+  console.log('30 Native Physical and seven elements, negative, 0, 74.9/75/75.5/76%, high RES, immunity and RES -10 preview OK');
+}
